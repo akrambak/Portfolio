@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { after } from "next/server";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
+import { enterLocale } from "@/i18n/server";
 
 import type { Locale } from "@/i18n/config";
 import { site, configured } from "@/config/site";
@@ -17,9 +18,12 @@ type PageProps = {
 
 /** Never indexed, and the key must never leak through the Referer to the Calendly /
  *  mailto hand-off. */
-export async function generateMetadata(): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { locale } = await params;
+  enterLocale(locale);
+  const t = await getTranslations({ locale, namespace: "report" });
   return {
-    title: "Security report",
+    title: t("eyebrow"),
     robots: { index: false, follow: false, nocache: true },
     referrer: "no-referrer",
   };
@@ -34,7 +38,7 @@ const SEVERITY_TONE: Record<string, string> = {
 
 export default async function ReportPage({ params, searchParams }: PageProps) {
   const { locale, lead } = await params;
-  setRequestLocale(locale);
+  enterLocale(locale);
 
   const report = await getLead(lead);
   if (!report) notFound();
@@ -151,7 +155,7 @@ export default async function ReportPage({ params, searchParams }: PageProps) {
             rel="noopener noreferrer"
             data-track="book_call"
             data-track-location="report"
-            className="inline-flex h-12 items-center justify-center rounded-[2px] bg-accent-fill px-6 font-mono text-sm tracking-tight text-accent-on transition-colors duration-200 hover:bg-ink"
+            className="inline-flex h-12 items-center justify-center rounded-[2px] bg-accent-fill px-6 font-mono text-sm tracking-tight text-accent-on transition-colors duration-200 hover:bg-ink hover:text-canvas"
           >
             {t("bookCall")}
           </a>

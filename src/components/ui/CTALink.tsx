@@ -23,8 +23,10 @@ const BASE =
   "inline-flex h-12 cursor-pointer items-center justify-center gap-2.5 rounded-[2px] px-6 font-mono text-sm tracking-tight transition-colors duration-200";
 
 const VARIANTS: Record<Variant, string> = {
-  // Blueprint fill, white foreground: 10.1:1 — identical treatment everywhere.
-  solid: "bg-accent-fill text-accent-on hover:bg-ink",
+  // Blueprint fill, white foreground: 10.1:1 — identical treatment everywhere. Hover
+  // inverts to ink on paper, so the label changes too: in the night theme the ink is
+  // nearly white, and a white label on it disappeared under the pointer.
+  solid: "bg-accent-fill text-accent-on hover:bg-ink hover:text-canvas",
   ghost: "border border-hairline-strong text-ink hover:border-accent hover:text-accent",
 };
 

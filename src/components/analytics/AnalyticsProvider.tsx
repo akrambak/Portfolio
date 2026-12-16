@@ -68,7 +68,7 @@ function locationOf(element: Element): string {
 /**
  * One delegated listener instead of an onClick per button, so CTALink and the plain
  * links stay server components: a link opts in with `data-track="<id>"`, and mailto /
- * booking links are recognised on their own wherever they appear.
+ * phone / booking links are recognised on their own wherever they appear.
  */
 function useClickTracking() {
   useEffect(() => {
@@ -82,6 +82,9 @@ function useClickTracking() {
       if (href.startsWith("mailto:")) {
         track("email_click", { cta_location });
         beaconLead("email_click", { cta_location });
+      } else if (href.startsWith("tel:")) {
+        // dataLayer only: /px/e refuses event types Career-OS does not know yet.
+        track("phone_click", { cta_location });
       } else if (/(^|\.)(calendly|cal)\.com$/.test(link.hostname)) {
         track("book_call_click", { cta_location, link_url: link.href });
         beaconLead("book_call_click", { cta_location });

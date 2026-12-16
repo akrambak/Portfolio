@@ -1,23 +1,24 @@
 import type { Metadata } from "next";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
+import { enterLocale } from "@/i18n/server";
 import type { Locale } from "@/i18n/config";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { getSortedPostsData } from "@/lib/mdxUtils";
-import { FEATURED_WORK } from "@/content/work";
+import { maltFigures, reviewsById } from "@/content/reviews";
+import { CheckSection } from "@/components/check/CheckSection";
 import { Hero } from "@/components/home/Hero";
-import { Capabilities } from "@/components/home/Capabilities";
-import { Testimonials } from "@/components/home/Testimonials";
-import { Stat } from "@/components/Stat";
-import { WorkCard } from "@/components/WorkCard";
 import { PostCard } from "@/components/PostCard";
+import { ReviewCard } from "@/components/reviews/ReviewCard";
+import { HowItWorks } from "@/components/services/HowItWorks";
+import { ServiceCards } from "@/components/services/ServiceCards";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { ArrowRight, CTALink } from "@/components/ui/CTALink";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/Reveal";
-import { FigureLabel } from "@/components/schematic/FigureLabel";
-import { CornerBrackets } from "@/components/schematic/CornerBrackets";
-import { configured, site } from "@/config/site";
 
-const STATS = ["years", "cost", "languages"] as const;
+const SECTION = "mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20";
+
+/** The two that mention PrestaShop, and the one about a store down at the worst moment. */
+const REVIEWS = ["rare-gem", "syana", "outage"];
 
 type PageProps = { params: Promise<{ locale: Locale }> };
 
@@ -31,76 +32,82 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function HomePage({ params }: PageProps) {
   const { locale } = await params;
-  setRequestLocale(locale);
+  enterLocale(locale);
   const t = await getTranslations();
-  const posts = getSortedPostsData().slice(0, 3);
 
-  const primaryHref = configured(site.links.calendly) ? site.links.calendly : "/contact";
+  // This page talks to store owners, so articles about PrestaShop come first: the earlier
+  // the tag, the more the article is about it. The rest keep their order, newest first.
+  const rank = (tags: string[] = []) =>
+    tags.includes("PrestaShop") ? tags.indexOf("PrestaShop") : tags.length;
+  const posts = [...getSortedPostsData()]
+    .sort((a, b) => rank(a.frontmatter.tags) - rank(b.frontmatter.tags))
+    .slice(0, 3);
 
   return (
     <>
-      <Hero />
+      <Hero locale={locale} />
 
-      {/* Proof strip */}
-      <section className="border-y border-hairline bg-surface">
-        <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8">
-          <Reveal>
-            <FigureLabel n={2} className="mb-8">
-              {t("figure.proof")}
-            </FigureLabel>
+      <section className="border-y border-hairline bg-raised/50">
+        <div className={SECTION}>
+          <SectionHeader
+            figure={1}
+            eyebrow={t("useCases.eyebrow")}
+            title={t("useCases.title")}
+            lede={t("useCases.lede")}
+          />
+          <ServiceCards locale={locale} location="home_use_cases" />
+
+          <Reveal className="mt-10 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+            <p className="max-w-[62ch] text-base leading-relaxed text-ink-muted">
+              <strong className="font-medium text-ink">{t("useCases.otherTitle")}</strong>{" "}
+              {t("useCases.otherBody")}
+            </p>
+            <div className="shrink-0">
+              <CTALink
+                href="/contact"
+                variant="ghost"
+                trackId="other_need"
+                trackLocation="home_use_cases"
+              >
+                {t("useCases.otherCta")}
+                <ArrowRight />
+              </CTALink>
+            </div>
           </Reveal>
-          <RevealGroup className="grid grid-cols-1 gap-10 sm:grid-cols-3">
-            {STATS.map((key) => (
-              <RevealItem key={key}>
-                <Stat
-                  value={t(`proof.${key}.value`)}
-                  suffix={t(`proof.${key}.suffix`)}
-                  label={t(`proof.${key}.label`)}
-                />
-              </RevealItem>
-            ))}
-          </RevealGroup>
         </div>
       </section>
 
-      {/* Selected work */}
-      <section className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-24">
+      <section className={SECTION}>
+        <HowItWorks figure={2} />
+      </section>
+
+      <section className={SECTION}>
         <SectionHeader
           figure={3}
-          eyebrow={t("figure.work")}
-          title={t("workSection.title")}
-          lede={t("workSection.lede")}
+          eyebrow={t("reviews.eyebrow")}
+          title={t("reviews.title")}
+          lede={t("reviews.lede", maltFigures(locale))}
           action={
-            <CTALink href="/work" variant="ghost">
-              {t("workSection.viewAll")}
+            <CTALink href="/work" variant="ghost" trackId="more_reviews" trackLocation="home_reviews">
+              {t("reviews.viewAll")}
               <ArrowRight />
             </CTALink>
           }
         />
-        <RevealGroup
-          as="ul"
-          className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
-        >
-          {FEATURED_WORK.map((item) => (
-            <RevealItem key={item.slug} as="li">
-              <WorkCard
-                item={item}
-                kindLabel={t(`workPage.filters.${item.kind}`)}
-                caseStudyLabel={t("workPage.caseStudy")}
-              />
+        <RevealGroup as="ul" className="grid grid-cols-1 gap-5 lg:grid-cols-3">
+          {reviewsById(REVIEWS).map((review) => (
+            <RevealItem key={review.id} as="li">
+              <ReviewCard review={review} locale={locale} />
             </RevealItem>
           ))}
         </RevealGroup>
       </section>
 
-      <Capabilities />
-
-      {/* Latest writing */}
       {posts.length > 0 && (
-        <section className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-24">
+        <section className={SECTION}>
           <SectionHeader
-            figure={5}
-            eyebrow={t("figure.writing")}
+            figure={4}
+            eyebrow={t("writingSection.eyebrow")}
             title={t("writingSection.title")}
             lede={t("writingSection.lede")}
             action={
@@ -119,6 +126,7 @@ export default async function HomePage({ params }: PageProps) {
                 <PostCard
                   post={post}
                   locale={locale}
+                  compact
                   readingTimeLabel={t("writingSection.readingTime", {
                     minutes: post.readingMinutes,
                   })}
@@ -129,45 +137,9 @@ export default async function HomePage({ params }: PageProps) {
         </section>
       )}
 
-      {/* Testimonials */}
-      <section className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-24">
-        <SectionHeader
-          figure={6}
-          eyebrow={t("figure.testimonials")}
-          title={t("testimonialSection.title")}
-        />
-        <Testimonials />
-      </section>
-
-      {/* Closing CTA — a drafted title block */}
-      <section className="mx-auto max-w-6xl px-5 pb-12 sm:px-8">
+      <section className="mx-auto max-w-6xl px-5 pb-8 pt-8 sm:px-8">
         <Reveal>
-          <div className="relative border border-hairline-strong bg-surface px-6 py-16 text-center sm:px-12 sm:py-20">
-            <CornerBrackets size={14} active />
-            <p className="mb-5 font-mono text-[0.68rem] uppercase tracking-[0.2em] text-ink-faint">
-              {t("cta.eyebrow")}
-            </p>
-            <h2 className="mx-auto max-w-2xl font-display text-3xl font-medium tracking-[-0.03em] text-ink sm:text-5xl">
-              {t("cta.title")}
-            </h2>
-            <p className="mx-auto mt-5 max-w-[52ch] text-base leading-relaxed text-ink-muted">
-              {t("cta.body")}
-            </p>
-            <div className="mt-9 flex flex-wrap justify-center gap-3">
-              <CTALink
-                href={primaryHref as string}
-                external={configured(site.links.calendly)}
-                trackId="start_project"
-                trackLocation="home_closing"
-              >
-                {t("cta.primary")}
-                <ArrowRight />
-              </CTALink>
-              <CTALink href="/work" variant="ghost" trackId="view_work" trackLocation="home_closing">
-                {t("cta.secondary")}
-              </CTALink>
-            </div>
-          </div>
+          <CheckSection location="home_closing" />
         </Reveal>
       </section>
     </>

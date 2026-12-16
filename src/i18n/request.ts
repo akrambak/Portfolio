@@ -1,5 +1,6 @@
 import { getRequestConfig } from "next-intl/server";
 import { hasLocale } from "next-intl";
+import { finishAll } from "./copy";
 import { routing } from "./routing";
 
 /**
@@ -13,6 +14,7 @@ export default getRequestConfig(async ({ requestLocale }) => {
 
   return {
     locale,
-    messages: (await import(`../../messages/${locale}.json`)).default,
+    // Prices filled in and French spacing made no-break: see copy.ts.
+    messages: finishAll(locale, (await import(`../../messages/${locale}.json`)).default),
   };
 });

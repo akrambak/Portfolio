@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
+import { enterLocale } from "@/i18n/server";
 import { getSortedPostsData } from "@/lib/mdxUtils";
 import type { Locale } from "@/i18n/config";
 import { pageMetadata } from "@/lib/seo/metadata";
@@ -13,14 +14,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return pageMetadata({
     locale,
     path: "/blog",
-    title: t("blogPage.title"),
-    description: t("blogPage.lede"),
+    title: t("blogPage.metaTitle"),
+    description: `${t("blogPage.title")}. ${t("blogPage.lede")}`,
   });
 }
 
 export default async function BlogPageServer({ params }: PageProps) {
   const { locale } = await params;
-  setRequestLocale(locale);
+  enterLocale(locale);
 
   // Fetch data on the server
   const allPosts = getSortedPostsData();

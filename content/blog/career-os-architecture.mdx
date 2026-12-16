@@ -10,8 +10,6 @@ I built Career-OS to solve a real problem for myself: spending two hours a day
 scrolling job boards is a terrible way to find your next role, and existing
 "AI job applier" tools are either spam machines or vapor.
 
-The system is open-source on
-[github.com/akrambak/career-os](https://github.com/akrambak/career-os).
 This post is the technical walkthrough: what it does, why each layer exists,
 and the design decisions that made it actually ship instead of dying as a
 weekend prototype.
@@ -201,8 +199,6 @@ based on the `draft_type` — fixed it overnight.
 Hard rules baked into both prompts:
 
 - Never invent metrics. If the candidate (me) hasn't shipped X, don't claim X.
-- Freelance: no engagements under 2 weeks.
-- Freelance: no hourly rates under €60/hr equivalent.
 - FT: no roles requiring on-site days outside Europe.
 - No emoji in the body. (Personal taste. Survives prompt-injection attempts
   because it's in the cached system block.)
@@ -266,10 +262,9 @@ Three things on the roadmap:
 3. **Multi-tenant mode** — same architecture, Postgres swap, an auth layer,
    and shipping as a SaaS.
 
-If you want to play with it locally, `pip install -e ".[dev]"` and follow the
-README. If you want a system like this built for your team — sales-lead
-enrichment, internal ops agents, RAG-over-docs — that's exactly the work I
-take on. [The shape is on the hire-me page](/hire-me).
+If you want a system like this built for your team — sales-lead enrichment,
+internal ops agents, RAG-over-docs — that's exactly the work I take on.
+[How I work and what it costs](/services) is one page.
 
 And if you want the LLM-in-production patterns from this post applied to your
 existing Laravel or PrestaShop stack, the

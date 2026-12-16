@@ -125,6 +125,13 @@
     text-rendering: optimizeLegibility;
   }
 
+  /* Even lines, so a long title does not leave one word alone on the last one. */
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
   ::selection {
     background-color: color-mix(in oklab, var(--accent) 22%, transparent);
     color: var(--ink);
@@ -192,15 +199,6 @@
   to   { transform: scaleX(1); }
 }
 
-/* A token travelling an edge of the pipeline, advanced by scroll rather than
-   by a timer. Base is parked past the end, so no token shows when static. */
-.pipe-token { stroke-dashoffset: -1; }
-
-@keyframes token-flow {
-  from { stroke-dashoffset: 0.07; }
-  to   { stroke-dashoffset: -1; }
-}
-
 @supports (animation-timeline: view()) {
   .grid-backdrop {
     animation-name: grid-drift;
@@ -227,14 +225,6 @@
     animation-fill-mode: both;
     animation-timeline: scroll(root block);
   }
-
-  .pipe-token {
-    animation-name: token-flow;
-    animation-duration: auto;
-    animation-timing-function: linear;
-    animation-fill-mode: both;
-    animation-timeline: view();
-  }
 }
 
 /*
@@ -244,8 +234,7 @@
  */
 @media (prefers-reduced-motion: reduce) {
   .grid-backdrop,
-  .rule-line,
-  .pipe-token {
+  .rule-line {
     animation: none !important;
   }
 }
@@ -307,6 +296,9 @@
 }
 
 .prose :where(code):not(:where(pre code)) {
+  /* A file path has no space to break at: one in a heading made the whole page wider
+     than the phone. */
+  overflow-wrap: anywhere;
   background-color: var(--raised);
   border: 1px solid var(--hairline);
   border-radius: 2px;

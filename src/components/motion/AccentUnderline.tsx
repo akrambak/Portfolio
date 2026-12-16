@@ -1,53 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import type { ReactNode } from "react";
-import { dur, ease } from "@/lib/motion";
-
-interface TextRevealProps {
-  /** One entry per visual line. Each is masked in separately. */
-  lines: ReactNode[];
-  className?: string;
-  lineClassName?: string;
-  delay?: number;
-}
-
-/**
- * Line-by-line mask reveal.
- *
- * Deliberately per line rather than per character: splitting a heading into
- * one span per letter wrecks how a screen reader announces it, and reads as a
- * gimmick at this scale.
- */
-export function TextReveal({
-  lines,
-  className,
-  lineClassName,
-  delay = 0,
-}: TextRevealProps) {
-  const reduced = useReducedMotion();
-
-  return (
-    <span className={className}>
-      {lines.map((line, index) => (
-        <span key={index} className="block overflow-hidden pb-[0.08em]">
-          <motion.span
-            className={"block " + (lineClassName ?? "")}
-            initial={{ opacity: 0, y: reduced ? 0 : "0.7em" }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{
-              duration: reduced ? 0 : dur.hero,
-              ease: ease.out,
-              delay: reduced ? 0 : delay + index * 0.08,
-            }}
-          >
-            {line}
-          </motion.span>
-        </span>
-      ))}
-    </span>
-  );
-}
+import { ease } from "@/lib/motion";
 
 interface UnderlineProps {
   className?: string;

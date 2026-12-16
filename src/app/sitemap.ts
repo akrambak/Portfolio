@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { SERVICES } from "@/content/services";
 import { getSortedPostsData } from "@/lib/mdxUtils";
 import { locales } from "@/i18n/config";
 import { localizedUrl } from "@/lib/seo/metadata";
@@ -7,9 +8,14 @@ type Frequency = NonNullable<MetadataRoute.Sitemap[number]["changeFrequency"]>;
 
 const PAGES: Array<{ path: string; changeFrequency: Frequency; priority: number }> = [
   { path: "/", changeFrequency: "monthly", priority: 1 },
-  { path: "/hire-me", changeFrequency: "monthly", priority: 0.95 },
-  { path: "/work", changeFrequency: "monthly", priority: 0.9 },
-  { path: "/blog", changeFrequency: "weekly", priority: 0.9 },
+  { path: "/services", changeFrequency: "monthly", priority: 0.95 },
+  ...SERVICES.map((service) => ({
+    path: `/services/${service.slug}`,
+    changeFrequency: "monthly" as const,
+    priority: 0.95,
+  })),
+  { path: "/work", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/blog", changeFrequency: "weekly", priority: 0.8 },
   { path: "/contact", changeFrequency: "yearly", priority: 0.8 },
   { path: "/about", changeFrequency: "yearly", priority: 0.7 },
   { path: "/privacy", changeFrequency: "yearly", priority: 0.2 },

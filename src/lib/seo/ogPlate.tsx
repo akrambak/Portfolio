@@ -30,7 +30,25 @@ export interface PlateText {
   compact?: boolean;
 }
 
-export function renderPlate({ kicker, before, emphasis, after, footer, figure, compact }: PlateText) {
+/**
+ * French copy carries no-break spaces ("350 €"). The renderer's font has no glyph for the
+ * narrow one and would draw a box, or fetch another font over the network to avoid it.
+ */
+function plainSpaces({ kicker, before, emphasis, after, footer, figure }: PlateText) {
+  const plain = (value: string) => value.replace(/[\u00a0\u202f]/g, " ");
+  return {
+    kicker: plain(kicker),
+    before: plain(before),
+    emphasis: emphasis && plain(emphasis),
+    after: after && plain(after),
+    footer: plain(footer),
+    figure: plain(figure),
+  };
+}
+
+export function renderPlate(text: PlateText) {
+  const { compact } = text;
+  const { kicker, before, emphasis, after, footer, figure } = plainSpaces(text);
   const verticals = Array.from({ length: 11 }, (_, i) => (i + 1) * 100);
   const horizontals = Array.from({ length: 5 }, (_, i) => (i + 1) * 105);
   const size = compact ? 54 : 70;
@@ -108,9 +126,18 @@ export function renderPlate({ kicker, before, emphasis, after, footer, figure, c
         <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
           <div style={{ color: INK, fontSize: size, lineHeight: 1.08 }}>{before}</div>
           {emphasis && (
-            <div style={{ display: "flex", flexDirection: "column" }}>
-              <div style={{ color: BLUEPRINT, fontSize: size, lineHeight: 1.08 }}>{emphasis}</div>
-              <div style={{ width: 470, height: 3, background: REDLINE, marginTop: 4 }} />
+            // A border, so the line is as wide as the words whatever the language.
+            <div
+              style={{
+                alignSelf: "flex-start",
+                color: BLUEPRINT,
+                fontSize: size,
+                lineHeight: 1.08,
+                paddingBottom: 4,
+                borderBottom: `3px solid ${REDLINE}`,
+              }}
+            >
+              {emphasis}
             </div>
           )}
           {after && <div style={{ color: INK, fontSize: size, lineHeight: 1.08 }}>{after}</div>}

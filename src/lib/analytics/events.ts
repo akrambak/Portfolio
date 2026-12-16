@@ -18,7 +18,7 @@ declare global {
   }
 }
 
-export type LeadRoute = "project" | "question" | "hiring" | "hello";
+export type LeadRoute = "project" | "question" | "hiring" | "hello" | "check";
 
 interface EventMap {
   page_view: {
@@ -33,16 +33,19 @@ interface EventMap {
     link_url: string;
   };
   email_click: { cta_location: string };
+  phone_click: { cta_location: string };
   book_call_click: { cta_location: string; link_url: string };
-  form_start: { lead_route: LeadRoute };
+  /** `form_location` tells the copies of the store check form apart (hero, service page…). */
+  form_start: { lead_route: LeadRoute; form_location?: string };
   form_route_select: { lead_route: LeadRoute };
-  form_error: { lead_route: LeadRoute; error_code: string };
+  form_error: { lead_route: LeadRoute; error_code: string; form_location?: string };
   generate_lead: {
     lead_route: LeadRoute;
     value: number;
     currency: "EUR";
     /** Shared with the server-side Meta Conversions API call, which dedupes on it. */
     event_id: string;
+    form_location?: string;
     project_type?: string;
     budget?: string;
     timeline?: string;

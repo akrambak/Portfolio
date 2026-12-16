@@ -137,17 +137,18 @@ const nextConfig: NextConfig = {
     ];
   },
 
-  // Portfolio / Modules / Themes collapsed into a single filterable /work grid.
-  // Permanent so existing inbound links and search results follow.
+  // Old addresses, each sent straight to the page that replaced it (never to another
+  // redirect). Permanent so existing inbound links and search results follow.
   // Each alias twice: unprefixed for English and under /fr. (An optional `:lang?`
   // segment in the destination 500s when it is absent, so they are spelled out.)
   async redirects() {
     const aliases: Array<[string, string]> = [
       ["/portfolio", "/work"],
-      ["/modules", "/work"],
       ["/themes", "/work"],
-      ["/freelance", "/hire-me"],
-      ["/work-with-me", "/hire-me"],
+      ["/modules", "/services/prestashop-modules"],
+      ["/hire-me", "/services"],
+      ["/freelance", "/services"],
+      ["/work-with-me", "/services"],
     ];
     return ["", "/fr"].flatMap((prefix) =>
       aliases.map(([from, to]) => ({

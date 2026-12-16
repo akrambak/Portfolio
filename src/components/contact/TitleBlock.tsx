@@ -11,7 +11,7 @@ import { ArrowRight, CTALink } from "@/components/ui/CTALink";
 /**
  * A drawing's title block, filled in by the person requesting the work.
  *
- * The rail this replaces held a mailto and the words "Remote · EU" in a column sized for far
+ * The rail this replaces held a mailto and a location in a column sized for far
  * more — configured, but unearned. Feeding it from the visitor's own answers is what makes the
  * two-column layout worth having, and the site's own devices do all the work: mono dt/dd cells,
  * a hairline grid, corner brackets, a Rule.
@@ -40,6 +40,8 @@ interface TitleBlockProps {
   facts: Array<{ key: string; label: string; value: string | null }>;
   email: string | null;
   directLabel: string;
+  phone?: { href: string; label: string } | null;
+  phoneLabel?: string;
   /** Live cells, printed in as they are answered. Empty on the `static` variant. */
   live?: LiveRow[];
   socials?: TitleBlockSocial[];
@@ -63,6 +65,8 @@ export function TitleBlock({
   facts,
   email,
   directLabel,
+  phone = null,
+  phoneLabel,
   live = [],
   socials = [],
   calendly = null,
@@ -101,6 +105,21 @@ export function TitleBlock({
                   className="font-mono text-xs tracking-tight text-accent transition-colors duration-200 hover:text-ink"
                 >
                   {email}
+                </a>
+              </dd>
+            </div>
+          )}
+
+          {phone && (
+            <div>
+              <dt className={DT}>{phoneLabel}</dt>
+              <dd className="mt-1">
+                <a
+                  href={`tel:${phone.href}`}
+                  data-track-location="contact"
+                  className="font-mono text-xs tracking-tight text-accent transition-colors duration-200 hover:text-ink"
+                >
+                  {phone.label}
                 </a>
               </dd>
             </div>

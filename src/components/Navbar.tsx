@@ -16,12 +16,64 @@ import { ThemeToggle } from "./ThemeToggle";
 import { dur, ease } from "@/lib/motion";
 
 const NAV_LINKS = [
+  { href: "/services", key: "services" },
   { href: "/work", key: "work" },
   { href: "/blog", key: "writing" },
   { href: "/about", key: "about" },
   { href: "/contact", key: "contact" },
-  { href: "/hire-me", key: "hire" },
 ] as const;
+
+/**
+ * The store check button, in view on every page. The home and service pages carry the
+ * form, so there it scrolls to the one on the page instead of taking the visitor away
+ * from what they were reading.
+ */
+function CheckButton({
+  pathname,
+  label,
+  onClick,
+}: {
+  pathname: string;
+  label: string;
+  onClick: () => void;
+}) {
+  const here = pathname === "/" || pathname.startsWith("/services");
+
+  // The form may already be on screen: it follows the reader down a service page. Jumping
+  // to its anchor would then throw them back to the top, so put the cursor in it instead.
+  const focusIfVisible = (event: React.MouseEvent) => {
+    const field = document.querySelector<HTMLInputElement>("#check input");
+    const box = field?.getBoundingClientRect();
+    if (!field || !box || box.top < 48 || box.bottom > window.innerHeight) return;
+    event.preventDefault();
+    field.focus({ preventScroll: true });
+  };
+
+  const props = {
+    // Left out between md and lg, where the links and the two switches fill the bar.
+    className:
+      "inline-flex h-9 items-center justify-center whitespace-nowrap rounded-[2px] bg-accent-fill px-3 font-mono text-xs tracking-tight text-accent-on transition-colors duration-200 hover:bg-ink hover:text-canvas md:hidden lg:inline-flex lg:h-8 lg:px-3.5",
+    "data-track": "go_to_check",
+    "data-track-location": "nav",
+  };
+
+  return here ? (
+    <a
+      href="#check"
+      onClick={(event) => {
+        onClick();
+        focusIfVisible(event);
+      }}
+      {...props}
+    >
+      {label}
+    </a>
+  ) : (
+    <Link href="/#check" onClick={onClick} {...props}>
+      {label}
+    </Link>
+  );
+}
 
 export default function Navbar() {
   const t = useTranslations();
@@ -97,7 +149,7 @@ export default function Navbar() {
       >
         <nav
           aria-label="Primary"
-          className="mx-auto grid h-full max-w-6xl grid-cols-[auto_1fr_auto] items-center gap-4 px-5 sm:px-8"
+          className="mx-auto flex h-full max-w-6xl items-center justify-between gap-4 px-5 sm:px-8 md:grid md:grid-cols-[auto_1fr_auto]"
         >
           <Link href="/" className="group flex shrink-0 items-center gap-2">
             {/* Drafted monogram — the mark, generated rather than drawn. */}
@@ -107,14 +159,14 @@ export default function Navbar() {
             >
               A
             </span>
-            <span className="text-[0.8rem] font-medium tracking-tight text-ink">
+            <span className="sr-only text-[0.8rem] font-medium tracking-tight text-ink min-[360px]:not-sr-only">
               akram
               <span className="hidden text-ink-faint sm:inline"> bakhouche</span>
             </span>
           </Link>
 
           {/* Centre column: Apple puts the links dead centre, not beside the mark. */}
-          <div className="hidden items-center justify-center gap-8 md:flex">
+          <div className="hidden items-center justify-center gap-6 md:flex lg:gap-8">
             {NAV_LINKS.map((link) => {
               const active = isActive(link.href);
               return (
@@ -150,7 +202,14 @@ export default function Navbar() {
             <div className="hidden sm:block">
               <LanguageSwitcher />
             </div>
-            <ThemeToggle />
+            <div className="hidden sm:block">
+              <ThemeToggle />
+            </div>
+            <CheckButton
+              pathname={pathname}
+              label={t("navigation.check")}
+              onClick={() => setMenuOpen(false)}
+            />
             <button
               ref={toggleRef}
               onClick={() => setMenuOpen((open) => !open)}
@@ -221,8 +280,9 @@ export default function Navbar() {
                 </motion.li>
               ))}
             </ul>
-            <div className="mt-8 sm:hidden">
+            <div className="-mr-3 mt-8 flex items-center justify-between sm:hidden">
               <LanguageSwitcher />
+              <ThemeToggle />
             </div>
           </motion.div>
         )}
