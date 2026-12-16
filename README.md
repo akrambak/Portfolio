@@ -1,8 +1,8 @@
 # Akram Bakhouche — Portfolio
 
-Personal portfolio for a Fullstack Web & Mobile Developer, built with the Next.js App Router. It features a bilingual (EN/FR) interface, light/dark theming, an MDX-powered blog, animated page transitions, and a contact form.
+Site of a freelance PrestaShop developer, built with the Next.js App Router. It features a bilingual (EN/FR) interface, light/dark theming, an MDX-powered blog, and two forms: a free store check and a contact form.
 
-**Live focus:** showcase profile, skills, PrestaShop modules, themes, project portfolio, and blog.
+**Who it talks to:** people who run an online store. Each service page starts from a problem they have, says what is done about it and what it costs, and leads to the free store check.
 
 ## Tech Stack
 
@@ -56,21 +56,26 @@ src/
 ├── app/                     # App Router routes
 │   ├── layout.tsx           # Root layout: fonts, metadata, GTM, ThemeProvider, <Layout>
 │   ├── template.tsx         # Route transition (re-mounts on navigation)
-│   ├── page.tsx             # Home (hero, proof, work, capabilities, writing, CTA)
-│   ├── work/                # Filterable grid: AI, e-commerce, mobile, modules, themes
+│   ├── page.tsx             # Home (hero with the store check, use cases, steps, reviews, articles)
+│   ├── services/            # Overview + one page per service, from content/services
+│   ├── work/                # Client reviews, then the builds that have an article
 │   ├── about/               # About
 │   ├── blog/                # Blog index + [slug] post pages
 │   ├── contact/             # Contact page
 │   ├── not-found.tsx        # 404
 │   ├── opengraph-image.tsx  # Generated OG image
 │   ├── sitemap.ts robots.ts # SEO surface
-│   └── api/contact/route.ts # POST endpoint for the contact form
+│   └── api/contact/route.ts # POST endpoint for both forms
 ├── components/
-│   ├── motion/              # Reveal, TextReveal, SpotlightCard, Magnetic, ScrollProgress
-│   ├── home/                # Hero, Capabilities, Testimonials
+│   ├── check/               # StoreCheck (the two-field form) and the section around it
+│   ├── services/ reviews/   # Cards, steps, FAQ, client reviews
+│   ├── motion/              # Reveal, AccentUnderline, Magnetic, ScrollProgress
 │   └── ui/                  # CTALink, PageHeader, SectionHeader
-├── config/site.ts           # Email, socials, Calendly, availability (see below)
-├── content/work.ts          # Unified work catalogue behind /work
+├── config/site.ts           # Email, phone, socials, Calendly, availability (see below)
+├── config/prices.ts         # Every price the site shows
+├── content/services/        # The service pages, both languages side by side
+├── content/reviews.ts       # Client reviews from Malt, word for word
+├── content/work.ts          # The builds on /work
 ├── i18n/                    # next-intl locale config + request handler
 └── lib/
     ├── mdxUtils.ts          # Server-only MDX reading + reading-time
@@ -84,14 +89,20 @@ memory-bank/                 # Project context docs (see below)
 
 Every outward-facing detail — email, GitHub, LinkedIn, Calendly, location, availability — lives in **`src/config/site.ts`**. Anything left `null` is treated as "not configured yet" and the UI that would show it is **not rendered at all**, so a placeholder can never ship. Fill the file in and the social row, direct-contact block and booking CTA appear on their own.
 
+**Prices** live in `src/config/prices.ts` and nowhere else. Texts quote them by name: `[[upgrade]]` becomes "€350" in English and "350 €" in French (`src/i18n/copy.ts`), in `messages/*.json` and in `src/content/services/` alike. The `/r` report pages are the exception: their price comes with each lead, from Career-OS.
+
+**Facts with a date.** Version support and legal rules on the service pages go out of date. Each page lists its `sources` and the day they were last checked (`checkedOn`): when you update one, check them all and move the date.
+
 ## Internationalization
 
-Server-side via **next-intl**, without locale-prefixed routes. The active locale is stored in a `locale` cookie (`en` | `fr`) and read in `src/i18n/request.ts`.
+Server-side via **next-intl**: English at the root, French under `/fr`. The `locale` cookie (or the browser's language on a first visit) decides where `/` leads.
+
+Every page under `src/app/[locale]` starts with `enterLocale(locale)` from `src/i18n/server.ts`, not with next-intl's `setRequestLocale`. An address with a dot in it, such as `/wp-login.php`, skips the middleware and arrives as a "locale": `enterLocale` answers 404, where the page used to fail with a 500.
 
 - Translation strings: `messages/{en,fr}.json`
 - Server components: `getTranslations()` from `next-intl/server`
 - Client components: `useTranslations()` from `next-intl`
-- UI: `LanguageSwitcher` sets the cookie and calls `router.refresh()`
+- UI: `LanguageSwitcher` opens the same page in the other language
 
 ### Adding a translation
 
@@ -107,9 +118,9 @@ Design tokens are declared CSS-first in `src/app/globals.css` using Tailwind v4'
 
 The drafting grid lives on the `<html>` background (8px minor, 64px major) rather than a pseudo-element, so nothing in the tree may paint an opaque background over it.
 
-**Schematic primitives** in `src/components/schematic/` supply the drawn chrome: `Rule`, `DimensionLine`, `CornerBrackets`, `FigureLabel` and `SchematicPlate`. `PlateHover` reveals a local grid under the cursor by writing `--mx`/`--my` inside a rAF, so nothing re-renders on mousemove.
+**Schematic primitives** in `src/components/schematic/` supply the drawn chrome: `Rule`, `CornerBrackets`, `FigureLabel` and `SchematicPlate`. `PlateHover` reveals a local grid under the cursor by writing `--mx`/`--my` inside a rAF, so nothing re-renders on mousemove.
 
-**Generated imagery, no photography.** `src/lib/plate.ts` derives a plan-view from a hash of each work item's slug (FNV-1a seeding mulberry32) — deterministic on purpose, since `Math.random()` would produce different geometry on server and client and surface as a hydration mismatch. `PipelineSchematic` on the home page is an annotated plan of a real agent pipeline.
+**Generated imagery, no photography.** `src/lib/plate.ts` derives a plan-view from a hash of each work item's slug (FNV-1a seeding mulberry32) — deterministic on purpose, since `Math.random()` would produce different geometry on server and client and surface as a hydration mismatch.
 
 All motion constants live in `src/lib/motion.ts`. Every animated component gates on `useReducedMotion()`, backed by a global `prefers-reduced-motion` rule in `globals.css`.
 
@@ -117,7 +128,7 @@ All motion constants live in `src/lib/motion.ts`. Every animated component gates
 
 ## Routing
 
-`/portfolio`, `/modules` and `/themes` were merged into the filterable `/work` grid and now issue permanent redirects (see `next.config.ts`).
+Old addresses issue permanent redirects, in both languages (see `next.config.ts`): `/portfolio` and `/themes` go to `/work`, `/modules` to `/services/prestashop-modules`, and `/hire-me`, `/freelance` and `/work-with-me` to `/services`.
 
 ## Theming
 
@@ -146,7 +157,10 @@ Add a post by dropping a new `.mdx` file into `content/blog/`.
 
 ## Contact Form
 
-`ContactForm` posts to `POST /api/contact`, which validates `name`, `email`, `subject` and `message`, then delivers the enquiry by SMTP through `src/lib/mail.ts`.
+Two forms post to `POST /api/contact`, which validates the submission, then delivers it by SMTP through `src/lib/mail.ts`:
+
+- `ContactRouter` on `/contact` asks for `name`, `email` and `message`, plus a few questions that depend on the subject (`src/lib/enquiry.ts`).
+- `StoreCheck` on the home and service pages asks for a store address and an email, and arrives as "Store check — <domain>". The address is only written into the email: the server never visits it.
 
 In production that means the **VPS's own Postfix** on `127.0.0.1:25`: since the site's MX is the same machine, a submission is one loopback hop and a local delivery. `From` is a domain-owned `noreply@` address (an envelope sender the domain does not own fails SPF/DMARC); the visitor goes in `Reply-To`. Every transport setting is env-driven — see `.env.production.example` — so switching to an authenticated relay is configuration, not code.
 
@@ -159,7 +173,7 @@ Locally the route will try `127.0.0.1:25` and fail unless you point `SMTP_HOST` 
 Tags live in **Google Tag Manager** (`NEXT_PUBLIC_GTM_ID`, default `GTM-MD68KMQC`), loaded in `src/app/[locale]/layout.tsx`. The code only emits events; GA4, Google Ads, Meta Pixel and Microsoft Clarity are configured in the GTM UI.
 
 - **Consent** — `src/lib/consent.ts` sets Google Consent Mode v2 to *denied* inline, before GTM loads, and `ConsentBanner` records the visitor's choice (analytics / marketing) in a first-party `consent` cookie. In GTM, gate GA4 and Clarity on `analytics_storage`, and Meta and Ads on `ad_storage`.
-- **Events** — `src/lib/analytics/events.ts` is the typed contract for the dataLayer: `page_view`, `cta_click`, `email_click`, `book_call_click`, `form_start`, `form_route_select`, `form_error` and `generate_lead` (with a value, `event_id` and a hashed email for Enhanced Conversions). To track a CTA, give `CTALink` a `trackId`.
+- **Events** — `src/lib/analytics/events.ts` is the typed contract for the dataLayer: `page_view`, `cta_click`, `email_click`, `phone_click`, `book_call_click`, `form_start`, `form_route_select`, `form_error` and `generate_lead` (with a value, `event_id` and a hashed email for Enhanced Conversions). A store check is a `generate_lead` with `lead_route: "check"`, and `form_location` says which copy of the form it came from. To track a CTA, give `CTALink` a `trackId`.
 - **Server-side leads** — after an enquiry is delivered, `/api/contact` reports a `Lead` to the Meta Conversions API (`src/lib/metaCapi.ts`), only with marketing consent. Meta deduplicates it against the Pixel by `event_id`. The call is off until `META_PIXEL_ID` and `META_CAPI_TOKEN` are set in `.env.production`.
 - **CSP** — every tag origin is listed in `next.config.ts`. A tag added in GTM without its origin there is blocked.
 
