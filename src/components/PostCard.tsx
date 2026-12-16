@@ -7,6 +7,10 @@ interface PostCardProps {
   post: Post<PostFrontmatter>;
   locale: string;
   readingTimeLabel: string;
+  /** h2 directly under a page's h1, h3 inside a titled section. */
+  level?: 2 | 3;
+  /** Title only on a phone: for a page where the articles are not the main subject. */
+  compact?: boolean;
 }
 
 function formatDate(dateString: string, locale: string): string {
@@ -17,7 +21,14 @@ function formatDate(dateString: string, locale: string): string {
   });
 }
 
-export function PostCard({ post, locale, readingTimeLabel }: PostCardProps) {
+export function PostCard({
+  post,
+  locale,
+  readingTimeLabel,
+  level = 3,
+  compact = false,
+}: PostCardProps) {
+  const Heading = level === 2 ? "h2" : "h3";
   const { slug, frontmatter } = post;
   const { title, date, excerpt, category, tags } = frontmatter;
 
@@ -29,24 +40,35 @@ export function PostCard({ post, locale, readingTimeLabel }: PostCardProps) {
           <span aria-hidden="true" className="h-3 w-px bg-hairline-strong" />
           <span>{readingTimeLabel}</span>
           {category && (
-            <span className="ml-auto text-accent-2 normal-case tracking-normal">
+            <span className="text-accent-2 normal-case tracking-normal sm:ml-auto">
               {category}
             </span>
           )}
         </div>
 
-        <h3 className="font-display text-xl font-medium leading-snug tracking-[-0.02em] text-ink sm:text-2xl">
+        <Heading className="font-display text-xl font-medium leading-snug tracking-[-0.02em] text-ink sm:text-2xl">
           <Link
             href={`/blog/${slug}`}
             className="after:absolute after:inset-0 after:content-['']"
           >
             {title}
           </Link>
-        </h3>
+        </Heading>
 
-        <p className="mt-3 flex-grow text-sm leading-relaxed text-ink-muted">{excerpt}</p>
+        <p
+          className={
+            "mt-3 flex-grow text-sm leading-relaxed text-ink-muted" +
+            (compact ? " hidden sm:block" : "")
+          }
+        >
+          {excerpt}
+        </p>
 
-        <div className="mt-6 flex items-end justify-between gap-4">
+        <div
+          className={
+            "mt-6 items-end justify-between gap-4 " + (compact ? "hidden sm:flex" : "flex")
+          }
+        >
           {tags && tags.length > 0 && (
             <ul className="flex flex-wrap gap-1.5">
               {tags.slice(0, 3).map((tag) => (

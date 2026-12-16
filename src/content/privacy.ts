@@ -12,7 +12,7 @@ import type { Locale } from "@/i18n/config";
  * `{email}` is replaced with site.email.
  */
 
-export const PRIVACY_UPDATED = "2026-11-09";
+export const PRIVACY_UPDATED = "2026-12-16";
 
 export type PrivacyBlock =
   | { kind: "p"; text: string }
@@ -68,6 +68,12 @@ const en: PrivacyContent = {
               "3 years after our last exchange, unless we sign a contract (then as long as accounting law requires)",
             ],
             [
+              "Free store check: your store's address, your email, and the language and page you sent it from",
+              "Looking at your store's public pages and replying to you",
+              "Steps taken at your request before a contract (Art. 6(1)(b))",
+              "3 years after our last exchange, unless we sign a contract (then as long as accounting law requires)",
+            ],
+            [
               "IP address and time of a form submission",
               "Rate limiting and spam protection; written to the server log with your email",
               "Legitimate interest in keeping the form usable (Art. 6(1)(f))",
@@ -86,7 +92,7 @@ const en: PrivacyContent = {
               "90 days in the cookies; the platforms apply their own retention",
             ],
             [
-              "If you accepted advertising cookies and send the contact form: a one-way hash of your email, your IP address and browser type, sent from my server to Meta",
+              "If you accepted advertising cookies and send one of the forms: a one-way hash of your email, your IP address and browser type, sent from my server to Meta",
               "Counting the enquiry as an ad conversion even when a browser blocks the Meta tag",
               "Your consent (Art. 6(1)(a))",
               "Meta's own retention; I keep no copy beyond the enquiry itself",
@@ -244,6 +250,12 @@ const fr: PrivacyContent = {
               "3 ans après notre dernier échange, sauf contrat signé (puis la durée imposée par les obligations comptables)",
             ],
             [
+              "Vérification gratuite de votre boutique : l'adresse de la boutique, votre e-mail, la langue et la page d'envoi",
+              "Regarder les pages publiques de votre boutique et vous répondre",
+              "Mesures précontractuelles prises à votre demande (art. 6.1.b)",
+              "3 ans après notre dernier échange, sauf contrat signé (puis la durée imposée par les obligations comptables)",
+            ],
+            [
               "Adresse IP et heure d'envoi du formulaire",
               "Limitation du nombre d'envois et lutte contre le spam ; inscrites avec votre e-mail dans le journal du serveur",
               "Intérêt légitime à garder le formulaire utilisable (art. 6.1.f)",
@@ -262,7 +274,7 @@ const fr: PrivacyContent = {
               "90 jours dans les cookies ; les plateformes appliquent leur propre durée",
             ],
             [
-              "Si vous avez accepté les cookies publicitaires et envoyez le formulaire : une empreinte irréversible (hachage) de votre e-mail, votre adresse IP et votre navigateur, envoyés par mon serveur à Meta",
+              "Si vous avez accepté les cookies publicitaires et envoyez l'un des formulaires : une empreinte irréversible (hachage) de votre e-mail, votre adresse IP et votre navigateur, envoyés par mon serveur à Meta",
               "Compter la demande comme conversion publicitaire même si le navigateur bloque la balise Meta",
               "Votre consentement (art. 6.1.a)",
               "Durée propre à Meta ; je n'en conserve aucune copie au-delà de la demande elle-même",

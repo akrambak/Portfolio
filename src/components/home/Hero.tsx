@@ -1,112 +1,90 @@
-"use client";
-
-import { motion, useReducedMotion } from "framer-motion";
 import { useTranslations } from "next-intl";
+import { StoreCheck } from "@/components/check/StoreCheck";
+import { AccentUnderline } from "@/components/motion/AccentUnderline";
 import { StatusPill } from "@/components/StatusPill";
-import { AccentUnderline, TextReveal } from "@/components/motion/TextReveal";
-import { PipelineSchematic } from "@/components/home/PipelineSchematic";
-import { FigureLabel } from "@/components/schematic/FigureLabel";
-import { ArrowRight, CTALink } from "@/components/ui/CTALink";
 import { configured, site } from "@/config/site";
-import { dur, ease } from "@/lib/motion";
+import { maltFigures } from "@/content/reviews";
+import type { Locale } from "@/i18n/config";
 
-const SIGNALS = ["Claude SDK", "Laravel", "Flutter", "PrestaShop", "TypeScript"];
-
-export function Hero() {
+/**
+ * What I do, the form to ask for it, and three reasons to believe it.
+ *
+ * Nothing here waits for an animation or for JavaScript to become visible: this is the
+ * first screen, often on a phone in a shop, and every second it stays blank loses people.
+ * Only the ruled line under the accent phrase draws itself.
+ */
+export function Hero({ locale }: { locale: Locale }) {
   const t = useTranslations();
-  const reduced = useReducedMotion();
+  const { rating, count } = maltFigures(locale);
 
-  // Booking is the strongest intent, but only if a calendar actually exists.
-  const primaryHref = configured(site.links.calendly) ? site.links.calendly : "/contact";
-
-  const fade = (delay: number) => ({
-    initial: { opacity: 0, y: reduced ? 0 : 10 },
-    animate: { opacity: 1, y: 0 },
-    transition: {
-      duration: reduced ? 0 : dur.enter,
-      ease: ease.out,
-      delay: reduced ? 0 : delay,
+  const ratingLabel = t("proof.rating", { count });
+  const proof = [
+    { key: "stores", value: String(site.storesWorkedOn), label: t("proof.stores") },
+    {
+      key: "rating",
+      value: `${rating}/5`,
+      label: configured(site.links.malt) ? (
+        <a
+          href={site.links.malt}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline decoration-hairline-strong underline-offset-4 hover:text-ink"
+        >
+          {ratingLabel}
+        </a>
+      ) : (
+        ratingLabel
+      ),
     },
-  });
+    { key: "reply", value: t("proof.replyValue"), label: t("proof.reply") },
+  ];
 
   return (
-    <section className="mx-auto max-w-6xl px-5 pb-16 pt-10 sm:px-8 sm:pb-24 sm:pt-14">
-      <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:gap-16">
-        <div>
-          <motion.div {...fade(0)}>
-            <StatusPill label={t("hero.status")} />
-          </motion.div>
+    <section className="mx-auto max-w-6xl px-5 pb-14 pt-6 sm:px-8 sm:pb-24 sm:pt-14">
+      {/* Source order is the phone's order: the claim, the form, then the proof. */}
+      <div className="grid grid-cols-1 gap-x-16 gap-y-8 sm:gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,25rem)] lg:grid-rows-[auto_1fr]">
+        <div className="lg:col-start-1 lg:row-start-1 lg:pt-6">
+          <StatusPill label={t("hero.status")} detail={t("hero.available")} />
 
-          <h1 className="mt-8 font-display text-[clamp(2.25rem,6.4vw,4.25rem)] font-medium leading-[1.06] tracking-[-0.035em] text-ink">
-            <TextReveal
-              delay={0.1}
-              lines={[
-                t("hero.lineA"),
-                <span key="emphasis" className="relative inline-block text-accent">
-                  {t("hero.emphasis")}
-                  <AccentUnderline
-                    className="absolute -bottom-[0.1em] left-0 h-[0.1em] w-full"
-                    delay={0.75}
-                  />
-                </span>,
-                t("hero.lineB"),
-              ]}
-            />
+          <h1 className="mt-5 font-display text-[clamp(2.1rem,4vw,2.9rem)] font-medium leading-[1.1] tracking-[-0.035em] text-ink sm:mt-8">
+            {/* The spaces matter: a crawler that ignores CSS reads these as one line. */}
+            <span className="block">{t("hero.lineA")}</span>{" "}
+            <span className="relative inline-block text-accent">
+              {t("hero.emphasis")}
+              <AccentUnderline
+                className="absolute -bottom-[0.1em] left-0 h-[0.1em] w-full"
+                delay={0.4}
+              />
+            </span>{" "}
+            <span className="block">{t("hero.lineB")}</span>
           </h1>
 
-          <motion.p
-            className="mt-8 max-w-[54ch] border-l border-hairline pl-5 text-lg leading-relaxed text-ink-muted"
-            {...fade(0.45)}
-          >
+          <p className="mt-5 max-w-[54ch] border-l border-hairline-strong pl-4 text-base leading-relaxed text-ink-muted sm:mt-7 sm:pl-5 sm:text-lg">
             {t("hero.lede")}
-          </motion.p>
-
-          <motion.div className="mt-9 flex flex-wrap items-center gap-3" {...fade(0.55)}>
-            <CTALink
-              href={primaryHref as string}
-              external={configured(site.links.calendly)}
-              trackId="start_project"
-              trackLocation="hero"
-            >
-              {t("hero.ctaPrimary")}
-              <ArrowRight />
-            </CTALink>
-            <CTALink href="/blog" variant="ghost" trackId="read_writing" trackLocation="hero">
-              {t("hero.ctaSecondary")}
-            </CTALink>
-          </motion.div>
-
-          <motion.ul
-            className="mt-12 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs tracking-tight text-ink-faint"
-            {...fade(0.7)}
-          >
-            {SIGNALS.map((signal, index) => (
-              <li key={signal} className="flex items-center gap-4">
-                {index > 0 && (
-                  <span aria-hidden="true" className="h-3 w-px bg-hairline-strong" />
-                )}
-                {signal}
-              </li>
-            ))}
-          </motion.ul>
+          </p>
         </div>
 
-        {/*
-          The centrepiece: an annotated plan of a real pipeline.
-
-          Deliberately second in source order. Placing it first on mobile
-          pushed the headline to ~600px on an 812px screen — the diagram is
-          the proof, but the claim has to land before the proof.
-        */}
-        <motion.figure
-          className="border border-hairline bg-surface p-5"
-          {...fade(0.3)}
+        <div
+          id="check"
+          className="scroll-mt-16 lg:col-start-2 lg:row-span-2 lg:row-start-1"
         >
-          <PipelineSchematic />
-          <figcaption className="mt-3 border-t border-hairline pt-3">
-            <FigureLabel n={1}>{t("figure.pipeline")}</FigureLabel>
-          </figcaption>
-        </motion.figure>
+          <StoreCheck location="hero" />
+        </div>
+
+        {/* Rows on a phone, columns from there up. */}
+        <dl className="grid grid-cols-1 gap-x-8 gap-y-3 sm:grid-cols-3 lg:col-start-1 lg:row-start-2 lg:self-end lg:pb-2">
+          {proof.map((item) => (
+            <div
+              key={item.key}
+              className="flex items-baseline gap-4 border-t border-hairline-strong pt-3 sm:flex-col sm:gap-1.5 sm:pt-4"
+            >
+              <dt className="order-2 text-sm leading-snug text-ink-muted">{item.label}</dt>
+              <dd className="w-[5.5rem] shrink-0 font-display text-2xl font-medium tracking-[-0.03em] text-ink sm:w-auto sm:text-3xl">
+                {item.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );

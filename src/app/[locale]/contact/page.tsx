@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
+import { enterLocale } from "@/i18n/server";
 import type { Locale } from "@/i18n/config";
+import { Link } from "@/i18n/navigation";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { ContactRouter } from "@/components/contact/ContactRouter";
 import { PageHeader } from "@/components/ui/PageHeader";
@@ -14,14 +16,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return pageMetadata({
     locale,
     path: "/contact",
-    title: t("contactPage.title"),
+    title: t("contactPage.metaTitle"),
     description: t("contactPage.lede"),
   });
 }
 
 export default async function ContactPage({ params }: PageProps) {
   const { locale } = await params;
-  setRequestLocale(locale);
+  enterLocale(locale);
   const t = await getTranslations();
 
   return (
@@ -32,6 +34,21 @@ export default async function ContactPage({ params }: PageProps) {
         lede={t("contactPage.lede")}
       />
 
+      <p className="-mt-6 mb-12 max-w-[62ch] border-l-2 border-accent-2 pl-5 text-base leading-relaxed text-ink">
+        {t.rich("contactPage.checkNote", {
+          link: (chunks) => (
+            <Link
+              href="/#check"
+              data-track="go_to_check"
+              data-track-location="contact"
+              className="text-accent underline decoration-hairline-strong underline-offset-4 transition-colors duration-200 hover:text-ink"
+            >
+              {chunks}
+            </Link>
+          ),
+        })}
+      </p>
+
       {/*
         The router owns its own two-column grid, so there is no longer a page-level branch that
         can render an empty half. The `configured()` guards move down into the title block
@@ -40,7 +57,8 @@ export default async function ContactPage({ params }: PageProps) {
       <ContactRouter
         siteName={site.name}
         email={configured(site.email) ? site.email : null}
-        location={configured(site.location) ? site.location : null}
+        phone={site.phone}
+        location={site.location?.[locale] ?? null}
         socials={activeSocials()}
         calendly={configured(site.links.calendly) ? site.links.calendly : null}
       />

@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useLocale, useTranslations } from "next-intl";
 import { PostCard } from "@/components/PostCard";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { Link } from "@/i18n/navigation";
 import type { Post, PostFrontmatter } from "@/lib/mdxUtils";
 import { dur, ease } from "@/lib/motion";
 
@@ -18,10 +19,18 @@ export default function BlogClientPage({ allPosts }: BlogClientPageProps) {
   const reduced = useReducedMotion();
   const [selectedTag, setSelectedTag] = useState<string | null>(null);
 
-  const tags = useMemo(
-    () => Array.from(new Set(allPosts.flatMap((post) => post.frontmatter.tags ?? []))).sort(),
-    [allPosts],
-  );
+  // Only tags that narrow the list: one that keeps a single article, or all of them, is a
+  // button that does nothing useful.
+  const tags = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const tag of allPosts.flatMap((post) => post.frontmatter.tags ?? [])) {
+      counts.set(tag, (counts.get(tag) ?? 0) + 1);
+    }
+    return [...counts]
+      .filter(([, count]) => count > 1 && count < allPosts.length)
+      .map(([tag]) => tag)
+      .sort();
+  }, [allPosts]);
 
   const filteredPosts = useMemo(
     () =>
@@ -38,6 +47,22 @@ export default function BlogClientPage({ allPosts }: BlogClientPageProps) {
         title={t("blogPage.title")}
         lede={t("blogPage.lede")}
       />
+
+      {/* Store owners land here too, from search or from a shared link. */}
+      <p className="-mt-6 mb-12 max-w-[62ch] border-l-2 border-accent-2 pl-5 text-base leading-relaxed text-ink">
+        {t.rich("blogPage.ownerNote", {
+          link: (chunks) => (
+            <Link
+              href="/services"
+              data-track="see_services"
+              data-track-location="blog"
+              className="text-accent underline decoration-hairline-strong underline-offset-4 transition-colors duration-200 hover:text-ink"
+            >
+              {chunks}
+            </Link>
+          ),
+        })}
+      </p>
 
       {tags.length > 0 && (
         <div
@@ -118,6 +143,7 @@ export default function BlogClientPage({ allPosts }: BlogClientPageProps) {
                 transition={{ duration: reduced ? 0 : dur.base, ease: ease.out }}
               >
                 <PostCard
+                  level={2}
                   post={post}
                   locale={locale}
                   readingTimeLabel={t("writingSection.readingTime", {

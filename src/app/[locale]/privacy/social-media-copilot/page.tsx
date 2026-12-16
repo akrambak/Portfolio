@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { setRequestLocale } from "next-intl/server";
+import { enterLocale } from "@/i18n/server";
 import type { Locale } from "@/i18n/config";
 import { LegalDocument } from "@/components/legal/LegalDocument";
 import { pageMetadata } from "@/lib/seo/metadata";
@@ -10,6 +10,7 @@ type PageProps = { params: Promise<{ locale: Locale }> };
 /** The privacy policy URL registered with LinkedIn, Meta and X for Social Media CoPilot. */
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale } = await params;
+  enterLocale(locale);
   const content = COPILOT_PRIVACY[locale];
   return pageMetadata({
     locale,
@@ -21,7 +22,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function CopilotPrivacyPage({ params }: PageProps) {
   const { locale } = await params;
-  setRequestLocale(locale);
+  enterLocale(locale);
 
   return (
     <LegalDocument

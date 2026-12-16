@@ -1,387 +1,322 @@
 {
   "navigation": {
     "home": "Home",
-    "work": "Work",
-    "writing": "Writing",
+    "services": "Services",
+    "work": "Reviews",
+    "writing": "Articles",
     "about": "About",
     "contact": "Contact",
+    "check": "Check my store",
     "openMenu": "Open menu",
-    "closeMenu": "Close menu",
-    "hire": "Hire me"
+    "closeMenu": "Close menu"
   },
   "hero": {
-    "status": "Available for new projects",
-    "lineA": "I design and ship",
-    "emphasis": "AI-augmented",
-    "lineB": "fullstack products.",
-    "lede": "Eight years turning Laravel, PrestaShop and Flutter codebases into revenue. Now I wire Claude agents, eval harnesses and prompt-caching pipelines into them — without a rewrite.",
-    "ctaPrimary": "Start a project",
-    "ctaSecondary": "Read the writing",
-    "scroll": "Scroll"
+    "status": "Freelance PrestaShop developer",
+    "available": "available",
+    "lineA": "Your PrestaShop store,",
+    "emphasis": "up to date",
+    "lineB": "and easier to run.",
+    "lede": "I handle the upgrade, build the modules your store lacks, and use AI to take repetitive work off your team. Send me your store's address: I tell you what to fix first, for free."
   },
   "proof": {
-    "years": {
-      "value": "8",
-      "suffix": "+",
-      "label": "Years shipping production code"
+    "stores": "PrestaShop stores I have worked on",
+    "rating": "average of {count} client ratings on Malt",
+    "replyValue": "1 day",
+    "reply": "to get an answer, on working days"
+  },
+  "storeCheck": {
+    "title": "Free store check",
+    "lede": "Two fields, no password. I reply by email within one working day.",
+    "store": "Your store's address",
+    "storePlaceholder": "yourstore.com",
+    "email": "Your email",
+    "submit": "Check my store for free",
+    "sending": "Sending...",
+    "errorStore": "Enter your store's address",
+    "errorStoreFormat": "It should look like yourstore.com",
+    "errorEmail": "I need your email to answer you",
+    "getTitle": "What I send you back",
+    "get": {
+      "version": "Whether your version still gets security fixes",
+      "missing": "What is missing from your product pages",
+      "first": "What to fix first, and what can wait"
     },
-    "cost": {
-      "value": "80",
-      "suffix": "%",
-      "label": "Inference cost cut with prompt caching"
+    "privacyNote": "I use your email to answer you. No newsletter. <link>How I handle your data</link>.",
+    "successTitle": "Got it: {store}",
+    "successBody": "I will look at your store and reply to {email} within one working day. If nothing arrives, check your spam folder.",
+    "successTalk": "Prefer to talk? Book a call of 15 to 25 minutes, or phone me.",
+    "successBook": "Book a call",
+    "successAgain": "Wrong address? Send it again"
+  },
+  "useCases": {
+    "eyebrow": "What I do",
+    "title": "Does one of these sound like your store?",
+    "lede": "Four common problems, what I do about each one, and what it costs.",
+    "link": "{service}: steps and price",
+    "otherTitle": "Something else?",
+    "otherBody": "A bug at checkout, a missing function, a Magento store, or someone to look after your store every month: I do that too.",
+    "otherCta": "Tell me what is wrong"
+  },
+  "steps": {
+    "eyebrow": "How it works",
+    "title": "You know the price before I touch anything",
+    "one": {
+      "title": "You send your store's address",
+      "body": "Two fields. No password, nothing to install."
     },
-    "languages": {
-      "value": "2",
-      "suffix": "",
-      "label": "Working languages, FR and EN"
+    "two": {
+      "title": "I tell you what I found",
+      "body": "Within one working day, in plain words. If nothing needs fixing, I say so."
+    },
+    "three": {
+      "title": "You get a written price",
+      "body": "The work, the price and the date. Nothing starts before your yes."
+    },
+    "four": {
+      "title": "I work on a copy, you approve",
+      "body": "Your store keeps selling. You get a written update every week, and it goes live when you say yes."
     }
   },
-  "capabilities": {
-    "eyebrow": "What I actually do",
-    "title": "AI work that survives contact with production",
-    "lede": "Demos are easy. These are the parts that decide whether an AI feature is still working in three months.",
-    "agents": {
-      "title": "Agent architecture",
-      "body": "Multi-step Claude SDK agents: tool loops, structured output, retries, and graceful degradation when the model returns something unexpected."
-    },
-    "evals": {
-      "title": "Evals before production",
-      "body": "Fixture-based regression harnesses with tolerance bands, run on every prompt edit and every model update. Silent drift fails CI instead of reaching users."
-    },
-    "cost": {
-      "title": "Cost engineering",
-      "body": "Prompt caching, batching and model routing. One production bill dropped roughly 80% in a single afternoon — same calls, same model, same outputs."
-    },
-    "legacy": {
-      "title": "AI into code that already exists",
-      "body": "Five proven insertion points for bolting agents onto Laravel and PrestaShop apps that are already earning, without pausing the roadmap."
-    },
-    "fullstack": {
-      "title": "Fullstack delivery",
-      "body": "Laravel, Vue, Flutter, Firebase, MySQL. End to end, A to Z, including the maintenance nobody volunteers for."
-    }
-  },
-  "workSection": {
-    "eyebrow": "Selected work",
-    "title": "Things I built",
-    "lede": "A few systems worth opening up. Each AI project has a full architecture write-up behind it.",
-    "viewAll": "See all work"
-  },
-  "workPage": {
-    "eyebrow": "Work",
-    "title": "Everything, in one grid",
-    "lede": "AI systems, e-commerce builds, mobile apps, PrestaShop modules and storefront themes.",
-    "filterLabel": "Filter work by type",
-    "empty": "Nothing in this category yet.",
-    "caseStudy": "Read the write-up",
-    "filters": {
-      "all": "All",
-      "ai": "AI",
-      "ecommerce": "E-commerce",
-      "mobile": "Mobile",
-      "module": "Modules",
-      "theme": "Themes"
-    }
+  "reviews": {
+    "eyebrow": "Clients",
+    "title": "What clients say",
+    "lede": "Written on Malt, a freelance platform, after a project with me. The average is {rating} out of 5, over {count} ratings.",
+    "viewAll": "Read more reviews",
+    "anonymous": "Malt client",
+    "translated": "translated from French",
+    "stars": "{rating} out of 5"
   },
   "writingSection": {
-    "eyebrow": "Writing",
-    "title": "Notes from production",
-    "lede": "Patterns, costs and failure modes from shipping AI features into real codebases.",
+    "eyebrow": "Articles",
+    "title": "Want to check my work first?",
+    "lede": "These articles show how I build things, with the code and the mistakes. They are written for developers: send them to yours.",
     "viewAll": "All articles",
-    "readMore": "Read",
     "readingTime": "{minutes} min read"
   },
-  "blogPage": {
-    "eyebrow": "Writing",
-    "title": "Notes from production",
-    "lede": "Architecture write-ups, patterns and cost math from wiring Claude into apps that were already live.",
-    "filterBy": "Filter",
-    "clear": "Clear",
-    "empty": "No articles match that filter.",
-    "backToAll": "All articles",
-    "publishedOn": "Published {date}"
+  "closing": {
+    "eyebrow": "Next step",
+    "title": "Find out where your store stands",
+    "body": "It is free, it takes you a minute, and you owe me nothing. If your store is fine, you get an email that says so.",
+    "talkTitle": "Prefer to talk?",
+    "talkBody": "A call of 15 to 25 minutes, in English or in French. You describe the problem, I tell you what I would do.",
+    "bookCall": "Book a call",
+    "phone": "Phone",
+    "email": "Email"
   },
-  "aboutPage": {
-    "eyebrow": "About",
-    "title": "Eight years of shipping, pointed at AI",
-    "lede": "I am a fullstack developer who spent most of a decade making e-commerce and mobile products work, and now spends it making AI features work inside them.",
-    "storyTitle": "The short version",
-    "story1": "I started where a lot of European web developers start: PHP, PrestaShop, and stores that had to stay online through Black Friday. That taught me the thing that matters most about production software — it is not the feature that is hard, it is the failure mode.",
-    "story2": "Over eight years that widened into Laravel APIs, Vue dashboards, and Flutter apps on Firebase. A to Z delivery: scoping, building, deploying, and then living with what I shipped.",
-    "story3": "When LLMs became genuinely useful I did not switch careers, I pointed the same discipline at them. Agents that retry properly. Prompts that are regression-tested. Caching that is measured rather than assumed. The writing on this site is that work, in the open.",
-    "timelineTitle": "Trajectory",
-    "timeline": {
-      "one": {
-        "period": "Now",
-        "title": "AI-augmented fullstack",
-        "body": "Claude SDK agents, eval harnesses and cost engineering, bolted onto products that are already earning."
+  "servicesPage": {
+    "metaTitle": "PrestaShop services and prices",
+    "metaDescription": "PrestaShop upgrades from [[upgrade]], custom modules from [[modules]], AI for product pages, legal information checks. Work on a copy, price fixed before I start.",
+    "eyebrow": "Services",
+    "title": "What I do for your store, and what it costs",
+    "lede": "I update PrestaShop and Magento stores, repair them, and build what they lack. Every job starts with a free look at your store and a written price.",
+    "listTitle": "What brings you here?",
+    "moreTitle": "I also do this",
+    "more": {
+      "bugs": {
+        "title": "Bugs and small changes",
+        "body": "A payment that fails, a page that stays white, a button in the wrong place. My smallest job is [[upgrade]], so group your small fixes into one."
       },
-      "two": {
-        "period": "Recent",
-        "title": "Mobile and modern frontend",
-        "body": "Flutter and Vue apps on Firebase, plus the Laravel APIs underneath them."
+      "monthly": {
+        "title": "Your store, every month",
+        "body": "Updates, security fixes, small changes, and someone who answers when something breaks. We agree in writing on what is included and on the monthly price."
       },
-      "three": {
-        "period": "Foundation",
-        "title": "E-commerce at scale",
-        "body": "PrestaShop stores, custom modules and themes, and the maintenance that comes after launch."
+      "magento": {
+        "title": "Magento stores",
+        "body": "The same work, with the same steps: security updates, repairs, new functions."
+      },
+      "apps": {
+        "title": "Something other than a store",
+        "body": "A web app with Laravel, a mobile app with Flutter, or a link between your store and another tool."
       }
     },
-    "stackTitle": "Stack",
-    "philosophyTitle": "How I work",
-    "philosophy": "Ship the smallest thing that proves the idea, instrument it so you know when it breaks, then make it fast. I take critical feedback well and I stay for the maintenance — which is usually the part that decides whether a project was worth doing.",
-    "highlightsTitle": "Good to know",
-    "highlights": {
-      "bilingual": {
-        "label": "Bilingual",
-        "value": "French and English, spoken and written"
-      },
-      "projectManagement": {
-        "label": "Delivery",
-        "value": "A-to-Z project management, open to challenge, and around for the maintenance"
-      }
-    }
-  },
-  "hirePage": {
-    "metaTitle": "Hire me — EU catalogue compliance & AI-shopping readiness",
-    "metaDescription": "GPSR enforcement is live and EUDR lands 30 December 2026. I audit PrestaShop and Laravel product catalogues for regulatory exposure and AI-shopping visibility, then build the agent that fixes them — with a human approving every change.",
-    "eyebrow": "Engagement",
-    "title": "Your product catalogue is now a legal document.",
-    "lede": "Most EU stores still treat it like marketing copy. I audit PrestaShop and Laravel catalogues for what regulators require and what AI shopping agents need, then build the system that fixes both — with a human approving every single change.",
-    "ctaPrimary": "Book a scope call",
-    "ctaSecondary": "Email me instead",
-    "problemEyebrow": "The problem",
-    "problemTitle": "Two deadlines landed on the same file",
-    "problem1": "Since December 2024, every product you sell in the EU needs a named Responsible Person, a traceable identifier, and safety information in the language of the country you are selling into — visible before purchase, not buried in a PDF. Marketplaces already delist listings that do not have it.",
-    "problem2": "Separately, and for completely different reasons, those same missing fields are why AI shopping assistants recommend your competitor instead of you. A store with a modest catalogue and clean structured data gets surfaced. A store with a rich catalogue and gaps gets skipped.",
-    "problemKicker": "One artefact. Two deadlines. Most catalogues fail both — and the work to fix them is the same work.",
-    "deadlines": {
-      "gpsr": {
-        "when": "Live since Dec 2024",
-        "what": "GPSR",
-        "body": "Enforcement phase. Responsible Person, product identifier, and per-language safety information, or the listing comes down."
-      },
-      "eudr": {
-        "when": "30 December 2026",
-        "what": "EUDR",
-        "body": "Large operators first. Penalties start at 4% of EU-wide turnover, which makes this the most expensive data-quality problem on your roadmap."
-      },
-      "agents": {
-        "when": "Already happening",
-        "what": "Agentic shopping",
-        "body": "A growing share of orders now begins inside an AI assistant. Incomplete structured data does not rank badly — it is simply invisible."
-      }
-    },
-    "offersEyebrow": "The work",
-    "offersTitle": "Three ways in",
-    "offersLede": "A ladder, not a menu. Each rung tells you whether the next one is worth it, so you never buy the big thing on faith.",
-    "offers": {
-      "audit": {
-        "name": "Catalogue Audit",
-        "timeline": "3–5 days · fixed scope",
-        "price": "€1,500–2,500",
-        "body": "I ingest your product feed and score every SKU on two axes: regulatory exposure (Responsible Person, identifiers, warnings, per-language coverage) and agent-readiness (the structured attributes AI shopping surfaces need to recommend you at all). You get a per-SKU report and an aggregate scorecard showing exactly which products would fail enforcement today and which are invisible to AI search.",
-        "note": "No system access required — a feed export is enough. Credited against the build if you go ahead."
-      },
-      "build": {
-        "name": "Compliance & Agent-Readiness Build",
-        "timeline": "3–6 weeks · fixed scope",
-        "price": "€8,000–18,000",
-        "body": "I build the agent that fixes the catalogue and keeps it fixed. It reads your products, drafts the missing descriptions, attributes and safety text, and routes every proposed change into an approval queue you control. Ships with an evaluation harness so the scoring cannot silently drift, and a dashboard your team — or your auditor — can actually read.",
-        "note": "Nothing reaches your live catalogue without a human clicking approve. That is the architecture, not a setting. Work-for-hire, runs on your infrastructure."
-      },
-      "watch": {
-        "name": "Run & Watch",
-        "timeline": "Ongoing · 6-month minimum",
-        "price": "€800–2,500/mo",
-        "body": "Catalogues change and so do the rules. Supplier feeds update, you add SKUs, and EUDR, the Digital Product Passport and PPWR all arrive on a schedule. I re-audit on a cadence, surface only what is newly broken rather than the same list every month, and include a monthly scorecard plus an agreed number of approved fixes.",
-        "note": "A standing re-audit, not a support contract. Cancellable at six months."
-      }
-    },
-    "filterEyebrow": "Scope",
-    "filterTitle": "What I don't take on",
-    "filterLede": "Leading with the no's saves us both a call. If you are on this list, we are not a fit, and I would rather you found that out here.",
-    "filter": {
-      "rate": "Day rates under €600 — this is specialist work, not general fullstack",
-      "unscoped": "\"Let's talk about AI\" with no specific problem behind it",
-      "crypto": "Crypto and web3 speculative projects",
-      "rewrite": "Greenfield rewrites and platform migrations — I make your current stack work",
-      "onsite": "On-site work. Fully remote only",
-      "short": "Engagements under two weeks — not long enough to ship anything I would sign",
-      "scraping": "Anything requiring me to scrape a competitor's storefront"
-    },
-    "proofEyebrow": "Diligence",
-    "proofTitle": "Check my work before you hire me",
-    "proofLede": "I am early enough in this practice that I do not have a wall of client logos. What I have instead is a system you can inspect — which, for a compliance decision, is arguably the better evidence.",
-    "proof": {
-      "ruleset": {
-        "label": "The published ruleset",
-        "body": "Every rule cites the regulation and article it derives from. You can read exactly what I check, and disagree with it, before any money changes hands."
-      },
-      "corpus": {
-        "label": "The evaluation corpus",
-        "body": "Hand-labelled product records the scoring engine is regression-tested against on every commit. Precision and recall are reported separately, because a false alarm and a missed violation fail you in very different ways."
-      },
-      "report": {
-        "label": "Aggregate findings",
-        "body": "A published report on catalogue compliance across real EU storefronts. If your store is in the sample, I will tell you."
-      },
-      "selfHosted": {
-        "label": "It can run on your own hardware",
-        "body": "The whole pipeline works against a self-hosted model. If your catalogue data is not allowed to leave your infrastructure, it does not have to."
-      }
-    },
-    "processEyebrow": "Process",
-    "processTitle": "How an engagement runs",
-    "stepLabel": "Step {n}",
-    "process": {
-      "one": {
-        "title": "Scope call — free, 25 minutes",
-        "body": "Tell me your platform, roughly how many SKUs, and which countries you sell into. I will tell you whether there is a real problem here, what shape the engagement would take, and a price range. If there is nothing to fix, I will say so."
-      },
-      "two": {
-        "title": "Audit",
-        "body": "You send a product feed export — no credentials, no system access. The scorecard comes back within five working days, with the offending field quoted on every finding so you can verify each one yourself."
-      },
-      "three": {
-        "title": "Written proposal, within 48 hours",
-        "body": "Scope, deliverables, timeline, price, and an explicit list of what is out of scope. One round of revisions included."
-      },
-      "four": {
-        "title": "Build and handover",
-        "body": "Async by default. Working code on a branch you can pull at any time, Loom updates twice a week, no daily standups. Handover is code plus docs plus a recorded walkthrough, and two weeks of email support after."
-      }
-    },
-    "faqEyebrow": "Questions",
-    "faqTitle": "Before you book",
+    "faqTitle": "Questions before you write to me",
     "faq": {
-      "compliant": {
-        "q": "Does this make me compliant?",
-        "a": "No — and be suspicious of anyone who says it does. I report detected gaps against a published, versioned ruleset, with the offending field quoted so you can check every finding. Where the data is genuinely ambiguous the report says so rather than guessing. It is an engineering audit, not legal advice, and it does not replace your counsel."
+      "free": {
+        "q": "Is the store check really free?",
+        "a": "Yes. I look at what your store shows publicly and reply by email. You owe me nothing afterwards, and I do not add you to a mailing list."
       },
-      "dataLeaves": {
-        "q": "Does my catalogue data leave my servers?",
-        "a": "Only if you want it to. The pipeline can run entirely against a self-hosted model on your own infrastructure, so no product data crosses a border or reaches a third-party API. It is a build-time choice and it costs a little more."
+      "access": {
+        "q": "Do you need my passwords?",
+        "a": "Not for the check: I only look at public pages. For the work itself, you create an account for me, and you delete it when we are done."
       },
-      "autopilot": {
-        "q": "Will an AI rewrite my product copy without asking?",
-        "a": "No. Every proposed change sits in an approval queue until a person approves it. The system is built so that it cannot write to a live catalogue on its own — that constraint is structural, not a checkbox someone could turn off later."
+      "price": {
+        "q": "Can the price change along the way?",
+        "a": "Only if you ask for something more. The price is written down before I start, with the work it covers."
       },
-      "invent": {
-        "q": "What stops it inventing a Responsible Person address?",
-        "a": "It can only propose content derivable from data you supplied. Where the source data is missing, you get a flag — never a plausible-looking fabricated value. That rule matters more here than almost anywhere else, because a confident invention is a legal problem rather than an embarrassment."
+      "who": {
+        "q": "Who does the work?",
+        "a": "I do. I work alone and do not subcontract, so the person who answers you is the person who works on your store."
       },
-      "versions": {
-        "q": "Which platforms and versions?",
-        "a": "PrestaShop 1.6 through 8.x, Laravel, and any stack that can export a product feed. The audit itself is version-independent because it reads a feed rather than your database."
+      "code": {
+        "q": "Who owns the code?",
+        "a": "You do. Everything I write for your store is yours."
+      },
+      "where": {
+        "q": "Where do you work?",
+        "a": "Remotely, with stores anywhere in the world, in English and in French."
       },
       "nda": {
-        "q": "Do you sign NDAs?",
-        "a": "Yes. A standard mutual NDA, sent over before the scope call if you want one."
+        "q": "Do you sign a confidentiality agreement?",
+        "a": "Yes, before you tell me anything if you prefer."
       },
-      "ip": {
-        "q": "Who owns the code?",
-        "a": "You do. Work-for-hire — everything I write inside your codebase is yours. I am solo by design and do not sub-contract."
+      "refuse": {
+        "q": "Is there work you turn down?",
+        "a": "Yes: crypto projects, work that has to be done in your offices, and tools that copy a competitor's store."
       }
-    },
-    "closingEyebrow": "Next step",
-    "closingTitle": "Not sure whether any of this applies to you?",
-    "closingBody": "Send me a product feed export and I will tell you in a sentence whether you have a problem worth paying to fix. No call required, no obligation, and I will say so if the answer is no."
-  },
-  "skillsSection": {
-    "title": "Stack"
-  },
-  "skills": {
-    "ai": "AI engineering (Claude SDK, agents, evals, prompt caching)",
-    "fullstack": "Fullstack delivery, end to end",
-    "backend": "Backend — PHP, Laravel, CodeIgniter, REST APIs",
-    "frontend": "Frontend — TypeScript, Vue, React, Tailwind",
-    "ecommerce": "E-commerce — PrestaShop stores, modules, themes",
-    "mobile": "Mobile — Flutter, Dart, Firebase"
-  },
-  "testimonialSection": {
-    "eyebrow": "Clients",
-    "title": "What they said",
-    "goToTestimonial": "Go to testimonial",
-    "pause": "Pause testimonials",
-    "play": "Resume testimonials"
-  },
-  "testimonials": {
-    "clientA": {
-      "quote": "Prestation rapide et efficace, aucun problème.",
-      "author": "Client A"
-    },
-    "clientB": {
-      "quote": "Un plaisir de travailler avec Akram… Je le recommande vivement.",
-      "author": "Client B"
     }
   },
-  "cta": {
-    "eyebrow": "Next step",
-    "title": "Have something to build?",
-    "body": "An AI feature on a product that already ships, or a fullstack build from zero. Tell me the constraint you are stuck on.",
-    "primary": "Start a project",
-    "secondary": "See the work"
+  "servicePage": {
+    "back": "All services",
+    "check": "Check my store for free",
+    "reviewTitle": "A client's words",
+    "faqTitle": "Common questions",
+    "articleTitle": "How it is built",
+    "articleBody": "For your developer, or for you if you are curious: the article shows the files and the code.",
+    "sourcesTitle": "Sources",
+    "checkedOn": "Checked on {date}.",
+    "othersTitle": "Other things I do for stores"
+  },
+  "workPage": {
+    "metaTitle": "Client reviews and projects",
+    "metaDescription": "{rating} out of 5 on Malt, over {count} client ratings. Read what clients wrote, and see what I have built for PrestaShop and with AI.",
+    "eyebrow": "Reviews and projects",
+    "title": "What clients say, and what I have built",
+    "lede": "Clients wrote these reviews on Malt, a freelance platform, after a project with me. The average is {rating} out of 5, over {count} ratings.",
+    "reviewsTitle": "{shown} of the {total} written reviews",
+    "reviewsLede": "I chose them, the ones about PrestaShop first. The average counts every rating, chosen or not.",
+    "buildsTitle": "Things I have built",
+    "buildsLede": "Each one comes with an article that shows how it works, code included.",
+    "readArticle": "Read the article",
+    "items": {
+      "prestashop-claude-agent": {
+        "title": "A button that drafts your product pages",
+        "tagline": "A small PrestaShop module. It drafts a description inside the back office, without changing PrestaShop's own files."
+      },
+      "llm-eval-harness": {
+        "title": "A safety net for AI",
+        "tagline": "Before each change goes live, the AI takes the same tests again. If its answers get worse, the change is blocked before a customer sees it."
+      },
+      "career-os": {
+        "title": "The assistant I use myself",
+        "tagline": "Every day it reads new offers, sorts them and prepares drafts that I correct before sending. I use on myself what I build for others."
+      }
+    }
+  },
+  "blogPage": {
+    "metaTitle": "AI in PrestaShop and Laravel: articles",
+    "eyebrow": "Articles for developers",
+    "title": "How I add AI to stores and apps that are already live",
+    "lede": "With the code, the running costs and the mistakes to avoid.",
+    "ownerNote": "You run a store and don't write code? <link>Here is what I can do for you</link>.",
+    "filterBy": "Filter",
+    "empty": "No articles match that filter.",
+    "backToAll": "All articles"
+  },
+  "articleCta": {
+    "title": "Want this in your own store or app?",
+    "body": "I can build it for you, at a price agreed before I start.",
+    "link": "Services and prices"
+  },
+  "aboutPage": {
+    "metaTitle": "About me, PrestaShop developer",
+    "metaDescription": "Freelance PrestaShop developer. I have worked on {stores} PrestaShop stores, and clients rate my work {rating} out of 5 on Malt, over {count} ratings.",
+    "eyebrow": "About",
+    "title": "I keep online stores running, and take the manual work out of them",
+    "lede": "I'm Akram Bakhouche, a freelance PrestaShop developer. I have worked on {stores} PrestaShop stores, and clients rate my work {rating} out of 5 on Malt, over {count} ratings.",
+    "storyTitle": "In a few words",
+    "story1": "I started with PrestaShop stores that had to stay online on the busiest days of the year. You learn fast what matters to the person who owns the store: orders come in, payments go through, and someone answers when something breaks.",
+    "story2": "Since then I have also built web apps with Laravel, dashboards with Vue and mobile apps with Flutter. So when your store has to talk to another tool, I can work on both sides.",
+    "story3": "Today I use AI for the tasks that eat up your team's day: product descriptions, customer emails, the morning summary. One rule never changes: the AI prepares, a person decides.",
+    "philosophyTitle": "How I work",
+    "philosophy": "Start small, check that it works, then do the rest. Nothing changes on your live store without your yes. And I stay for what comes after: the next update, the small bug, the question you have six months later.",
+    "skillsTitle": "What I work with",
+    "skills": {
+      "prestashop": "PrestaShop: upgrades, modules, themes, repairs",
+      "magento": "Magento: security updates and repairs",
+      "ai": "AI: assistants built with Claude, tested before they go live",
+      "backend": "PHP and Laravel: web apps and APIs",
+      "frontend": "TypeScript, Vue and React: what people see and click",
+      "mobile": "Flutter: apps for iPhone and Android"
+    },
+    "highlightsTitle": "Good to know",
+    "highlights": {
+      "languages": {
+        "label": "Languages",
+        "value": "English and French, spoken and written"
+      },
+      "place": {
+        "label": "Place",
+        "value": "Remote, with stores anywhere in the world"
+      },
+      "reply": {
+        "label": "Reply",
+        "value": "Within one working day"
+      }
+    },
+    "cta": "Services and prices"
   },
   "contactPage": {
+    "metaTitle": "Contact: PrestaShop help and quotes",
     "eyebrow": "Contact",
-    "title": "Let's talk about it",
-    "lede": "Pick what this is about and the sheet asks only what that needs. Most of it is one tap.",
+    "title": "Tell me what you need",
+    "lede": "Pick a subject and answer two or three questions. I reply within one working day, in English or in French.",
+    "checkNote": "Want to know where your store stands first? <link>Ask for the free check: two fields, no password</link>.",
     "routeLabel": "What is this about?",
     "progress": "{done} of {total} complete",
-    "titleBlock": "Title block",
-    "drawnBy": "Drawn by",
-    "locationLabel": "Location",
-    "directLabel": "Direct",
-    "responseLabel": "Response",
+    "titleBlock": "Who you are writing to",
+    "drawnBy": "Name",
+    "locationLabel": "Place",
+    "directLabel": "Email",
+    "phoneLabel": "Phone",
+    "responseLabel": "Reply",
     "responseValue": "Within one working day",
     "optional": "Optional",
-    "bookTitle": "Book a slot",
-    "bookBody": "Prefer talking it through? Grab a time that works for you.",
+    "bookTitle": "Book a call",
+    "bookBody": "Prefer to talk? Pick a time: 15 to 25 minutes, free.",
     "bookCta": "Open the calendar"
   },
   "contactRoute": {
     "project": {
-      "label": "New project",
-      "body": "Scope, budget and timeline. The full brief.",
-      "formTitle": "New project"
+      "label": "A project",
+      "body": "An upgrade, a module, AI, or another build.",
+      "formTitle": "Your project"
     },
     "question": {
-      "label": "Quick question",
-      "body": "One thing you want to know. Nothing to qualify.",
-      "formTitle": "Quick question"
+      "label": "A question",
+      "body": "One thing you want to know.",
+      "formTitle": "Your question"
     },
     "hiring": {
-      "label": "Hiring",
-      "body": "Contract, fractional or full-time.",
-      "formTitle": "Hiring"
+      "label": "A position",
+      "body": "Contract, part-time or full-time.",
+      "formTitle": "The position"
     },
     "hello": {
-      "label": "Say hello",
-      "body": "No agenda. Read anyway.",
-      "formTitle": "Say hello"
+      "label": "Just hello",
+      "body": "No request. I read it anyway.",
+      "formTitle": "Your message"
     }
   },
   "contactFields": {
     "projectType": {
-      "legend": "What kind of work",
+      "legend": "What is it for?",
       "options": {
-        "aiAgents": "AI agents",
-        "ecommerce": "E-commerce",
+        "ecommerce": "Online store",
+        "legacy": "Upgrade or repair",
+        "aiAgents": "AI features",
         "webApp": "Web app",
-        "mobile": "Mobile",
-        "legacy": "Legacy rescue",
-        "unsure": "Not sure"
+        "mobile": "Mobile app",
+        "unsure": "Not sure yet"
       }
     },
     "budget": {
       "legend": "Budget",
       "options": {
-        "under5k": "Under 5k",
-        "from5to15k": "5-15k",
-        "from15to40k": "15-40k",
-        "over40k": "40k+",
-        "undecided": "Not defined"
+        "under1k": "Under €1,000",
+        "from1to5k": "€1,000 to €5,000",
+        "from5to15k": "€5,000 to €15,000",
+        "over15k": "Over €15,000",
+        "undecided": "I don't know yet"
       }
     },
     "timeline": {
@@ -420,8 +355,8 @@
     "message": "Message",
     "send": "Send message",
     "sending": "Sending...",
-    "successTitle": "Enquiry filed.",
-    "successBody": "It reached the inbox with your answers attached. I reply to everything that is not a recruiter blast.",
+    "successTitle": "Message sent.",
+    "successBody": "Thank you. I read it myself and reply within one working day.",
     "successAgain": "Send another",
     "errorRequired": "Required",
     "errorEmail": "Check this address",
@@ -434,53 +369,26 @@
     "privacyNote": "Your details are used only to reply to you. <link>How I handle your data</link>."
   },
   "footer": {
-    "blurb": "Fullstack engineer building AI-augmented products on top of eight years of Laravel, PrestaShop and Flutter delivery.",
+    "blurb": "Freelance PrestaShop developer: upgrades, modules, and AI for the work your team repeats every day.",
     "copyright": "All rights reserved.",
     "cookieSettings": "Cookie settings",
     "privacy": "Privacy"
   },
   "notFound": {
     "title": "Page not found",
-    "body": "That route doesn't exist — it may have moved when the site was reorganised.",
+    "body": "This address does not exist. The page may have moved when I reorganised the site.",
     "cta": "Back home"
   },
-  "schematic": {
-    "caption": "agent pipeline, annotated",
-    "aria": "Schematic of an agent pipeline: sources are scraped, scored by Claude behind a prompt cache, checked by a tolerance-band eval harness, then drafted as structured output.",
-    "scrape": {
-      "label": "scrape",
-      "note": "5 sources"
-    },
-    "score": {
-      "label": "score",
-      "note": "cache: ~80% cost cut"
-    },
-    "evaluate": {
-      "label": "eval",
-      "note": "tolerance bands"
-    },
-    "draft": {
-      "label": "draft",
-      "note": "structured output"
-    }
-  },
-  "figure": {
-    "pipeline": "agent pipeline, annotated",
-    "proof": "measured",
-    "work": "selected work, plan view",
-    "capabilities": "capability matrix",
-    "writing": "notes from production",
-    "testimonials": "client record"
-  },
   "meta": {
-    "title": "Akram Bakhouche — AI-augmented fullstack engineer",
-    "description": "Fullstack engineer shipping AI-augmented products: Claude-powered agents and LLM pipelines on top of eight years of Laravel, PrestaShop and Flutter delivery.",
-    "jobTitle": "AI-augmented fullstack engineer",
-    "home": "Home"
+    "title": "Freelance PrestaShop developer — Akram Bakhouche",
+    "description": "PrestaShop upgrades from [[upgrade]], custom modules from [[modules]], AI for your product pages. Free check of your store, answer within one working day.",
+    "jobTitle": "Freelance PrestaShop developer",
+    "home": "Home",
+    "shareCard": "Upgrades · Modules · AI"
   },
   "consent": {
     "title": "Cookies",
-    "body": "I use analytics to see which pages bring in clients, and ad cookies to measure campaigns. Nothing optional loads unless you say yes, and you can change your mind any time from the footer.",
+    "body": "Cookies tell me which pages bring in clients and whether my ads work. None is set unless you agree, and you can change your mind from the footer.",
     "accept": "Accept all",
     "reject": "Reject all",
     "customise": "Choose what to allow",
@@ -514,8 +422,8 @@
       "upgrade": "Core upgrade, with module and theme compatibility fixes.",
       "harden": "Security hardening, then a full test of checkout, payments and orders."
     },
-    "price": "Fixed price, from {price} € for {platform}.",
-    "bookCall": "Book a free 15-min call",
+    "price": "Fixed price, from €{price} for {platform}.",
+    "bookCall": "Book a free call (15 to 25 min)",
     "getQuote": "Send me a fixed quote",
     "quoteSubject": "Fixed quote — {domain}",
     "ps": "This report is based only on what your store shows publicly. If it isn't relevant, you can stop these emails below.",

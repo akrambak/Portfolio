@@ -1,5 +1,7 @@
+import { PRICES } from "@/config/prices";
 import { activeSocials, configured, site } from "@/config/site";
 import type { Locale } from "@/i18n/config";
+import { formatEuro } from "@/i18n/copy";
 import { localizedUrl } from "./metadata";
 
 /**
@@ -15,18 +17,21 @@ export const ids = {
 } as const;
 
 const KNOWS_ABOUT = [
-  "Claude SDK",
-  "AI agents",
-  "LLM evaluation",
-  "Prompt caching",
-  "Laravel",
-  "PHP",
   "PrestaShop",
-  "Flutter",
-  "GPSR compliance",
-  "EUDR compliance",
+  "PrestaShop 9",
+  "PrestaShop modules",
+  "Magento",
   "E-commerce",
+  "General Product Safety Regulation (GPSR)",
+  "AI agents",
+  "Claude",
+  "PHP",
+  "Laravel",
+  "Flutter",
 ];
+
+/** Remote work, clients anywhere. Plain text is what schema.org allows for this. */
+const AREA_SERVED = "Worldwide";
 
 /** Person + ProfessionalService + WebSite, rendered once in the locale layout. */
 export function siteGraph(locale: Locale, t: { jobTitle: string; description: string }) {
@@ -44,6 +49,7 @@ export function siteGraph(locale: Locale, t: { jobTitle: string; description: st
         knowsAbout: KNOWS_ABOUT,
         knowsLanguage: ["en", "fr"],
         ...(configured(site.email) ? { email: `mailto:${site.email}` } : {}),
+        ...(site.phone ? { telephone: site.phone.href } : {}),
         ...(sameAs.length > 0 ? { sameAs } : {}),
         worksFor: { "@id": ids.business },
       },
@@ -55,10 +61,11 @@ export function siteGraph(locale: Locale, t: { jobTitle: string; description: st
         description: t.description,
         founder: { "@id": ids.person },
         image: `${site.url}/opengraph-image`,
-        areaServed: { "@type": "Place", name: "European Union" },
+        areaServed: AREA_SERVED,
         availableLanguage: ["English", "French"],
-        priceRange: "€€€",
+        priceRange: `${locale === "fr" ? "À partir de" : "From"} ${formatEuro(locale, PRICES.upgrade)}`,
         ...(configured(site.email) ? { email: site.email } : {}),
+        ...(site.phone ? { telephone: site.phone.href } : {}),
         ...(sameAs.length > 0 ? { sameAs } : {}),
       },
       {
@@ -98,49 +105,65 @@ export function faqPage(entries: Array<{ q: string; a: string }>) {
   };
 }
 
-interface Offer {
+interface ServiceNode {
+  /** Locale-free path of the service's own page. */
+  path: string;
   name: string;
   description: string;
-  /** Free text such as "€1,500–2,500" — parsed for a price range when it can be. */
-  price: string;
+  /** Null when the price is only known after the free check: no price is published then. */
+  price: { min: number; max?: number } | null;
 }
 
-/** "€1,500–2,500" → { min: 1500, max: 2500 }. Anything unparseable is left out. */
-function priceRange(text: string): { min: number; max: number } | null {
-  const numbers = text.match(/\d[\d,.\s]*/g)?.map((n) => Number(n.replace(/[^\d]/g, "")));
-  if (!numbers || numbers.length === 0 || numbers.some(Number.isNaN)) return null;
-  return { min: Math.min(...numbers), max: Math.max(...numbers) };
-}
-
-export function serviceCatalog(locale: Locale, path: string, name: string, offers: Offer[]) {
+/**
+ * One service, as its own page describes it. "From €350" is a minimum without a maximum:
+ * stating a maximum would be inventing a price the page does not promise.
+ */
+export function service(locale: Locale, { path, name, description, price }: ServiceNode) {
+  const url = localizedUrl(locale, path);
   return {
     "@context": "https://schema.org",
     "@type": "Service",
+    "@id": `${url}#service`,
+    name,
+    description,
+    url,
+    provider: { "@id": ids.business },
+    areaServed: AREA_SERVED,
+    ...(price
+      ? {
+          offers: {
+            "@type": "Offer",
+            url,
+            priceSpecification: {
+              "@type": "PriceSpecification",
+              priceCurrency: "EUR",
+              minPrice: price.min,
+              ...(price.max ? { maxPrice: price.max } : {}),
+            },
+          },
+        }
+      : {}),
+  };
+}
+
+/** The list on /services. Each entry points at the node its own page declares. */
+export function serviceList(
+  locale: Locale,
+  path: string,
+  name: string,
+  services: Array<Pick<ServiceNode, "path" | "name">>,
+) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
     name,
     url: localizedUrl(locale, path),
-    provider: { "@id": ids.business },
-    areaServed: { "@type": "Place", name: "European Union" },
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name,
-      itemListElement: offers.map((offer) => {
-        const range = priceRange(offer.price);
-        return {
-          "@type": "Offer",
-          itemOffered: { "@type": "Service", name: offer.name, description: offer.description },
-          ...(range
-            ? {
-                priceSpecification: {
-                  "@type": "PriceSpecification",
-                  priceCurrency: "EUR",
-                  minPrice: range.min,
-                  maxPrice: range.max,
-                },
-              }
-            : {}),
-        };
-      }),
-    },
+    itemListElement: services.map((entry, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: entry.name,
+      url: localizedUrl(locale, entry.path),
+    })),
   };
 }
 

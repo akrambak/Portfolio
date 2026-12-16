@@ -33,7 +33,7 @@ export function GET() {
     })
     .join("");
 
-  const xml = `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>${escape(site.name)} — Notes from production</title><link>${site.url}/blog</link><description>Architecture write-ups, patterns and cost math from wiring Claude into apps that were already live.</description><language>en</language><atom:link href="${self}" rel="self" type="application/rss+xml"/>${items}</channel></rss>`;
+  const xml = `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>${escape(site.name)} — AI in PrestaShop and Laravel</title><link>${site.url}/blog</link><description>How I add AI to stores and apps that are already live: the code, the running costs and the mistakes to avoid.</description><language>en</language><atom:link href="${self}" rel="self" type="application/rss+xml"/>${items}</channel></rss>`;
 
   return new Response(xml, {
     headers: { "Content-Type": "application/rss+xml; charset=utf-8" },

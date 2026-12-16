@@ -20,6 +20,10 @@ import { Link } from "@/i18n/navigation";
  *
  * Non-modal on first visit (it must not trap a visitor who only came to read), but it
  * takes focus when reopened from the footer, since that is a deliberate request.
+ *
+ * On a phone it is a low bar along the bottom edge, not a floating card: the card was
+ * tall enough to cover the opening paragraph and both buttons of every page, so the
+ * first thing a visitor could do on this site was dismiss something.
  */
 const BUTTON =
   "inline-flex h-11 flex-1 cursor-pointer items-center justify-center rounded-[2px] border border-hairline-strong px-4 font-mono text-xs tracking-tight text-ink transition-colors duration-200 hover:border-accent hover:text-accent";
@@ -80,17 +84,25 @@ export function ConsentBanner() {
       initial={{ opacity: 0, y: reduced ? 0 : 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: reduced ? 0 : dur.base, ease: ease.out }}
-      className="fixed inset-x-4 bottom-4 z-[60] max-h-[calc(100vh-2rem)] overflow-y-auto border border-hairline-strong bg-surface p-5 shadow-[0_8px_30px_rgba(0,0,0,0.12)] sm:inset-x-auto sm:left-6 sm:bottom-6 sm:w-[26rem] sm:p-6"
+      className="fixed inset-x-0 bottom-0 z-[60] max-h-[calc(100vh-2rem)] overflow-y-auto border-t border-hairline-strong bg-surface px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 shadow-[0_8px_30px_rgba(0,0,0,0.12)] sm:inset-x-auto sm:left-6 sm:bottom-6 sm:w-[26rem] sm:border sm:p-6"
     >
       <h2
         id={headingId}
         ref={headingRef}
         tabIndex={-1}
-        className="font-mono text-xs uppercase tracking-[0.16em] text-ink focus-visible:outline-none"
+        className={
+          "font-mono text-xs uppercase tracking-[0.16em] text-ink focus-visible:outline-none " +
+          (customising ? "" : "sr-only sm:not-sr-only")
+        }
       >
         {t("title")}
       </h2>
-      <p className="mt-3 text-sm leading-relaxed text-ink-muted">
+      <p
+        className={
+          "text-[0.8rem] leading-snug text-ink-muted sm:mt-3 sm:text-sm sm:leading-relaxed " +
+          (customising ? "mt-3" : "")
+        }
+      >
         {t("body")}{" "}
         <Link
           href="/privacy"
@@ -159,7 +171,7 @@ export function ConsentBanner() {
         </fieldset>
       )}
 
-      <div className="mt-5 flex flex-wrap gap-2">
+      <div className="mt-3 flex flex-wrap gap-2 sm:mt-5">
         <button
           type="button"
           className={BUTTON}
@@ -176,7 +188,7 @@ export function ConsentBanner() {
         </button>
       </div>
 
-      <div className="mt-3">
+      <div className="mt-2 sm:mt-3">
         {customising ? (
           <button
             type="button"

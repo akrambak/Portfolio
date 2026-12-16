@@ -10,6 +10,7 @@ const ICONS = {
 } as const;
 
 const FOOTER_LINKS = [
+  { href: "/services", key: "services" },
   { href: "/work", key: "work" },
   { href: "/blog", key: "writing" },
   { href: "/about", key: "about" },
@@ -31,14 +32,24 @@ export default function Footer() {
             <p className="mt-3 text-sm leading-relaxed text-ink-muted">
               {t("footer.blurb")}
             </p>
-            {configured(site.email) && (
-              <a
-                href={`mailto:${site.email}`}
-                className="mt-4 inline-block font-mono text-sm text-accent transition-opacity duration-200 hover:opacity-75"
-              >
-                {site.email}
-              </a>
-            )}
+            <div className="mt-4 flex flex-col items-start gap-1">
+              {configured(site.email) && (
+                <a
+                  href={`mailto:${site.email}`}
+                  className="inline-flex min-h-8 items-center font-mono text-sm text-accent transition-opacity duration-200 hover:opacity-75"
+                >
+                  {site.email}
+                </a>
+              )}
+              {site.phone && (
+                <a
+                  href={`tel:${site.phone.href}`}
+                  className="inline-flex min-h-8 items-center font-mono text-sm text-accent transition-opacity duration-200 hover:opacity-75"
+                >
+                  {site.phone.label}
+                </a>
+              )}
+            </div>
           </div>
 
           <nav aria-label="Footer" className="flex flex-col gap-2.5">

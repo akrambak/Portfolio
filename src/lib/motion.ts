@@ -32,8 +32,14 @@ export const dist = {
 
 export const STAGGER = 0.06;
 
-/** Reveal once, a quarter of the way into view. */
-export const VIEWPORT = { once: true, amount: 0.25 } as const;
+/**
+ * Reveal once, when the top edge has risen a tenth of the way up the screen.
+ *
+ * Measured on the edge, never as a share of the element: a list of cards stacked on a
+ * phone is several screens tall, so "a quarter of it in view" left the visitor looking at
+ * an empty page, and above four screens could never happen at all.
+ */
+export const VIEWPORT = { once: true, amount: "some", margin: "0px 0px -10% 0px" } as const;
 
 export const springHover: Transition = {
   type: "spring",
@@ -106,18 +112,6 @@ export function drawVariants(reduced: Reduced, delay = 0): Variants {
         pathLength: { duration: reduced ? 0 : 0.75, ease: ease.out, delay: reduced ? 0 : delay },
         opacity: { duration: reduced ? 0 : 0.12, delay: reduced ? 0 : delay },
       },
-    },
-  };
-}
-
-/** A dimension measuring itself out from its centre. */
-export function measureVariants(reduced: Reduced, delay = 0): Variants {
-  return {
-    hidden: { scaleX: reduced ? 1 : 0, opacity: reduced ? 1 : 0 },
-    visible: {
-      scaleX: 1,
-      opacity: 1,
-      transition: { duration: reduced ? 0 : dur.hero, ease: ease.out, delay: reduced ? 0 : delay },
     },
   };
 }

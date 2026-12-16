@@ -10,6 +10,7 @@ import { Rule } from "@/components/schematic/Rule";
 import { ArrowRight } from "@/components/ui/CTALink";
 import { Link } from "@/i18n/navigation";
 import { ChoiceGroup } from "@/components/contact/ChoiceGroup";
+import { EMAIL, ERROR_NOTE, FIELD, LABEL, errorKey } from "@/components/contact/fields";
 import { RouteTiles } from "@/components/contact/RouteTiles";
 import {
   TitleBlock,
@@ -21,33 +22,15 @@ import {
   OPTIONS,
   ROUTE_FIELDS,
   ROUTE_REQUIRED,
-  ROUTES,
+  TILES,
   isMulti,
   type ChoiceField,
-  type EnquiryRoute,
+  type TileRoute,
 } from "@/lib/enquiry";
 import { newEventId, sha256Email, track } from "@/lib/analytics/events";
 import { leadValue } from "@/lib/analytics/leadValue";
 
 type Status = "idle" | "submitting" | "success" | "error";
-
-/** Reused verbatim from the form this replaces — the drawn input dress. */
-const FIELD =
-  "w-full rounded-[2px] border border-hairline bg-surface px-4 py-3 text-base text-ink placeholder:text-ink-faint transition-colors duration-200 hover:border-hairline-strong focus:border-accent focus:outline-none focus-visible:outline-none disabled:opacity-60";
-
-const LABEL =
-  "mb-2 block font-mono text-xs uppercase tracking-[0.14em] text-ink-muted";
-
-const ERROR_NOTE = "mt-2 font-mono text-xs tracking-tight text-accent-2";
-
-/**
- * The same loose pattern the route uses. Duplicated rather than imported because the route is
- * not client-safe, and deliberately loose for the same reason it is there: address syntax is
- * not worth policing beyond "could plausibly be delivered". This check exists so the
- * overwhelmingly common failure — a fat-fingered address — is caught here with the field
- * flagged, rather than coming back as a 400 the client cannot attribute to anything.
- */
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 type Choices = {
   projectType: string[];
@@ -68,6 +51,7 @@ const EMPTY_CHOICES: Choices = {
 interface ContactRouterProps {
   siteName: string;
   email: string | null;
+  phone: { href: string; label: string } | null;
   location: string | null;
   socials: TitleBlockSocial[];
   calendly: string | null;
@@ -76,6 +60,7 @@ interface ContactRouterProps {
 export function ContactRouter({
   siteName,
   email,
+  phone,
   location,
   socials,
   calendly,
@@ -85,7 +70,7 @@ export function ContactRouter({
   const formRef = useRef<HTMLFormElement>(null);
   const successRef = useRef<HTMLHeadingElement>(null);
 
-  const [route, setRoute] = useState<EnquiryRoute>(DEFAULT_ROUTE);
+  const [route, setRoute] = useState<TileRoute>(DEFAULT_ROUTE);
   const [choices, setChoices] = useState<Choices>(EMPTY_CHOICES);
   const [formData, setFormData] = useState({
     name: "",
@@ -111,25 +96,6 @@ export function ContactRouter({
 
   const submitting = status === "submitting";
   const fields = ROUTE_FIELDS[route];
-
-  /**
-   * The API answers failures with a stable code, not a sentence: the wording is translated
-   * here, and an SMTP error has no business reaching a visitor.
-   */
-  const messageForCode = (code: unknown) => {
-    switch (code) {
-      case "invalid":
-        return t("contactSection.invalid");
-      case "rate_limited":
-        return t("contactSection.rateLimited");
-      case "unavailable":
-        return t("contactSection.unavailable");
-      case "send_failed":
-        return t("contactSection.sendFailed");
-      default:
-        return t("contactSection.error");
-    }
-  };
 
   const handleChange = (
     event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
@@ -162,7 +128,7 @@ export function ContactRouter({
     track("form_start", { lead_route: route });
   };
 
-  const handleRoute = (next: EnquiryRoute) => {
+  const handleRoute = (next: TileRoute) => {
     setRoute(next);
     track("form_route_select", { lead_route: next });
     setFieldErrors({});
@@ -252,7 +218,7 @@ export function ContactRouter({
           lead_route: route,
           error_code: String(errorData?.code ?? response.status),
         });
-        throw new Error(messageForCode(errorData?.code));
+        throw new Error(t(`contactSection.${errorKey(errorData?.code)}`));
       }
 
       setStatus("success");
@@ -276,7 +242,7 @@ export function ContactRouter({
    * visitor's confirmation must not wait on analytics. Fields a route did not ask are
    * left out, the same rule as the payload.
    */
-  const reportLead = (leadRoute: EnquiryRoute, eventId: string) => {
+  const reportLead = (leadRoute: TileRoute, eventId: string) => {
     const asked = new Set<ChoiceField>(fields);
     const pick = (field: ChoiceField) => {
       if (!asked.has(field)) return undefined;
@@ -308,7 +274,7 @@ export function ContactRouter({
     setStatus("idle");
   };
 
-  const routeLabels = ROUTES.reduce(
+  const routeLabels = TILES.reduce(
     (accumulator, key) => {
       accumulator[key] = {
         label: t(`contactRoute.${key}.label`),
@@ -316,7 +282,7 @@ export function ContactRouter({
       };
       return accumulator;
     },
-    {} as Record<EnquiryRoute, { label: string; body: string }>,
+    {} as Record<TileRoute, { label: string; body: string }>,
   );
 
   const liveRows: LiveRow[] = fields.filter(answered).map((field) => ({
@@ -345,6 +311,8 @@ export function ContactRouter({
       },
     ],
     email,
+    phone,
+    phoneLabel: t("contactPage.phoneLabel"),
     directLabel: t("contactPage.directLabel"),
     socials,
     calendly,
@@ -651,7 +619,7 @@ export function ContactRouter({
                   type="submit"
                   disabled={submitting || !hydrated}
                   className={
-                    "inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-[2px] bg-accent-fill px-6 font-mono text-sm tracking-tight text-accent-on transition-colors duration-200 hover:bg-ink sm:w-auto" +
+                    "inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-[2px] bg-accent-fill px-6 font-mono text-sm tracking-tight text-accent-on transition-colors duration-200 hover:bg-ink hover:text-canvas sm:w-auto" +
                     // Only the in-flight state is dressed as disabled. The pre-hydration
                     // window is a few frames and dimming the button through it would put a
                     // flash of dead-looking control on every page load.

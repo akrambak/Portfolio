@@ -3,23 +3,23 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { drawVariants } from "@/lib/motion";
 import { CornerBrackets } from "@/components/schematic/CornerBrackets";
-import { ROUTES, type EnquiryRoute } from "@/lib/enquiry";
+import { TILES, type TileRoute } from "@/lib/enquiry";
 
 /**
  * The routing band: pick the intent, and the sheet below asks only what that intent needs.
  *
  * A drawing sheet routes before it details, so choosing first is native here rather than
- * imported from SaaS onboarding. The selection is a fill that TRAVELS (WorkGrid's `layoutId`
- * pill) rather than a card that expands — framer's layout projection scale-distorts hairlines
+ * imported from SaaS onboarding. The selection is a fill that TRAVELS (the blog filter's
+ * `layoutId` pill) rather than a card that expands — framer's layout projection scale-distorts hairlines
  * and mono tracking mid-transition, and a system built entirely out of 1px rules cannot
  * survive a smeared hairline.
  *
- * Spans are deliberately uneven, the same reasoning as the Capabilities bento: 2+1 / 1+2 on
+ * Spans are deliberately uneven, so four tiles do not read as a table: 2+1 / 1+2 on
  * lg, full / half+half / full on mobile. One rhythm, no separate mobile layout.
  */
 
 /** Plan-view marks. Abstract schematics, not pictograms — two or three strokes each. */
-const GLYPHS: Record<EnquiryRoute, string[]> = {
+const GLYPHS: Record<TileRoute, string[]> = {
   // A pipeline: three nodes wired left to right.
   project: ["M3 12h4M11 12h4M19 12h2", "M9 12m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0", "M17 12m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"],
   // A query: one stroke branching to a terminal mark.
@@ -31,10 +31,10 @@ const GLYPHS: Record<EnquiryRoute, string[]> = {
 };
 
 interface RouteTilesProps {
-  value: EnquiryRoute;
-  onChange: (route: EnquiryRoute) => void;
+  value: TileRoute;
+  onChange: (route: TileRoute) => void;
   legend: string;
-  labels: Record<EnquiryRoute, { label: string; body: string }>;
+  labels: Record<TileRoute, { label: string; body: string }>;
   disabled?: boolean;
 }
 
@@ -42,7 +42,7 @@ interface RouteTilesProps {
  * Uneven on purpose so the eye moves, and so the two high-intent routes read as the
  * wider targets they should be.
  */
-const SPANS: Record<EnquiryRoute, string> = {
+const SPANS: Record<TileRoute, string> = {
   project: "col-span-2",
   question: "col-span-1",
   hiring: "col-span-1",
@@ -69,7 +69,7 @@ export function RouteTiles({
       <legend className="sr-only">{legend}</legend>
 
       <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
-        {ROUTES.map((route, index) => {
+        {TILES.map((route, index) => {
           const selected = value === route;
           const bodyId = `route-${route}-body`;
           const labelId = `route-${route}-label`;

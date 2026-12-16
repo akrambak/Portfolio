@@ -13,11 +13,20 @@
  * rather than hyphenated — the same nested-object convention as `workPage.filters.*`.
  */
 
-export const ROUTES = ["project", "question", "hiring", "hello"] as const;
+/** The four subjects a visitor picks from on /contact. */
+export const TILES = ["project", "question", "hiring", "hello"] as const;
+export type TileRoute = (typeof TILES)[number];
+
+/**
+ * Every subject an enquiry can be filed under. `check` is the free store check: it has
+ * its own two-field form (src/components/check/StoreCheck.tsx) on the home and service
+ * pages, so it is a route for the server and the inbox but never a tile on /contact.
+ */
+export const ROUTES = [...TILES, "check"] as const;
 export type EnquiryRoute = (typeof ROUTES)[number];
 
 /** What the page opens on, so it is never in an unselected dead state. */
-export const DEFAULT_ROUTE: EnquiryRoute = "project";
+export const DEFAULT_ROUTE: TileRoute = "project";
 
 /**
  * Where an unrecognised route lands on the server.
@@ -30,8 +39,8 @@ export const DEFAULT_ROUTE: EnquiryRoute = "project";
 export const FALLBACK_ROUTE: EnquiryRoute = "hello";
 
 export const OPTIONS = {
-  projectType: ["aiAgents", "ecommerce", "webApp", "mobile", "legacy", "unsure"],
-  budget: ["under5k", "from5to15k", "from15to40k", "over40k", "undecided"],
+  projectType: ["ecommerce", "legacy", "aiAgents", "webApp", "mobile", "unsure"],
+  budget: ["under1k", "from1to5k", "from5to15k", "over15k", "undecided"],
   timeline: ["asap", "month", "quarter", "exploring"],
   engagement: ["fulltime", "contract", "fractional", "advisory"],
   heardVia: ["github", "linkedin", "search", "referral", "event", "other"],
@@ -55,6 +64,7 @@ export const ROUTE_FIELDS: Record<EnquiryRoute, readonly ChoiceField[]> = {
   question: [],
   hiring: ["engagement", "timeline"],
   hello: ["heardVia"],
+  check: [],
 };
 
 /**
@@ -66,6 +76,7 @@ export const ROUTE_REQUIRED: Record<EnquiryRoute, readonly ChoiceField[]> = {
   question: [],
   hiring: ["engagement"],
   hello: [],
+  check: [],
 };
 
 /**
@@ -80,6 +91,7 @@ export const EN_ROUTE_LABELS: Record<EnquiryRoute, string> = {
   question: "Quick question",
   hiring: "Hiring / contract",
   hello: "Hello",
+  check: "Store check",
 };
 
 export const EN_FIELD_LABELS: Record<ChoiceField, string> = {
@@ -92,18 +104,18 @@ export const EN_FIELD_LABELS: Record<ChoiceField, string> = {
 
 export const EN_LABELS: Record<ChoiceField, Record<string, string>> = {
   projectType: {
-    aiAgents: "AI agents & LLM features",
-    ecommerce: "E-commerce (PrestaShop, Shopify)",
+    ecommerce: "Online store (PrestaShop, Magento, Shopify)",
+    legacy: "Upgrade or repair",
+    aiAgents: "AI features",
     webApp: "Web app (Laravel, Next.js)",
     mobile: "Mobile (Flutter)",
-    legacy: "Legacy rescue & migration",
     unsure: "Not sure yet",
   },
   budget: {
-    under5k: "Under EUR 5k",
+    under1k: "Under EUR 1k",
+    from1to5k: "EUR 1k-5k",
     from5to15k: "EUR 5k-15k",
-    from15to40k: "EUR 15k-40k",
-    over40k: "EUR 40k+",
+    over15k: "EUR 15k+",
     undecided: "Not defined yet",
   },
   timeline: {
@@ -127,6 +139,24 @@ export const EN_LABELS: Record<ChoiceField, Record<string, string>> = {
     other: "Elsewhere",
   },
 };
+
+/**
+ * The short name of a store, from whatever was typed or pasted as its address:
+ * "https://www.Boutique.fr/accueil?x=1" → "boutique.fr".
+ *
+ * Plain string work rather than `new URL()`, which throws on "ma boutique" and turns
+ * "épicerie.fr" into "xn--picerie-9xa.fr". The form shows the result back to the visitor
+ * and the mailer puts it in the subject, so it has to stay readable in both places.
+ */
+export function storeDomain(input: string): string {
+  return input
+    .trim()
+    .replace(/^[a-z]+:\/\//i, "")
+    .replace(/^www\./i, "")
+    .split(/[/?#]/)[0]
+    .toLowerCase()
+    .slice(0, 100);
+}
 
 /** Narrowing guard for a value that arrived over the wire. */
 export function isRoute(value: unknown): value is EnquiryRoute {

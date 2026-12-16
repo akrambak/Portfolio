@@ -3,7 +3,7 @@ import { site } from "@/config/site";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: `${site.name} — AI-augmented fullstack engineer`,
+    name: `${site.name} — Freelance PrestaShop developer`,
     short_name: "bak-dev",
     start_url: "/",
     display: "browser",

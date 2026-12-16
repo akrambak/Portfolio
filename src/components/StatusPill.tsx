@@ -5,7 +5,7 @@ import { site } from "@/config/site";
  * mono caps. The marker ticks rather than pulses — a slow opacity blink with
  * no movement, and it stops entirely under reduced motion.
  */
-export function StatusPill({ label }: { label: string }) {
+export function StatusPill({ label, detail }: { label: string; detail?: string }) {
   if (!site.availableForWork) return null;
 
   return (
@@ -14,7 +14,11 @@ export function StatusPill({ label }: { label: string }) {
         aria-hidden="true"
         className="animate-tick h-1.5 w-1.5 shrink-0 bg-accent-2 motion-reduce:animate-none"
       />
-      {label}
+      <span>
+        {label}
+        {/* Dropped on a phone, where it would wrap onto a line of its own. */}
+        {detail && <span className="hidden sm:inline"> · {detail}</span>}
+      </span>
     </span>
   );
 }

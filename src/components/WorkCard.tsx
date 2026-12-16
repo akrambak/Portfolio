@@ -6,13 +6,12 @@ import { ArrowRight } from "@/components/ui/CTALink";
 
 interface WorkCardProps {
   item: WorkItem;
-  kindLabel: string;
-  caseStudyLabel: string;
+  title: string;
+  tagline: string;
+  linkLabel: string;
 }
 
-export function WorkCard({ item, kindLabel, caseStudyLabel }: WorkCardProps) {
-  const linked = Boolean(item.href);
-
+export function WorkCard({ item, title, tagline, linkLabel }: WorkCardProps) {
   return (
     <PlateHover className="h-full border border-hairline bg-surface transition-colors duration-300 hover:border-accent">
       <div className="flex h-full flex-col">
@@ -22,36 +21,15 @@ export function WorkCard({ item, kindLabel, caseStudyLabel }: WorkCardProps) {
         </div>
 
         <div className="flex flex-grow flex-col p-6">
-          <div className="mb-4 flex items-center justify-between gap-3">
-            <span className="border border-hairline px-2 py-1 font-mono text-[0.62rem] uppercase tracking-[0.16em] text-ink-faint">
-              {kindLabel}
-            </span>
-            {linked && (
-              <ArrowRight className="text-ink-faint transition-colors duration-200 group-hover:text-accent-2" />
-            )}
-          </div>
-
-          <h3 className="font-display text-lg font-medium tracking-tight text-ink">
-            {linked ? (
-              // Stretched link: the whole card is the target, but only one
-              // focusable element ends up in the tab order.
-              <Link
-                href={item.href as string}
-                className="after:absolute after:inset-0 after:content-['']"
-                {...(item.external
-                  ? { target: "_blank", rel: "noopener noreferrer" }
-                  : {})}
-              >
-                {item.title}
-              </Link>
-            ) : (
-              item.title
-            )}
+          <h3 className="font-display text-lg font-medium leading-snug tracking-tight text-ink">
+            {/* Stretched link: the whole card is the target, but only one focusable
+                element ends up in the tab order. */}
+            <Link href={item.href} className="after:absolute after:inset-0 after:content-['']">
+              {title}
+            </Link>
           </h3>
 
-          <p className="mt-2.5 flex-grow text-sm leading-relaxed text-ink-muted">
-            {item.tagline}
-          </p>
+          <p className="mt-2.5 flex-grow text-base leading-relaxed text-ink-muted">{tagline}</p>
 
           <ul className="mt-5 flex flex-wrap gap-1.5">
             {item.stack.map((tech) => (
@@ -64,9 +42,10 @@ export function WorkCard({ item, kindLabel, caseStudyLabel }: WorkCardProps) {
             ))}
           </ul>
 
-          {linked && !item.external && (
-            <p className="mt-4 font-mono text-xs text-accent">{caseStudyLabel}</p>
-          )}
+          <p className="mt-4 flex items-center gap-2 font-mono text-xs text-accent">
+            {linkLabel}
+            <ArrowRight className="transition-colors duration-200 group-hover:text-accent-2" />
+          </p>
         </div>
       </div>
     </PlateHover>

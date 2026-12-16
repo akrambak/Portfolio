@@ -13,6 +13,7 @@ import {
   OPTIONS,
   ROUTE_FIELDS,
   isRoute,
+  storeDomain,
   type ChoiceField,
   type EnquiryRoute,
 } from "@/lib/enquiry";
@@ -39,7 +40,7 @@ export const dynamic = "force-dynamic";
 type ErrorCode = "invalid" | "rate_limited" | "unavailable" | "send_failed";
 
 /** Generous enough for a real enquiry, small enough to bound what we hand the MTA. */
-const LIMITS = { name: 100, email: 254, subject: 200, message: 5000 } as const;
+const LIMITS = { name: 100, email: 254, subject: 200, message: 5000, store: 300, page: 200 } as const;
 
 /** Anything past this is not a contact form submission. Enforced while reading. */
 const MAX_BODY_BYTES = 20_000;
@@ -176,6 +177,36 @@ function choices(value: unknown, allowed: readonly string[], max: number): strin
 // be delivered" — the real check is whether the reply bounces.
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
+/**
+ * The free store check asks two questions, so the name and message that every other
+ * route requires are written here rather than demanded from the visitor.
+ *
+ * Null when there is no store at all: the one thing a check cannot start without. The
+ * address is cleaned but never judged, because "ma boutique dupont" is a poor address
+ * and still a real lead, and the reply can ask. It is not fetched either: an address
+ * typed by a stranger is not something this server should go and visit.
+ */
+function storeCheck(payload: Record<string, unknown>) {
+  const store = field(payload.store, LIMITS.store, true);
+  if (!store) return null;
+
+  const language = payload.locale === "fr" ? "French" : "English";
+  const page = field(payload.page, LIMITS.page, true);
+  const details: Array<readonly [string, string]> = [
+    ["Store", store],
+    ["Language", language],
+  ];
+  if (page?.startsWith("/")) details.push(["Sent from", page]);
+
+  return {
+    name: field(storeDomain(store), LIMITS.name, true) ?? store.slice(0, LIMITS.name),
+    message:
+      `Free store check requested for ${store}.\n` +
+      `The site promised an answer within one working day, in ${language}.`,
+    details,
+  };
+}
+
 function fail(code: ErrorCode, status: number, headers?: HeadersInit) {
   return NextResponse.json({ code }, { status, headers });
 }
@@ -234,14 +265,6 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: true }, { status: 200 });
   }
 
-  const name = field(payload.name, LIMITS.name, true);
-  const email = field(payload.email, LIMITS.email, true);
-  const message = field(payload.message, LIMITS.message, false);
-
-  if (!name || !email || !message || !EMAIL.test(email)) {
-    return fail("invalid", 400);
-  }
-
   /*
    * The qualifiers are additive and can never reject a submission.
    *
@@ -252,6 +275,15 @@ export async function POST(request: Request) {
    * the wrong heading is recoverable; an enquiry that 400s is gone.
    */
   const route: EnquiryRoute = isRoute(payload.route) ? payload.route : FALLBACK_ROUTE;
+  const check = route === "check" ? storeCheck(payload) : null;
+
+  const name = check ? check.name : field(payload.name, LIMITS.name, true);
+  const email = field(payload.email, LIMITS.email, true);
+  const message = check ? check.message : field(payload.message, LIMITS.message, false);
+
+  if (!name || !email || !message || !EMAIL.test(email)) {
+    return fail("invalid", 400);
+  }
 
   const answers: Record<ChoiceField, string[] | string> = {
     projectType: choices(payload.projectType, OPTIONS.projectType, MAX_PROJECT_TYPES),
@@ -261,7 +293,10 @@ export async function POST(request: Request) {
     heardVia: choice(payload.heardVia, OPTIONS.heardVia),
   };
 
-  const qualifiers: Array<readonly [string, string]> = [["Route", EN_ROUTE_LABELS[route]]];
+  const qualifiers: Array<readonly [string, string]> = [
+    ["Route", EN_ROUTE_LABELS[route]],
+    ...(check?.details ?? []),
+  ];
   for (const name_ of ROUTE_FIELDS[route]) {
     const value = answers[name_];
     const text = Array.isArray(value)
@@ -278,7 +313,11 @@ export async function POST(request: Request) {
   // on an argument about the allow-list.
   const subject =
     field(payload.subject, LIMITS.subject, true) ??
-    field(deriveSubject(route, answers), LIMITS.subject, true);
+    field(
+      check ? `${EN_ROUTE_LABELS.check} — ${check.name}` : deriveSubject(route, answers),
+      LIMITS.subject,
+      true,
+    );
 
   if (!subject) return fail("invalid", 400);
 

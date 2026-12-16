@@ -1,4 +1,3 @@
-import { Reveal } from "@/components/motion/Reveal";
 import { Rule } from "@/components/schematic/Rule";
 
 interface PageHeaderProps {
@@ -7,10 +6,15 @@ interface PageHeaderProps {
   lede?: string;
 }
 
-/** Title block of the drawing: sheet label, title, and a ruled lede. */
+/**
+ * Title block of the drawing: sheet label, title, and a ruled lede.
+ *
+ * Not wrapped in a Reveal: it is always the first thing on screen, and a title that waits
+ * for JavaScript to fade in is the slowest possible first impression.
+ */
 export function PageHeader({ eyebrow, title, lede }: PageHeaderProps) {
   return (
-    <Reveal as="header" className="mb-14" distance={8}>
+    <header className="mb-14">
       {eyebrow && (
         <p className="mb-5 flex items-center gap-3 font-mono text-[0.68rem] uppercase tracking-[0.2em] text-ink-faint">
           <span aria-hidden="true" className="h-2 w-2 bg-accent-2" />
@@ -24,6 +28,6 @@ export function PageHeader({ eyebrow, title, lede }: PageHeaderProps) {
       {lede && (
         <p className="mt-6 max-w-[62ch] text-lg leading-relaxed text-ink-muted">{lede}</p>
       )}
-    </Reveal>
+    </header>
   );
 }

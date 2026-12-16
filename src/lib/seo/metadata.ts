@@ -17,7 +17,7 @@ export function localizedUrl(locale: Locale, path: string): string {
 
 interface PageMetadataInput {
   locale: Locale;
-  /** Locale-free path, e.g. "/hire-me". */
+  /** Locale-free path, e.g. "/services". */
   path: string;
   title?: string;
   description: string;
@@ -29,6 +29,8 @@ interface PageMetadataInput {
    * is what Google treats as a duplicate.
    */
   translated?: boolean;
+  /** True when the page's folder has its own opengraph-image.tsx. */
+  ownImage?: boolean;
   article?: { publishedTime: string; tags?: string[] };
 }
 
@@ -46,15 +48,24 @@ export function pageMetadata({
   description,
   type = "website",
   translated = true,
+  ownImage = false,
   article,
 }: PageMetadataInput): Metadata {
   const contentLocale = translated ? locale : defaultLocale;
   const canonical = localizedUrl(contentLocale, path);
 
-  // A page's own `openGraph` also drops the image the layout segment's
-  // opengraph-image.tsx contributed, so point back at it. Articles are left alone:
-  // their own opengraph-image.tsx sits in their segment and wins over this.
-  const images = type === "article" ? undefined : [localizedUrl(locale, "/opengraph-image")];
+  // Always spelled out. A page's own `openGraph` drops the image the layout segment's
+  // opengraph-image.tsx contributed, and the address Next builds by itself for an English
+  // page starts with /en, which redirects: some networks do not follow a redirect when
+  // they fetch the picture, and the link is then shared without one.
+  const images = [
+    {
+      url: localizedUrl(contentLocale, ownImage ? `${path}/opengraph-image` : "/opengraph-image"),
+      width: 1200,
+      height: 630,
+      ...(ownImage && title ? { alt: title } : {}),
+    },
+  ];
 
   const languages: Record<string, string> = translated
     ? Object.fromEntries(locales.map((l) => [l, localizedUrl(l, path)]))
@@ -62,7 +73,8 @@ export function pageMetadata({
   languages["x-default"] = localizedUrl(defaultLocale, path);
 
   return {
-    ...(title ? { title } : {}),
+    // Article titles are long already; the author's name would only be cut off.
+    ...(title ? { title: type === "article" ? { absolute: title } : title } : {}),
     description,
     alternates: { canonical, languages },
     openGraph: {
@@ -75,7 +87,7 @@ export function pageMetadata({
         : undefined,
       ...(title ? { title } : {}),
       description,
-      ...(images ? { images } : {}),
+      images,
       ...(article && type === "article"
         ? { publishedTime: article.publishedTime, tags: article.tags, authors: [site.url] }
         : {}),
@@ -84,7 +96,7 @@ export function pageMetadata({
       card: "summary_large_image",
       ...(title ? { title } : {}),
       description,
-      ...(images ? { images } : {}),
+      images,
     },
   };
 }

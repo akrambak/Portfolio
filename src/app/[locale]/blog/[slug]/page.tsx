@@ -2,7 +2,8 @@ import { getAllPostSlugs, getPostData, PostFrontmatter } from "@/lib/mdxUtils";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
+import { enterLocale } from "@/i18n/server";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import type { Locale } from "@/i18n/config";
@@ -10,7 +11,7 @@ import { pageMetadata } from "@/lib/seo/metadata";
 import { blogPosting, breadcrumbs } from "@/lib/seo/schema";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ScrollProgress } from "@/components/motion/ScrollProgress";
-import { Reveal } from "@/components/motion/Reveal";
+import { ArrowRight, CTALink } from "@/components/ui/CTALink";
 
 type BlogPostPageProps = {
   params: Promise<{ locale: Locale; slug: string }>;
@@ -39,6 +40,7 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
     type: "article",
     // Posts are written in English only; /fr/blog/<slug> canonicalises to it.
     translated: false,
+    ownImage: true,
     article: { publishedTime: date, tags },
   });
 }
@@ -53,7 +55,7 @@ function formatDate(dateString: string, locale: string): string {
 
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const { locale, slug } = await params;
-  setRequestLocale(locale);
+  enterLocale(locale);
   const postData = await getPostData(slug);
 
   if (!postData) notFound();
@@ -70,14 +72,14 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       <JsonLd
         data={breadcrumbs(locale, [
           { name: t("meta.home"), path: "/" },
-          { name: t("blogPage.title"), path: "/blog" },
+          { name: t("navigation.writing"), path: "/blog" },
           { name: title, path: `/blog/${slug}` },
         ])}
       />
       <ScrollProgress />
 
       <article className="mx-auto max-w-3xl px-5 py-16 sm:px-8 sm:py-20">
-        <Reveal as="header" className="mb-12" distance={8}>
+        <header className="mb-12">
           <Link
             href="/blog"
             className="mb-8 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-ink-faint transition-colors duration-200 hover:text-ink"
@@ -113,20 +115,24 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               ))}
             </ul>
           )}
-        </Reveal>
+        </header>
 
-        <div className="prose prose-lg max-w-none">
+        {/* The articles exist in English only, whatever language the page around them is in. */}
+        <div lang="en" className="prose prose-lg max-w-none">
           <MDXRemote source={source} components={{}} />
         </div>
 
-        <footer className="mt-16 border-t border-hairline pt-8">
-          <Link
-            href="/contact"
-            className="inline-flex items-center gap-2 font-mono text-sm text-accent transition-opacity duration-200 hover:opacity-75"
-          >
-            {t("cta.primary")}
-            <span aria-hidden="true">→</span>
-          </Link>
+        <footer className="mt-16 border border-hairline-strong bg-surface p-6 sm:p-8">
+          <p className="font-display text-xl font-medium tracking-tight text-ink">
+            {t("articleCta.title")}
+          </p>
+          <p className="mt-2 text-base leading-relaxed text-ink-muted">{t("articleCta.body")}</p>
+          <div className="mt-5">
+            <CTALink href="/services" trackId="see_services" trackLocation="article">
+              {t("articleCta.link")}
+              <ArrowRight />
+            </CTALink>
+          </div>
         </footer>
       </article>
     </>

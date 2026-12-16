@@ -6,7 +6,7 @@ import { dur, ease } from "@/lib/motion";
 /**
  * A chip group that is a real form control.
  *
- * The chips in WorkGrid, BlogClientPage and LanguageSwitcher are `<button aria-pressed>`
+ * The chips in BlogClientPage and LanguageSwitcher are `<button aria-pressed>`
  * inside a `role="group"` — correct for a filter, wrong here. These are native radios and
  * checkboxes wearing the same visual, which buys arrow-key roving inside a radio group, one
  * tab stop per group, Space to toggle a checkbox, and "radio, 3 of 5, selected" announcements
@@ -97,7 +97,9 @@ export function ChoiceGroup({
   };
 
   return (
-    <fieldset className="m-0 border-0 p-0" disabled={disabled}>
+    /* No margin class here: `m-0` outranks the parent's `space-y` and glued the groups
+       together. Tailwind's reset already zeroes the browser's own fieldset margin. */
+    <fieldset className="border-0 p-0" disabled={disabled}>
       <legend className={LEGEND}>
         {legend}
         {/* The space is load-bearing: without a text node between them the accessible
@@ -129,7 +131,7 @@ export function ChoiceGroup({
 
               {checked &&
                 (kind === "single" ? (
-                  /* One pill per group, sliding between chips — WorkGrid's gesture verbatim. */
+                  /* One pill per group, sliding between chips — the blog filter's gesture. */
                   <motion.span
                     layoutId={`pill-${name}`}
                     aria-hidden="true"
