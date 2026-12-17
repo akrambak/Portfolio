@@ -25,9 +25,10 @@ function useLeadIdentity() {
  *
  * The App Router navigates with pushState, which GTM only sees through a History
  * Change trigger — and each tag would then need its own. One explicit event gives
- * GA4, Meta and Ads the same page views, with the locale attached. GA4's
- * enhanced-measurement "page changes based on browser history" must be OFF in the
- * GA4 data stream, or client-side navigations count twice.
+ * Meta and Ads the same page views, with the locale attached. GA4 does not use it: its
+ * own tag counts page views, so enhanced measurement's "page changes based on browser
+ * history" must stay ON in the GA4 data stream. Forwarding this event to GA4 as well
+ * would count client-side navigations twice.
  */
 function RouteTracker() {
   const pathname = usePathname();

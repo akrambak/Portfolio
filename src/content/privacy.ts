@@ -12,7 +12,7 @@ import type { Locale } from "@/i18n/config";
  * `{email}` is replaced with site.email.
  */
 
-export const PRIVACY_UPDATED = "2026-12-16";
+export const PRIVACY_UPDATED = "2026-12-17";
 
 export type PrivacyBlock =
   | { kind: "p"; text: string }
@@ -132,7 +132,7 @@ const en: PrivacyContent = {
         },
         {
           kind: "p",
-          text: "If you refuse analytics and advertising, Google's tags still load in a restricted mode (Google Consent Mode): they set no cookies and send no identifiers, only a signal that a page was viewed without consent, which Google uses for aggregate statistics.",
+          text: "If you refuse analytics and advertising, none of those tools starts: they set no cookies and receive nothing about your visit. Google Tag Manager, the script that applies your choice, still loads from Google, which therefore sees your IP address and browser type. If you accept and then refuse during the same visit, Google Analytics stops using cookies at once, but keeps receiving page views, without cookies, until you reload the page.",
         },
       ],
     },
@@ -314,7 +314,7 @@ const fr: PrivacyContent = {
         },
         {
           kind: "p",
-          text: "Si vous refusez la mesure d'audience et la publicité, les balises Google se chargent tout de même en mode restreint (Google Consent Mode) : elles ne déposent aucun cookie et n'envoient aucun identifiant, seulement un signal indiquant qu'une page a été vue sans consentement, que Google utilise pour des statistiques agrégées.",
+          text: "Si vous refusez la mesure d'audience et la publicité, aucun de ces outils ne démarre : ils ne déposent aucun cookie et ne reçoivent rien de votre visite. Google Tag Manager, le script qui applique votre choix, se charge tout de même depuis les serveurs de Google, qui voit donc votre adresse IP et votre type de navigateur. Si vous acceptez puis refusez au cours de la même visite, Google Analytics cesse aussitôt d'utiliser des cookies, mais continue de recevoir les pages vues, sans cookie, jusqu'à ce que vous rechargiez la page.",
         },
       ],
     },
