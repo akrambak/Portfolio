@@ -6,9 +6,11 @@
  *   analytics  → GA4, Microsoft Clarity         (analytics_storage)
  *   marketing  → Meta Pixel, Google Ads          (ad_storage, ad_user_data, ad_personalization)
  *
- * Everything starts denied. Google tags still load and send cookieless pings (which
- * is what lets GA4 model the traffic it cannot see); every other tag is gated in GTM
- * on the matching consent type and never fires until the visitor says yes.
+ * Everything starts denied. GTM itself always loads, but every tag in it, GA4 included,
+ * is gated on the matching consent type and never fires until the visitor says yes. GA4
+ * is not left to send cookieless pings: its first hit carries the source of the visit,
+ * and one sent before the choice is never repeated after it. The privacy page states
+ * that a refusal sends nothing, so keep the two in step.
  *
  * The choice lives in a first-party `consent` cookie rather than localStorage so the
  * inline bootstrap in the layout can read it before GTM starts — no flash of denied
