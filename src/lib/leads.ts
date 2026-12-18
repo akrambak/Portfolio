@@ -10,7 +10,8 @@ import { MAX_IP, MAX_UA, readAllOpens, storeSibling, type OpenRecord } from "./t
  *
  * Career-OS mints one opaque `lead_key` per shop it emails and POSTs that lead's
  * security report here (`upsertLead`). The proposal links to `/r/<lead_key>`, which
- * renders the report and beacons what the visitor does back to `/px/e` (`recordEvent`).
+ * renders the report and, once the visitor accepts analytics, beacons what they do
+ * back to `/px/e` (`recordEvent`).
  * Career-OS pulls the stream from `/px/events.json` (`readEvents`) — together with the
  * raw opens — to stitch the whole journey (open → click → report view → site visit →
  * reply) to one lead and forward it to GA4.

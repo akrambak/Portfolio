@@ -281,7 +281,7 @@ Each Career-OS upgrade proposal carries an open pixel and a link to a personal r
 | `src/app/px/opens.json/route.ts` | `GET /px/opens.json` | legacy opens readback, Bearer-gated |
 | `src/app/px/events.json/route.ts` | `GET /px/events.json?since=` | the engagement readback (beacons + opens), Bearer-gated |
 | `src/app/px/leads/route.ts` | `POST`/`DELETE /px/leads` | Career-OS pushes/retires a lead's report, Bearer-gated |
-| `src/app/px/e/route.ts` | `POST /px/e` | public beacon: report views, clicks, page views; sets the `lid` cookie |
+| `src/app/px/e/route.ts` | `POST /px/e` | public beacon: report views, clicks, page views. Records them, and sets the `lid` cookie, only with analytics consent |
 | `src/app/px/u/[lead]/route.ts` | `GET`/`POST /px/u/<lead>` | unsubscribe (confirm page + RFC 8058 one-click) |
 | `src/app/[locale]/r/[lead]/page.tsx` | `GET /r/<lead>`, `/fr/r/<lead>` | the personal report (noindex, no-referrer) |
 

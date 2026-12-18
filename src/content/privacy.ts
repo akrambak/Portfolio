@@ -12,7 +12,7 @@ import type { Locale } from "@/i18n/config";
  * `{email}` is replaced with site.email.
  */
 
-export const PRIVACY_UPDATED = "2026-12-17";
+export const PRIVACY_UPDATED = "2026-12-18";
 
 export type PrivacyBlock =
   | { kind: "p"; text: string }
@@ -80,7 +80,7 @@ const en: PrivacyContent = {
               "12 months",
             ],
             [
-              "Audience measurement (Google Analytics, Microsoft Clarity): pages viewed, clicks on buttons, form steps, device and approximate location",
+              "Audience measurement (Google Analytics, Microsoft Clarity, and the lid cookie if you came from one of my emails): pages viewed, clicks on buttons, form steps, device and approximate location",
               "Understanding which pages bring in clients and where visitors drop off",
               "Your consent (Art. 6(1)(a))",
               "Cookies: 13 months. Reports in Google Analytics: 14 months",
@@ -119,7 +119,7 @@ const en: PrivacyContent = {
           rows: [
             ["locale", "bak-dev.com", "Remembers your language", "1 year", "Necessary"],
             ["consent", "bak-dev.com", "Remembers your cookie choice", "6 months", "Necessary"],
-            ["lid", "bak-dev.com", "Only if you followed a link in a security report I emailed you: links your visit to that outreach (see “Outreach emails” below)", "180 days", "Outreach"],
+            ["lid", "bak-dev.com", "Only if you came from a link in one of my emails and accepted analytics: links the rest of your visit to that email (see “Outreach emails” below)", "180 days", "Analytics"],
             ["_ga, _ga_*", "Google Analytics", "Tells visits apart for statistics", "13 months", "Analytics"],
             ["_clck, _clsk", "Microsoft Clarity", "Groups the pages of one visit for usage statistics", "1 year / 1 day", "Analytics"],
             ["_gcl_au", "Google Ads", "Links an enquiry to the ad that led to it", "90 days", "Advertising"],
@@ -149,16 +149,16 @@ const en: PrivacyContent = {
           items: [
             "The email contains a small invisible image (a “pixel”) that records when it is opened. Opens are an unreliable signal — some mail apps pre-load images — so I treat them lightly.",
             "The report link is personal to you. Opening it records the visit, and the report page is at an unguessable address, set to not be indexed by search engines.",
-            "Viewing the report sets a `lid` cookie that links the rest of your visit to this site (pages viewed, a booking, an enquiry) to that outreach, so I can see whether the report led anywhere. On the server I may also connect this to Google Analytics under a random identifier, never your name or email.",
+            "Only if you accept analytics cookies, the report page also records that it was really opened in a browser, whether you stayed to read it, and whether you asked for a quote. It then sets a `lid` cookie that links the rest of your visit to this site (pages viewed, clicks on the booking, email and other buttons) to that email, so I can see whether the report led anywhere. On the server I may also connect this to Google Analytics under a random identifier, never your name or email. If you refuse analytics, or withdraw it later from the footer, the cookie is deleted and none of this is recorded.",
           ],
         },
         {
           kind: "p",
-          text: "The legal basis is my legitimate interest in business-to-business prospecting (Art. 6(1)(f)): the report concerns a security issue on your business's public store, and I contact you only about that. You can object at any time — the “stop these emails” link in the report, or in the email, removes your report and stops everything with one click, and I keep no copy of the report afterwards.",
+          text: "The legal basis is my legitimate interest in business-to-business prospecting (Art. 6(1)(f)): the report concerns a security issue on your business's public store, and I contact you only about that. The tracking on this site that waits for analytics cookies relies on your consent instead (Art. 6(1)(a)). You can object at any time — the “stop these emails” link in the report, or in the email, removes your report and stops everything with one click, even after the report has expired, and I keep no copy of the report afterwards.",
         },
         {
           kind: "p",
-          text: "Engagement with the outreach (opens, link clicks, report views, pages seen) is kept for 13 months and then deleted. If you never open the email or the report, nothing of the above is set in your browser.",
+          text: "Engagement with the outreach (opens, link clicks, report views, pages seen) is kept for 13 months and then deleted. The outreach sets nothing in your browser unless you accept analytics cookies.",
         },
       ],
     },
@@ -262,7 +262,7 @@ const fr: PrivacyContent = {
               "12 mois",
             ],
             [
-              "Mesure d'audience (Google Analytics, Microsoft Clarity) : pages vues, clics sur les boutons, étapes du formulaire, appareil et localisation approximative",
+              "Mesure d'audience (Google Analytics, Microsoft Clarity, et le cookie lid si vous venez d'un de mes e-mails) : pages vues, clics sur les boutons, étapes du formulaire, appareil et localisation approximative",
               "Savoir quelles pages amènent des clients et où les visiteurs décrochent",
               "Votre consentement (art. 6.1.a)",
               "Cookies : 13 mois. Rapports dans Google Analytics : 14 mois",
@@ -301,7 +301,7 @@ const fr: PrivacyContent = {
           rows: [
             ["locale", "bak-dev.com", "Mémorise votre langue", "1 an", "Nécessaire"],
             ["consent", "bak-dev.com", "Mémorise votre choix sur les cookies", "6 mois", "Nécessaire"],
-            ["lid", "bak-dev.com", "Uniquement si vous avez suivi un lien dans un rapport de sécurité que je vous ai envoyé : relie votre visite à cette prise de contact (voir « E-mails de prospection » ci-dessous)", "180 jours", "Prospection"],
+            ["lid", "bak-dev.com", "Uniquement si vous venez d'un lien dans un de mes e-mails et avez accepté la mesure d'audience : relie le reste de votre visite à cet e-mail (voir « E-mails de prospection » ci-dessous)", "180 jours", "Mesure d'audience"],
             ["_ga, _ga_*", "Google Analytics", "Distingue les visites pour les statistiques", "13 mois", "Mesure d'audience"],
             ["_clck, _clsk", "Microsoft Clarity", "Regroupe les pages d'une visite pour les statistiques d'usage", "1 an / 1 jour", "Mesure d'audience"],
             ["_gcl_au", "Google Ads", "Relie une demande à l'annonce qui l'a amenée", "90 jours", "Publicité"],
@@ -331,16 +331,16 @@ const fr: PrivacyContent = {
           items: [
             "L'e-mail contient une petite image invisible (un « pixel ») qui enregistre son ouverture. Les ouvertures sont un signal peu fiable — certaines messageries préchargent les images — je les traite donc avec prudence.",
             "Le lien du rapport vous est propre. Son ouverture enregistre la visite, et la page du rapport se trouve à une adresse non devinable, configurée pour ne pas être indexée par les moteurs de recherche.",
-            "Consulter le rapport dépose un cookie `lid` qui relie le reste de votre visite sur ce site (pages vues, réservation, demande) à cette prise de contact, afin de voir si le rapport a abouti. Côté serveur, je peux aussi le rattacher à Google Analytics sous un identifiant aléatoire, jamais votre nom ni votre e-mail.",
+            "Uniquement si vous acceptez la mesure d'audience, la page du rapport enregistre aussi qu'elle a bien été ouverte dans un navigateur, si vous êtes resté la lire, et si vous avez demandé un devis. Elle dépose alors un cookie `lid` qui relie le reste de votre visite sur ce site (pages vues, clics sur la réservation, l'e-mail et les autres boutons) à cet e-mail, afin de voir si le rapport a abouti. Côté serveur, je peux aussi le rattacher à Google Analytics sous un identifiant aléatoire, jamais votre nom ni votre e-mail. Si vous refusez la mesure d'audience, ou la retirez plus tard depuis le bas de page, le cookie est supprimé et rien de tout cela n'est enregistré.",
           ],
         },
         {
           kind: "p",
-          text: "La base légale est mon intérêt légitime à la prospection entre professionnels (art. 6(1)(f)) : le rapport porte sur un problème de sécurité de la boutique publique de votre entreprise, et je ne vous contacte qu'à ce sujet. Vous pouvez vous y opposer à tout moment — le lien « ne plus recevoir ces e-mails » dans le rapport, ou dans l'e-mail, supprime votre rapport et arrête tout en un clic, et je n'en garde ensuite aucune copie.",
+          text: "La base légale est mon intérêt légitime à la prospection entre professionnels (art. 6(1)(f)) : le rapport porte sur un problème de sécurité de la boutique publique de votre entreprise, et je ne vous contacte qu'à ce sujet. Le suivi sur ce site qui attend votre accord à la mesure d'audience repose, lui, sur votre consentement (art. 6(1)(a)). Vous pouvez vous y opposer à tout moment — le lien « ne plus recevoir ces e-mails » dans le rapport, ou dans l'e-mail, supprime votre rapport et arrête tout en un clic, même après l'expiration du rapport, et je n'en garde ensuite aucune copie.",
         },
         {
           kind: "p",
-          text: "L'engagement avec la prospection (ouvertures, clics, consultations du rapport, pages vues) est conservé 13 mois puis supprimé. Si vous n'ouvrez jamais l'e-mail ni le rapport, rien de ce qui précède n'est déposé dans votre navigateur.",
+          text: "L'engagement avec la prospection (ouvertures, clics, consultations du rapport, pages vues) est conservé 13 mois puis supprimé. La prospection ne dépose rien dans votre navigateur si vous n'acceptez pas la mesure d'audience.",
         },
       ],
     },

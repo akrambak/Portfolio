@@ -1,6 +1,9 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
+
+import { outreachAllowed } from "@/lib/analytics/events";
+import { CONSENT_CHANGE_EVENT, type ConsentState } from "@/lib/consent";
 
 /**
  * Client half of a lead report. Beacons the engagement the server render cannot see:
@@ -9,11 +12,17 @@ import { useEffect, useRef } from "react";
  * signal than the raw click), then `report_engaged` once the reader has spent real time
  * on it. The quote button beacons `quote_request` before handing off to the mail client.
  *
- * Every beacon posts to /px/e, which reads the lead from the `lid` cookie or, on this
+ * All of it waits for analytics consent, as the cookie banner promises: until the reader
+ * accepts, only the server's record of the arrival exists. Accepting on this page starts
+ * the beacons there and then, and /px/e, which checks the consent cookie again, sets the
+ * `lid` cookie that links the rest of the visit.
+ *
+ * Every beacon posts to /px/e, which reads the lead from the `lid` cookie or, on the
  * first hit before the cookie exists, from the body. Fire-and-forget: a failed beacon
  * must never get in the reader's way.
  */
 function beacon(type: string, lead: string, meta?: Record<string, unknown>) {
+  if (!outreachAllowed()) return;
   try {
     fetch("/px/e", {
       method: "POST",
@@ -28,14 +37,14 @@ function beacon(type: string, lead: string, meta?: Record<string, unknown>) {
 }
 
 export function ReportBeacon({ lead, token }: { lead: string; token?: string }) {
-  const engaged = useRef(false);
-
   useEffect(() => {
-    beacon("report_view", lead, token ? { e: token } : undefined);
+    let started = false;
+    let engaged = false;
+    let timer: number | undefined;
 
     const markEngaged = () => {
-      if (engaged.current) return;
-      engaged.current = true;
+      if (engaged) return;
+      engaged = true;
       beacon("report_engaged", lead);
       window.removeEventListener("scroll", onScroll);
     };
@@ -43,12 +52,25 @@ export function ReportBeacon({ lead, token }: { lead: string; token?: string }) 
       const scrolled = window.scrollY + window.innerHeight;
       if (scrolled > document.body.scrollHeight * 0.5) markEngaged();
     };
-    const timer = window.setTimeout(markEngaged, 20_000);
-    window.addEventListener("scroll", onScroll, { passive: true });
+    const start = () => {
+      if (started) return;
+      started = true;
+      window.removeEventListener(CONSENT_CHANGE_EVENT, onConsent);
+      beacon("report_view", lead, token ? { e: token } : undefined);
+      timer = window.setTimeout(markEngaged, 20_000);
+      window.addEventListener("scroll", onScroll, { passive: true });
+    };
+    const onConsent = (event: Event) => {
+      if ((event as CustomEvent<ConsentState>).detail?.analytics) start();
+    };
+
+    if (outreachAllowed()) start();
+    else window.addEventListener(CONSENT_CHANGE_EVENT, onConsent);
 
     return () => {
       window.clearTimeout(timer);
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener(CONSENT_CHANGE_EVENT, onConsent);
     };
   }, [lead, token]);
 

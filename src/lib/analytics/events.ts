@@ -1,3 +1,5 @@
+import { readConsent } from "@/lib/consent";
+
 /**
  * The one door into the dataLayer.
  *
@@ -70,8 +72,9 @@ export function track<E extends EventName>(event: E, params: EventMap[E]): void 
 
 /**
  * The lead id the email link planted, read from the first-party `lid` cookie that
- * /px/e sets. Present only for a visitor who followed a tracked proposal link; for
- * everyone else this is null and no lead-scoped tracking happens.
+ * /px/e sets. Present only for a visitor who followed a tracked proposal link and
+ * accepted analytics; for everyone else this is null and no lead-scoped tracking
+ * happens.
  */
 export function readLid(): string | null {
   if (typeof document === "undefined") return null;
@@ -81,13 +84,30 @@ export function readLid(): string | null {
 }
 
 /**
+ * Linking a visit to an outreach email is analytics, so it waits for that consent like
+ * the GA4 tag does. /px/e reads the same cookie and refuses without it; checking here
+ * only saves the request.
+ */
+export function outreachAllowed(): boolean {
+  return readConsent()?.analytics === true;
+}
+
+/** Deletes the lead cookie, after a refusal or a withdrawal of analytics consent. */
+export function forgetLead(): void {
+  if (typeof document === "undefined") return;
+  const secure = location.protocol === "https:" ? "; Secure" : "";
+  document.cookie = `lid=; Path=/; Max-Age=0; SameSite=Lax${secure}`;
+}
+
+/**
  * Mirror a first-party event to /px/e so Career-OS can stitch the on-site journey to
- * the lead and forward it to GA4 server-side (the browser GA4 tag is gated on consent;
- * this first-party path is not). No-op without a lead cookie. Fire-and-forget.
+ * the lead and forward it to GA4 server-side. Like the GA4 tag, it waits for analytics
+ * consent, and /px/e checks that consent again. No-op without a lead cookie.
+ * Fire-and-forget.
  */
 export function beaconLead(type: string, meta?: Record<string, unknown>): void {
   const lead = readLid();
-  if (!lead) return;
+  if (!lead || !outreachAllowed()) return;
   try {
     fetch("/px/e", {
       method: "POST",
