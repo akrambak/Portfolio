@@ -7,6 +7,7 @@ import {
   parseGaClientId,
   recordEvent,
 } from "@/lib/leads";
+import { CONSENT_COOKIE, parseConsent } from "@/lib/consent";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -14,8 +15,10 @@ export const dynamic = "force-dynamic";
 // The identity cookie: the lead_key, so the browser tags the rest of the visit with
 // the same lead the email link carried. Pseudonymous (it maps to a shop only inside
 // Career-OS), readable by the page script on purpose, Lax so it survives the click-in.
+// Set only once the visitor has accepted analytics.
 const LID_COOKIE = "lid";
 const LID_MAX_AGE = 60 * 60 * 24 * 180;
+const SECURE = process.env.NODE_ENV === "production" ? "; Secure" : "";
 
 const MAX_BODY_BYTES = 8_000;
 
@@ -43,10 +46,20 @@ function rateLimited(ip: string): boolean {
  * report view, the body; it must name a report that exists, so a stranger cannot write
  * events for arbitrary keys. Always answers 204 — the caller is a fire-and-forget
  * beacon and the response carries nothing but the identity cookie.
+ *
+ * Nothing is recorded, and no cookie is set, without analytics consent in the
+ * `consent` cookie the banner writes; a `lid` left from before is deleted instead.
+ * The browser checks first, so this is the guarantee rather than the usual path.
  */
 export async function POST(request: Request) {
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "";
   if (ip && rateLimited(ip)) return noContent();
+
+  const cookieHeader = request.headers.get("cookie");
+  const fromCookie = readCookie(cookieHeader, LID_COOKIE);
+  if (parseConsent(readCookie(cookieHeader, CONSENT_COOKIE))?.analytics !== true) {
+    return fromCookie ? clearLid() : noContent();
+  }
 
   const text = await request.text();
   if (text.length > MAX_BODY_BYTES) return noContent();
@@ -61,8 +74,6 @@ export async function POST(request: Request) {
   const type = typeof body.type === "string" ? body.type : "";
   if (!EVENT_TYPES.has(type)) return noContent();
 
-  const cookieHeader = request.headers.get("cookie");
-  const fromCookie = readCookie(cookieHeader, LID_COOKIE);
   const fromBody = typeof body.lead === "string" ? body.lead : "";
   const lead = isLeadKey(fromCookie) ? fromCookie : isLeadKey(fromBody) ? fromBody : "";
   if (!lead) return noContent();
@@ -88,12 +99,19 @@ export async function POST(request: Request) {
 function noContent(setLead?: string) {
   const res = new NextResponse(null, { status: 204, headers: { "Cache-Control": "no-store" } });
   if (setLead) {
-    const secure = process.env.NODE_ENV === "production" ? "; Secure" : "";
     res.headers.set(
       "Set-Cookie",
-      `${LID_COOKIE}=${setLead}; Path=/; Max-Age=${LID_MAX_AGE}; SameSite=Lax${secure}`,
+      `${LID_COOKIE}=${setLead}; Path=/; Max-Age=${LID_MAX_AGE}; SameSite=Lax${SECURE}`,
     );
   }
+  return res;
+}
+
+/** Deletes a `lid` that arrived without consent: one set before consent was required,
+ *  or one whose visitor has since refused. */
+function clearLid() {
+  const res = noContent();
+  res.headers.set("Set-Cookie", `${LID_COOKIE}=; Path=/; Max-Age=0; SameSite=Lax${SECURE}`);
   return res;
 }
 

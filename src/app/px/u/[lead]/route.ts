@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { deleteLead, getLead, isLeadKey, recordEvent } from "@/lib/leads";
+import { deleteLead, getLead, isLeadKey, recordEvent, type LeadReport } from "@/lib/leads";
 import { site } from "@/config/site";
 
 export const runtime = "nodejs";
@@ -14,21 +14,21 @@ const COPY = {
     confirm: "Stop sending me these emails",
     prompt: "Click the button below and you will not receive another message from me about your store.",
     done: "Done — you have been unsubscribed. You will not hear from me again about your store.",
-    already: "You are already unsubscribed. Nothing more will be sent.",
   },
   fr: {
     title: "Désinscription",
     confirm: "Ne plus recevoir ces e-mails",
     prompt: "Cliquez sur le bouton ci-dessous et vous ne recevrez plus aucun message de ma part au sujet de votre boutique.",
     done: "C'est fait — vous êtes désinscrit. Vous ne serez plus recontacté au sujet de votre boutique.",
-    already: "Vous êtes déjà désinscrit. Plus aucun message ne sera envoyé.",
   },
 } as const;
 
 /**
  * GET /px/u/<lead> — the in-body unsubscribe link. Shows a one-button confirmation
  * rather than unsubscribing on load, because mail scanners GET every link and would
- * otherwise opt people out without their knowledge.
+ * otherwise opt people out without their knowledge. The button shows even when the
+ * report is gone: an expired report says nothing about whether its reader ever
+ * unsubscribed, and a refusal must always be recordable.
  *
  * POST /px/u/<lead> — RFC 8058 one-click (the List-Unsubscribe-Post path) and the
  * confirmation form. Records the opt-out, deletes the lead's report so nothing more
@@ -37,11 +37,8 @@ const COPY = {
 export async function GET(request: Request, ctx: { params: Promise<{ lead: string }> }) {
   const { lead } = await ctx.params;
   if (!isLeadKey(lead)) return notFound();
-  const report = await getLead(lead);
-  const lang = report?.language === "fr" ? "fr" : "en";
+  const lang = langOf(await getLead(lead), request);
   const t = COPY[lang];
-
-  if (!report) return page(lang, t.title, `<p>${t.already}</p>`);
 
   return page(
     lang,
@@ -55,8 +52,7 @@ export async function POST(request: Request, ctx: { params: Promise<{ lead: stri
   const { lead } = await ctx.params;
   if (!isLeadKey(lead)) return notFound();
 
-  const report = await getLead(lead);
-  const lang = report?.language === "fr" ? "fr" : "en";
+  const lang = langOf(await getLead(lead), request);
 
   await recordEvent({ type: "unsubscribe", lead, at: new Date().toISOString() });
   await deleteLead(lead);
@@ -70,6 +66,13 @@ export async function POST(request: Request, ctx: { params: Promise<{ lead: stri
       : page(lang, COPY[lang].title, `<p>${COPY[lang].done}</p>`);
   res.headers.set("Set-Cookie", `${LID_COOKIE}=; Path=/; Max-Age=0; SameSite=Lax`);
   return res;
+}
+
+/** The report's language while it exists; once it is gone, the browser's first choice. */
+function langOf(report: LeadReport | null, request: Request): keyof typeof COPY {
+  if (report) return report.language === "fr" ? "fr" : "en";
+  const first = request.headers.get("accept-language")?.split(",")[0]?.trim().toLowerCase() ?? "";
+  return first.startsWith("fr") ? "fr" : "en";
 }
 
 function notFound() {
