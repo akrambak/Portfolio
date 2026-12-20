@@ -8,6 +8,8 @@ const DGCCRF =
   "https://www.economie.gouv.fr/dgccrf/actualites/securite-des-produits-ce-qui-change-en-2025";
 const EUDR =
   "https://environment.ec.europa.eu/news/commission-updates-product-scope-and-tools-support-eudr-2026-07-13_en";
+const EUDR_DATES =
+  "https://green-forum.ec.europa.eu/nature-and-biodiversity/deforestation-regulation-implementation/roles-and-responsibilities_en";
 
 /**
  * Checked against the text of Regulation (EU) 2023/988 as consolidated on 29 May 2026:
@@ -94,11 +96,11 @@ export const gpsr: Service = {
         },
         {
           id: "eudr",
-          title: "Do you sell wood, cocoa, coffee, soy, palm oil, rubber or cattle products?",
+          title: "Do you sell wood, cocoa, coffee, soy, palm oil, rubber or beef products?",
           blocks: [
             {
               kind: "p",
-              text: "Another EU rule, on deforestation (EUDR), applies from 30 December 2026 to large and medium companies, and from 30 June 2027 to most small ones. It covers these raw materials and many products made from them. The list of products changed in July 2026. Tell me if you sell some, and I mark them in the same file.",
+              text: "Another EU rule, on deforestation (EUDR), covers these raw materials and many products made from them. It applies from 30 December 2026. Small companies that already existed at the end of 2024 have until 30 June 2027, except for products the old EU timber rule already covered, such as wood, wooden furniture and paper. The list changed in 2026: leather came off it, and the products added to it count from 30 December 2027. Tell me if you sell some, and I mark them in the same file.",
             },
           ],
         },
@@ -124,7 +126,8 @@ export const gpsr: Service = {
       sources: [
         { label: "EUR-Lex: the General Product Safety Regulation, article 19", href: GPSR_TEXT },
         { label: "EUR-Lex: the same regulation in summary", href: GPSR_SUMMARY },
-        { label: "European Commission: EUDR dates and products, July 2026", href: EUDR },
+        { label: "European Commission: EUDR start dates by type of company", href: EUDR_DATES },
+        { label: "European Commission: EUDR products, changes of July 2026", href: EUDR },
       ],
     },
     fr: {
@@ -200,11 +203,11 @@ export const gpsr: Service = {
         },
         {
           id: "eudr",
-          title: "Vous vendez du bois, du cacao, du café, du soja, de l'huile de palme, du caoutchouc ou des produits bovins ?",
+          title: "Vous vendez du bois, du cacao, du café, du soja, de l'huile de palme, du caoutchouc ou de la viande bovine ?",
           blocks: [
             {
               kind: "p",
-              text: "Un autre règlement européen, sur la déforestation (RDUE, EUDR en anglais), s'applique à partir du 30 décembre 2026 aux grandes et moyennes entreprises, et à partir du 30 juin 2027 à la plupart des petites. Il couvre ces matières premières et beaucoup de produits qui en sont faits. La liste des produits a changé en juillet 2026. Dites-moi si vous en vendez, et je les signale dans le même fichier.",
+              text: "Un autre règlement européen, sur la déforestation (RDUE, EUDR en anglais), couvre ces matières premières et beaucoup de produits qui en sont faits. Il s'applique à partir du 30 décembre 2026. Les petites entreprises qui existaient déjà fin 2024 ont jusqu'au 30 juin 2027, sauf pour les produits que l'ancien règlement européen sur le bois couvrait déjà, comme le bois, les meubles en bois et le papier. La liste a changé en 2026 : le cuir en est sorti, et les produits ajoutés comptent à partir du 30 décembre 2027. Dites-moi si vous en vendez, et je les signale dans le même fichier.",
             },
           ],
         },
@@ -230,7 +233,8 @@ export const gpsr: Service = {
       sources: [
         { label: "EUR-Lex : le règlement sur la sécurité générale des produits, article 19", href: `${GPSR_TEXT}?locale=fr` },
         { label: "DGCCRF : ce qui a changé avec le RSGP", href: DGCCRF },
-        { label: "Commission européenne : dates et produits du RDUE, juillet 2026 (en anglais)", href: EUDR },
+        { label: "Commission européenne : dates du RDUE selon le type d'entreprise (en anglais)", href: EUDR_DATES },
+        { label: "Commission européenne : produits du RDUE, changements de juillet 2026 (en anglais)", href: EUDR },
       ],
     },
   },

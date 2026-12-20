@@ -123,7 +123,7 @@ export const prestashop9: Service = {
           blocks: [
             {
               kind: "p",
-              text: "PrestaShop runs on PHP, which your host installs. PHP 8.1 and older no longer get official fixes, and PHP 8.2 stops on 31 December 2026. PrestaShop 9.2 works with PHP 8.1 to 8.5, so I bring both up to date together.",
+              text: "PrestaShop runs on PHP, which your host installs. PHP 8.2 and older get no official fixes after 31 December 2026. PrestaShop 9.2 runs on PHP 8.5, which gets fixes until the end of 2029, so I bring both up to date together.",
             },
           ],
         },
@@ -266,7 +266,7 @@ export const prestashop9: Service = {
           blocks: [
             {
               kind: "p",
-              text: "PrestaShop fonctionne avec PHP, installé par votre hébergeur. PHP 8.1 et les versions plus anciennes ne reçoivent plus de correctifs officiels, et PHP 8.2 s'arrête le 31 décembre 2026. PrestaShop 9.2 accepte PHP 8.1 à 8.5 : je mets donc les deux à jour ensemble.",
+              text: "PrestaShop fonctionne avec PHP, installé par votre hébergeur. PHP 8.2 et les versions plus anciennes ne reçoivent plus de correctifs officiels après le 31 décembre 2026. PrestaShop 9.2 fonctionne avec PHP 8.5, corrigé jusqu'à fin 2029 : je mets donc les deux à jour ensemble.",
             },
           ],
         },

@@ -33,7 +33,7 @@ export const prestashopModules: Service = {
             {
               kind: "list",
               items: [
-                "Delivery: hide a carrier above 30 kg, or for certain postcodes.",
+                "Delivery: hide a carrier for certain postcodes, or after a cut-off time.",
                 "Prices: show each trade customer their own price list.",
                 "Orders: send each paid order to your stock or accounting software.",
                 "Product page: let customers type a text to engrave, and see what it adds to the price.",
@@ -137,7 +137,7 @@ export const prestashopModules: Service = {
             {
               kind: "list",
               items: [
-                "Livraison : cacher un transporteur au-delà de 30 kg, ou pour certains codes postaux.",
+                "Livraison : cacher un transporteur pour certains codes postaux, ou après une heure limite.",
                 "Tarifs : montrer à chaque client professionnel sa propre grille de prix.",
                 "Commandes : envoyer chaque commande payée à votre logiciel de stock ou de comptabilité.",
                 "Fiche produit : laisser le client saisir un texte à graver, et voir ce que cela ajoute au prix.",
