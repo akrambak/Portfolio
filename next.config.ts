@@ -150,13 +150,32 @@ const nextConfig: NextConfig = {
       ["/freelance", "/services"],
       ["/work-with-me", "/services"],
     ];
-    return ["", "/fr"].flatMap((prefix) =>
+    const aliasRedirects = ["", "/fr"].flatMap((prefix) =>
       aliases.map(([from, to]) => ({
         source: `${prefix}${from}`,
         destination: `${prefix}${to}`,
         permanent: true,
       })),
     );
+
+    // www.bak-dev.com answers with the same site, so every page there moves for good to
+    // the main address: one copy for search engines, one set of cookies and statistics.
+    // /api and /px stay reachable on www: a browser refuses a form post redirected to
+    // another origin, and a form left open on an old www page must still get through.
+    // The proxy passes the requested name as Host (ProxyPreserveHost) and as
+    // X-Forwarded-Host; matching either keeps this working if one of them changes.
+    const www = "www\\.bak-dev\\.com";
+    const wwwRedirects = [
+      { type: "host" as const, value: www },
+      { type: "header" as const, key: "x-forwarded-host", value: www },
+    ].map((has) => ({
+      source: "/:path((?!api(?:/|$)|px(?:/|$)).*)",
+      has: [has],
+      destination: "https://bak-dev.com/:path",
+      permanent: true,
+    }));
+
+    return [...wwwRedirects, ...aliasRedirects];
   },
 };
 
