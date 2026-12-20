@@ -3,20 +3,32 @@
 import { Suspense, useEffect, useRef } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useLocale } from "next-intl";
-import { track, beaconLead, readLid } from "@/lib/analytics/events";
+import { track, beaconLead, forgetLead, outreachAllowed, readLid } from "@/lib/analytics/events";
+import { CONSENT_CHANGE_EVENT, type ConsentState } from "@/lib/consent";
 
 /**
- * A visitor who arrived from a tracked email link carries a `lid` cookie. Publish it
- * to the dataLayer as `user_id` so GTM's GA4 config tag stamps every event with the
- * same User-ID, and emit `lead_identified` once. No cookie → nothing happens.
+ * A visitor who arrived from a tracked email link and accepted analytics carries a
+ * `lid` cookie. Publish it to the dataLayer as `user_id` so GTM's GA4 tags stamp every
+ * event with the same User-ID, and emit `lead_identified` once. Without that consent the
+ * cookie is deleted instead: one set before consent was required must not outlive a
+ * refusal, and neither may one whose visitor withdraws later.
  */
 function useLeadIdentity() {
   useEffect(() => {
     const lead = readLid();
-    if (!lead) return;
-    window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({ user_id: lead });
-    track("lead_identified", { user_id: lead });
+    if (lead && outreachAllowed()) {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ user_id: lead });
+      track("lead_identified", { user_id: lead });
+    } else if (lead) {
+      forgetLead();
+    }
+
+    const onConsent = (event: Event) => {
+      if (!(event as CustomEvent<ConsentState>).detail?.analytics) forgetLead();
+    };
+    window.addEventListener(CONSENT_CHANGE_EVENT, onConsent);
+    return () => window.removeEventListener(CONSENT_CHANGE_EVENT, onConsent);
   }, []);
 }
 
@@ -49,8 +61,8 @@ function RouteTracker() {
       page_title: document.title,
       page_locale: locale,
     });
-    // Mirror to the first-party log for an identified lead, so the on-site journey
-    // reaches Career-OS and GA4 even when the GA4 tag is consent-gated off.
+    // Mirror to the first-party log for an identified lead who accepted analytics, so
+    // the on-site journey reaches Career-OS.
     beaconLead("page_view", { page_path: pathname });
   }, [pathname, searchParams, locale]);
 

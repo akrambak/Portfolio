@@ -12,6 +12,10 @@
  * and one sent before the choice is never repeated after it. The privacy page states
  * that a refusal sends nothing, so keep the two in step.
  *
+ * The site's own outreach tracking (/px/e and its `lid` cookie, which link a visit to
+ * an email sent by Career-OS) follows the analytics choice too, in the browser and again
+ * on the server.
+ *
  * The choice lives in a first-party `consent` cookie rather than localStorage so the
  * inline bootstrap in the layout can read it before GTM starts — no flash of denied
  * state for a returning visitor — and so /api/contact can see it on the request.
@@ -35,6 +39,10 @@ const MAX_AGE = 60 * 60 * 24 * 182;
 
 /** Dispatched on window to reopen the banner, e.g. from the footer's "Cookie settings". */
 export const OPEN_CONSENT_EVENT = "consent:open";
+
+/** Dispatched on window once a choice is saved, with the new ConsentState as `detail`:
+ *  the site's own code listens to it the way GTM listens to `consent_update`. */
+export const CONSENT_CHANGE_EVENT = "consent:change";
 
 /** `v1.1.0` → { analytics: true, marketing: false }. Anything else is "not asked yet". */
 export function parseConsent(raw: string | undefined | null): ConsentState | null {
@@ -83,6 +91,7 @@ export function saveConsent(state: ConsentState): void {
     consent_analytics: state.analytics,
     consent_marketing: state.marketing,
   });
+  window.dispatchEvent(new CustomEvent<ConsentState>(CONSENT_CHANGE_EVENT, { detail: state }));
 }
 
 /**
