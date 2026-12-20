@@ -143,6 +143,10 @@ Virtualmin rewrites that file on domain changes and drops manual edits. Order ma
 > to `public_html/.well-known/acme-challenge/`. A catch-all `ProxyPass /` sends those to Node,
 > which 404s — and the cert quietly fails to renew about 60 days later.
 
+`www.bak-dev.com` reaches the same app, which sends every page there to `bak-dev.com` for good
+(`redirects()` in `next.config.ts`). `/api`, `/px` and the files under `/_next` still answer on www.
+Keep www in the certificate: without it, browsers stop at a warning before they reach the redirect.
+
 **3. Deploy key.** Already generated and installed: `~/.ssh/portfolio_deploy` locally,
 fingerprint `SHA256:LpDNsfj7Lg0LRu8Sla+4tjZTQ0HgqJgQUuLVqGKYn0s`, authorised for `bak-dev`.
 Verified with `Server accepts key` / `Authenticated to bak-dev.com using "publickey"`.
