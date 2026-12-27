@@ -46,9 +46,13 @@ export function Hero({ locale }: { locale: Locale }) {
         <div className="lg:col-start-1 lg:row-start-1 lg:pt-6">
           <StatusPill label={t("hero.status")} detail={t("hero.available")} />
 
-          <h1 className="mt-5 font-display text-[clamp(2.1rem,4vw,2.9rem)] font-medium leading-[1.1] tracking-[-0.035em] text-ink sm:mt-8">
-            {/* The spaces matter: a crawler that ignores CSS reads these as one line. */}
-            <span className="block">{t("hero.lineA")}</span>{" "}
+          <h1 className="mt-5 font-display text-[clamp(1.6rem,8.4vw,2.1rem)] font-medium leading-[1.1] tracking-[-0.035em] text-ink sm:mt-8 sm:text-[clamp(2.1rem,4vw,2.9rem)]">
+            {/* The spaces matter: a crawler that ignores CSS reads these as one line.
+                On a phone the first line cannot hold "Votre boutique PrestaShop," and
+                breaks anyway, so it is left inline there: the accent phrase joins the
+                end of it, three lines instead of four. The size follows the width there,
+                so the longest of those lines, "PrestaShop, à jour", fits from 320 px. */}
+            <span className="sm:block">{t("hero.lineA")}</span>{" "}
             <span className="relative inline-block text-accent">
               {t("hero.emphasis")}
               <AccentUnderline
@@ -59,8 +63,12 @@ export function Hero({ locale }: { locale: Locale }) {
             <span className="block">{t("hero.lineB")}</span>
           </h1>
 
+          {/* On a phone, the offer alone: the services the full sentence lists are the
+              four cards right after the form, and six lines of them pushed the form's
+              button below the first screen. */}
           <p className="mt-5 max-w-[54ch] border-l border-hairline-strong pl-4 text-base leading-relaxed text-ink-muted sm:mt-7 sm:pl-5 sm:text-lg">
-            {t("hero.lede")}
+            <span className="sm:hidden">{t("hero.ledeShort")}</span>{" "}
+            <span className="hidden sm:inline">{t("hero.lede")}</span>
           </p>
         </div>
 

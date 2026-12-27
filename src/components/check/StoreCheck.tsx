@@ -3,7 +3,8 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { useLocale, useTranslations } from "next-intl";
-import { EMAIL, ERROR_NOTE, FIELD, LABEL, errorKey } from "@/components/contact/fields";
+import { EMAIL, FIELD, LABEL, errorKey } from "@/components/contact/fields";
+import { FieldError } from "@/components/contact/FieldError";
 import { CornerBrackets } from "@/components/schematic/CornerBrackets";
 import { Rule } from "@/components/schematic/Rule";
 import { ArrowRight, CTALink } from "@/components/ui/CTALink";
@@ -248,10 +249,21 @@ export function StoreCheck({ location, level = 2, className = "" }: StoreCheckPr
     <div className={"relative border border-hairline-strong bg-surface p-6 sm:p-7 " + className}>
       <CornerBrackets active />
 
+      {/*
+        On a phone the card is cut to what comes before the first field: a one-line title,
+        and the two promises moved under the button (below), where the doubt arises. The
+        fields then start inside the first screen instead of below it.
+
+        The title is one string, and only the words a phone drops are hidden there, marked
+        <long> in the message (none in English, which is already short). Two copies, one
+        hidden at each width, would read twice to anything that ignores the CSS.
+      */}
       <Heading className="font-display text-xl font-medium tracking-[-0.02em] text-ink sm:text-2xl">
-        {t("title")}
+        {t.rich("title", {
+          long: (chunks) => <span className="hidden sm:inline">{chunks}</span>,
+        })}
       </Heading>
-      <p className="mt-2 text-sm leading-relaxed text-ink-muted">{t("lede")}</p>
+      <p className="mt-2 hidden text-sm leading-relaxed text-ink-muted sm:block">{t("lede")}</p>
 
       <form
         ref={formRef}
@@ -280,13 +292,9 @@ export function StoreCheck({ location, level = 2, className = "" }: StoreCheckPr
             disabled={submitting}
             aria-invalid={Boolean(errors.store) || undefined}
             aria-describedby={errors.store ? `${uid}-store-error` : undefined}
-            className={FIELD + (errors.store ? " border-accent-2" : "")}
+            className={FIELD}
           />
-          {errors.store && (
-            <p id={`${uid}-store-error`} role="alert" className={ERROR_NOTE}>
-              {errors.store}
-            </p>
-          )}
+          {errors.store && <FieldError id={`${uid}-store-error`}>{errors.store}</FieldError>}
         </div>
 
         <div>
@@ -304,13 +312,9 @@ export function StoreCheck({ location, level = 2, className = "" }: StoreCheckPr
             disabled={submitting}
             aria-invalid={Boolean(errors.email) || undefined}
             aria-describedby={errors.email ? `${uid}-email-error` : undefined}
-            className={FIELD + (errors.email ? " border-accent-2" : "")}
+            className={FIELD}
           />
-          {errors.email && (
-            <p id={`${uid}-email-error`} role="alert" className={ERROR_NOTE}>
-              {errors.email}
-            </p>
-          )}
+          {errors.email && <FieldError id={`${uid}-email-error`}>{errors.email}</FieldError>}
         </div>
 
         {/* Honeypot, as in ContactRouter: off-screen, unreachable by keyboard, and any
@@ -340,9 +344,12 @@ export function StoreCheck({ location, level = 2, className = "" }: StoreCheckPr
           {!submitting && <ArrowRight />}
         </button>
 
+        {/* The card's introduction, on a phone: see the title above. */}
+        <p className="text-center text-sm leading-snug text-ink-muted sm:hidden">{t("lede")}</p>
+
         <div aria-live="polite" role="status" className="empty:hidden">
           {status === "error" && (
-            <p className="text-sm leading-relaxed text-accent-2">
+            <p className="text-sm leading-relaxed text-danger">
               {failure}{" "}
               {configured(site.email) && (
                 <a
