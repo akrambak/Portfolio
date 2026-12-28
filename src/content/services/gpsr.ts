@@ -28,6 +28,8 @@ export const gpsr: Service = {
       problem: "Are my product pages missing legal information?",
       summary:
         "Since December 2024, EU law asks online stores to show who made each product, how to reach them, and the safety warnings. You send me an export. I send back the list of products to fix, and what each one lacks.",
+      summaryOnPhone:
+        "You send me an export. I send back the list of products to fix, and what each one lacks.",
       price: "[[gpsrMin]] to [[gpsrMax]]",
       metaTitle: "GPSR check: which product pages to fix",
       metaDescription:
@@ -135,6 +137,8 @@ export const gpsr: Service = {
       problem: "Manque-t-il des mentions obligatoires sur mes fiches produits ?",
       summary:
         "Depuis décembre 2024, le règlement européen RSGP demande d'afficher le fabricant, ses coordonnées et les avertissements de sécurité. Vous m'envoyez un export. Je vous renvoie la liste des produits à corriger, et ce qui manque à chacun.",
+      summaryOnPhone:
+        "Vous m'envoyez un export. Je vous renvoie la liste des produits à corriger, et ce qui manque à chacun.",
       price: "De [[gpsrMin]] à [[gpsrMax]]",
       metaTitle: "RSGP : les fiches produits à corriger",
       metaDescription:

@@ -8,13 +8,19 @@ import { configured, site } from "@/config/site";
 interface CheckSectionProps {
   /** Which copy of the form this is, for analytics. */
   location: string;
-  /** Anchor, placed on the form. Leave it out when the page has a form higher up. */
+  /**
+   * Anchor, placed on the form. `check` only where no form is higher up, since the header
+   * button leads to `#check`; on the home page the hero's form has it.
+   */
   id?: string;
 }
 
+/** What the steps already promise, said again where the visitor decides. */
+const PROMISES = ["price", "copy", "approval"] as const;
+
 /**
- * The end of a page: the store check once more, next to the two other ways to get an
- * answer. Some people will never type their address into a form but will pick up a phone.
+ * The closing ask of a page: the store check once more, next to the two other ways to get
+ * an answer. Some people will never type their address into a form but will pick up a phone.
  */
 export function CheckSection({ location, id }: CheckSectionProps) {
   const t = useTranslations("closing");
@@ -40,6 +46,27 @@ export function CheckSection({ location, id }: CheckSectionProps) {
         </div>
 
         <div className="lg:col-start-1 lg:row-start-2">
+          {/* Steps 3 and 4 in three lines. On a wide screen they fill the column that
+              used to end well above the form; on a phone they follow the form. The tick
+              is drawn, not filled, so contrast themes keep it. */}
+          <ul className="mb-10 space-y-3">
+            {PROMISES.map((key) => (
+              <li key={key} className="flex gap-3 text-base leading-snug text-ink">
+                <svg
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="square"
+                  className="mt-[3px] h-4 w-4 shrink-0 text-emphasis"
+                >
+                  <path d="M3 12.5 L9.5 19 L21 5" vectorEffect="non-scaling-stroke" />
+                </svg>
+                {t(`promises.${key}`)}
+              </li>
+            ))}
+          </ul>
           <h3 className="font-display text-lg font-medium text-ink">{t("talkTitle")}</h3>
           <p className="mt-2 max-w-[52ch] text-base leading-relaxed text-ink-muted">
             {t("talkBody")}

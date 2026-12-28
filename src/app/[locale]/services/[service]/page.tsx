@@ -16,16 +16,18 @@ import { ContentBlock } from "@/components/content/ContentBlock";
 import { ReviewCard } from "@/components/reviews/ReviewCard";
 import { TITLE_PAGE } from "@/components/ui/type";
 import { FaqList } from "@/components/services/FaqList";
-import { ArrowRight, CTALink } from "@/components/ui/CTALink";
 
 const H2 =
   "border-t border-hairline pt-6 font-display text-2xl font-medium tracking-[-0.02em] text-ink";
 
 /**
- * The text on the left, the form beside it all the way down on a wide screen. On a phone
- * the form comes after the text, and a button under the title leads to it.
+ * On a wide screen the text runs on the left and the form beside it all the way down. On
+ * a phone the page takes the home page's order: the title, the form, then the rest. The
+ * source follows the phone, and the grid moves the form into its column, spanning both
+ * rows so that it can stay pinned beside the text.
  */
-const COLUMNS = "lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:gap-16";
+const COLUMNS =
+  "lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:grid-rows-[auto_1fr] lg:gap-x-16";
 
 type PageProps = { params: Promise<{ locale: Locale; service: string }> };
 
@@ -87,31 +89,35 @@ export default async function ServicePage({ params }: PageProps) {
       />
 
       <div className={COLUMNS}>
-        <div className="min-w-0">
-          <header>
-            <Link
-              href="/services"
-              className="inline-flex min-h-8 items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-ink-faint transition-colors duration-200 hover:text-ink"
-            >
-              <span aria-hidden="true">←</span>
-              {t("servicePage.back")}
-            </Link>
-            <p className="mt-6 flex items-center gap-3 font-mono text-[0.68rem] uppercase tracking-[0.18em] text-ink-faint">
-              <span aria-hidden="true" className="h-2 w-2 shrink-0 bg-accent-2" />
-              {content.name}
-            </p>
-            <h1 className={TITLE_PAGE + " mt-4 max-w-[26ch] text-ink"}>
-              {content.title}
-            </h1>
-            <p className="mt-6 max-w-[64ch] text-lg leading-relaxed text-ink-muted">{content.lede}</p>
-            <div className="mt-7 lg:hidden">
-              <CTALink href="#check" trackId="go_to_check" trackLocation={tracking}>
-                {t("servicePage.check")}
-                <ArrowRight />
-              </CTALink>
-            </div>
-          </header>
+        <header className="min-w-0 lg:col-start-1 lg:row-start-1">
+          <Link
+            href="/services"
+            className="inline-flex min-h-8 items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-ink-faint transition-colors duration-200 hover:text-ink"
+          >
+            <span aria-hidden="true">←</span>
+            {t("servicePage.back")}
+          </Link>
+          <p className="mt-6 flex items-center gap-3 font-mono text-[0.68rem] uppercase tracking-[0.18em] text-ink-faint">
+            <span aria-hidden="true" className="h-2 w-2 shrink-0 bg-accent-2" />
+            {content.name}
+          </p>
+          <h1 className={TITLE_PAGE + " mt-4 max-w-[26ch] text-ink"}>{content.title}</h1>
+          <p className="mt-6 max-w-[64ch] text-lg leading-relaxed text-ink-muted">{content.lede}</p>
+        </header>
 
+        {/* Right after the title and its lede on a phone, as on the home page. A button
+            under the title used to lead down to it, about eight screens on the
+            PrestaShop 9 page. */}
+        <aside
+          id="check"
+          className="mt-10 scroll-mt-2 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0"
+        >
+          <div className="lg:sticky lg:top-16">
+            <StoreCheck location={tracking} />
+          </div>
+        </aside>
+
+        <div className="min-w-0 lg:col-start-1 lg:row-start-2">
           <dl className="mt-10 grid grid-cols-1 gap-px border border-hairline bg-hairline sm:grid-cols-3">
             {content.facts.map((fact) => (
               <div key={fact.label} className="bg-surface p-5">
@@ -201,12 +207,6 @@ export default async function ServicePage({ params }: PageProps) {
             )}
           </div>
         </div>
-
-        <aside id="check" className="mt-14 scroll-mt-2 lg:mt-0">
-          <div className="lg:sticky lg:top-16">
-            <StoreCheck location={tracking} />
-          </div>
-        </aside>
       </div>
 
       <nav aria-labelledby="other-services" className="mt-20 border-t border-hairline-strong pt-8">

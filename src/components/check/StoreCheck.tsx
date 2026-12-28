@@ -352,11 +352,16 @@ export function StoreCheck({ location, level = 2, className = "" }: StoreCheckPr
           />
         </div>
 
+        {/* The body face at 16 px, not 14 px mono: mono is for data, and this is the
+            label the visitor acts on, smaller than the text around it until now. Tried
+            on this button first, wherever the store check appears (both forms on the home
+            page, /services, the service pages, /work and /about), before the other
+            buttons follow. */}
         <button
           type="submit"
           disabled={submitting || !hydrated}
           className={
-            "inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-[2px] bg-accent-fill px-3 font-mono text-sm tracking-tight text-accent-on transition-colors duration-200 hover:bg-ink hover:text-canvas focus-visible:inset-ring-2 focus-visible:inset-ring-accent-on selection:bg-accent-on selection:text-accent-fill " +
+            "inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-[2px] bg-accent-fill px-3 font-sans text-base font-medium text-accent-on transition-colors duration-200 hover:bg-ink hover:text-canvas focus-visible:inset-ring-2 focus-visible:inset-ring-accent-on selection:bg-accent-on selection:text-accent-fill " +
             ARROW_NUDGE +
             // Sending, the label stays readable (6.24:1, 5.53:1 in dark): at 60% it fell
             // to 3.56:1, just when the visitor checks that something is happening.

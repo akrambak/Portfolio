@@ -63,8 +63,17 @@ export function CTALink({
     ...(trackLocation ? { "data-track-location": trackLocation } : {}),
   };
 
+  // A target on the same page gets a plain anchor, as the header's check button does: the
+  // browser then moves the keyboard's starting point to the target, so the next Tab lands
+  // in the form. Through Link, Next scrolls there but tries to focus the target, which a
+  // plain block refuses, and the keyboard stayed on the button, screens above the form.
+  // InPageLinkHistory, in the layout, keeps Back working after such a jump.
   const content = external ? (
     <a href={href} target="_blank" rel="noopener noreferrer" className={classes} {...tracking}>
+      {children}
+    </a>
+  ) : href.startsWith("#") ? (
+    <a href={href} className={classes} {...tracking}>
       {children}
     </a>
   ) : (
@@ -74,6 +83,38 @@ export function CTALink({
   );
 
   return <Magnetic>{content}</Magnetic>;
+}
+
+/**
+ * A way on that is not the page's ask: a text link with the arrow, underlined in the
+ * control colour like every text link. Pages that end on the store check use it for the
+ * other way on, so that it does not compete with the form's button.
+ */
+export function QuietLink({
+  href,
+  children,
+  trackId,
+  trackLocation,
+}: {
+  href: string;
+  children: ReactNode;
+  trackId?: string;
+  trackLocation?: string;
+}) {
+  return (
+    <Link
+      href={href}
+      {...(trackId ? { "data-track": trackId } : {})}
+      {...(trackLocation ? { "data-track-location": trackLocation } : {})}
+      className={
+        "inline-flex min-h-11 items-center gap-2 text-base text-accent underline decoration-control underline-offset-4 transition-colors duration-200 hover:text-ink " +
+        ARROW_NUDGE
+      }
+    >
+      {children}
+      <ArrowRight className="shrink-0" />
+    </Link>
+  );
 }
 
 export function ArrowRight({ className = "" }: { className?: string }) {

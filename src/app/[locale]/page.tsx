@@ -5,11 +5,12 @@ import { enterLocale } from "@/i18n/server";
 import type { Locale } from "@/i18n/config";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { getSortedPostsData } from "@/lib/mdxUtils";
-import { maltFigures, reviewsById } from "@/content/reviews";
+import { reviewsById } from "@/content/reviews";
 import { NO_FIXES, prestashop9 } from "@/content/services/prestashop-9";
 import { CheckSection } from "@/components/check/CheckSection";
 import { Hero } from "@/components/home/Hero";
 import { PostCard } from "@/components/PostCard";
+import { RatingBand } from "@/components/reviews/RatingBand";
 import { ReviewCard } from "@/components/reviews/ReviewCard";
 import { HowItWorks } from "@/components/services/HowItWorks";
 import { ServiceCards } from "@/components/services/ServiceCards";
@@ -21,6 +22,9 @@ const SECTION = "mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20";
 
 /** The two that mention PrestaShop, and the one about a store down at the worst moment. */
 const REVIEWS = ["rare-gem", "syana", "outage"];
+
+/** The closing form's anchor. Not `check`: the hero's form has that one, for the header button. */
+const CLOSING_FORM = "check-end";
 
 type PageProps = { params: Promise<{ locale: Locale }> };
 
@@ -58,7 +62,7 @@ export default async function HomePage({ params }: PageProps) {
             title={t("useCases.title")}
             lede={t("useCases.lede")}
           />
-          <ServiceCards locale={locale} location="home_use_cases" />
+          <ServiceCards locale={locale} location="home_use_cases" brief />
 
           {/*
             The one reason to act now that is true and checkable. The date is the PrestaShop 9
@@ -109,21 +113,21 @@ export default async function HomePage({ params }: PageProps) {
 
       <section className={SECTION}>
         <HowItWorks figure={2} />
+        {/* One way on, half-way down: on a phone the hero's button and the closing form
+            were about seven thousand pixels apart, and between them only the header
+            button led to a form, back up to the hero's. This one leads down to the
+            closing form, the nearer of the two. */}
+        <Reveal className="mt-10">
+          <CTALink href={`#${CLOSING_FORM}`} trackId="go_to_check" trackLocation="home_steps">
+            {t("servicePage.check")}
+            <ArrowRight />
+          </CTALink>
+        </Reveal>
       </section>
 
       <section className={SECTION}>
-        <SectionHeader
-          figure={3}
-          eyebrow={t("reviews.eyebrow")}
-          title={t("reviews.title")}
-          lede={t("reviews.lede", maltFigures(locale))}
-          action={
-            <CTALink href="/work" variant="ghost" trackId="more_reviews" trackLocation="home_reviews">
-              {t("reviews.viewAll")}
-              <ArrowRight />
-            </CTALink>
-          }
-        />
+        <SectionHeader figure={3} eyebrow={t("reviews.eyebrow")} title={t("reviews.title")} />
+        <RatingBand locale={locale} />
         <RevealGroup as="ul" className="grid grid-cols-1 gap-5 lg:grid-cols-3">
           {reviewsById(REVIEWS).map((review) => (
             <RevealItem key={review.id} as="li">
@@ -131,8 +135,25 @@ export default async function HomePage({ params }: PageProps) {
             </RevealItem>
           ))}
         </RevealGroup>
+        {/* After the reviews, not above them: it leaves the page. */}
+        <Reveal className="mt-8">
+          <CTALink href="/work" variant="ghost" trackId="more_reviews" trackLocation="home_reviews">
+            {t("reviews.viewAll")}
+            <ArrowRight />
+          </CTALink>
+        </Reveal>
       </section>
 
+      {/* No entrance, as on /services, /work and /about, which close on this same section:
+          a jump to it from the button above was measured while the block still sat 12 px
+          lower, so it landed 12 px high, and the form faded in after the visitor had asked
+          for it. */}
+      <section className="mx-auto max-w-6xl px-5 pb-8 pt-8 sm:px-8">
+        <CheckSection id={CLOSING_FORM} location="home_closing" />
+      </section>
+
+      {/* After the closing form, not before it: the articles are written in English for
+          the owner's developer, and they stood between the reviews and the form. */}
       {posts.length > 0 && (
         <section className={SECTION}>
           <SectionHeader
@@ -140,12 +161,6 @@ export default async function HomePage({ params }: PageProps) {
             eyebrow={t("writingSection.eyebrow")}
             title={t("writingSection.title")}
             lede={t("writingSection.lede")}
-            action={
-              <CTALink href="/blog" variant="ghost">
-                {t("writingSection.viewAll")}
-                <ArrowRight />
-              </CTALink>
-            }
           />
           <RevealGroup
             as="ul"
@@ -164,14 +179,14 @@ export default async function HomePage({ params }: PageProps) {
               </RevealItem>
             ))}
           </RevealGroup>
+          <Reveal className="mt-8">
+            <CTALink href="/blog" variant="ghost">
+              {t("writingSection.viewAll")}
+              <ArrowRight />
+            </CTALink>
+          </Reveal>
         </section>
       )}
-
-      <section className="mx-auto max-w-6xl px-5 pb-8 pt-8 sm:px-8">
-        <Reveal>
-          <CheckSection location="home_closing" />
-        </Reveal>
-      </section>
     </>
   );
 }

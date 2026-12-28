@@ -56,10 +56,10 @@ src/
 ├── app/                     # App Router routes
 │   ├── layout.tsx           # Root layout: fonts, metadata, GTM, ThemeProvider, <Layout>
 │   ├── template.tsx         # Route transition (re-mounts on navigation)
-│   ├── page.tsx             # Home (hero with the store check, use cases, steps, reviews, articles)
+│   ├── page.tsx             # Home (hero with the store check, use cases, steps, reviews, the check again, articles)
 │   ├── services/            # Overview + one page per service, from content/services
-│   ├── work/                # Client reviews, then the builds that have an article
-│   ├── about/               # About
+│   ├── work/                # Client reviews, the builds that have an article, then the store check
+│   ├── about/               # About, then the store check
 │   ├── blog/                # Blog index + [slug] post pages
 │   ├── contact/             # Contact page
 │   ├── not-found.tsx        # 404
@@ -112,7 +112,7 @@ Add the same key to **both** `messages/en.json` and `messages/fr.json`, then rea
 
 The site is drawn as a technical document: warm paper, a drafting grid, hairline rules with tick ends and mono annotations. Corners are 2px, elevation comes from rules and inset paper, and there are no shadows or gradients.
 
-Each colour has one job. Blueprint navy (`--accent`) marks links, and the filled button pairs `--accent-fill` with `--accent-on`. The redline (`--accent-2`) is the pen: annotation marks such as the drawn underline, figure labels, step numbers, the current-page bar, callout rules and review stars. It is never an error, a focus ring or a hover. Three colours mean one thing each: `--control` edges fields, chips, route tiles and outline buttons (3:1 or more against their ground), `--danger` is for errors and report severity, and `--ok` is for good news. The keyboard ring is the ink (`--focus`). Text links are underlined in the control colour, e-mail and phone included, and so are links in article and legal text; a link inside an error sentence keeps the error colour. `--emphasis` (navy by day, the ink by night) marks emphasis that cannot be pressed, where the pale night accent would look like a link: so far the headline's accent phrase, the rules over the steps and the footer mark. The hairline stays for rules and card edges.
+Each colour has one job. Blueprint navy (`--accent`) marks links, and the filled button pairs `--accent-fill` with `--accent-on`. The redline (`--accent-2`) is the pen: annotation marks such as the drawn underline, figure labels, step numbers, the current-page bar, callout rules and review stars. It is never an error, a focus ring or a hover. Three colours mean one thing each: `--control` edges fields, chips, route tiles and outline buttons (3:1 or more against their ground), `--danger` is for errors and report severity, and `--ok` is for good news. The keyboard ring is the ink (`--focus`). Text links are underlined in the control colour, e-mail and phone included, and so are links in article and legal text; a link inside an error sentence keeps the error colour. `--emphasis` (navy by day, the ink by night) marks emphasis that cannot be pressed, where the pale night accent would look like a link: so far the headline's accent phrase, the rules over the steps, the ticks beside the closing promises and the footer mark. The hairline stays for rules and card edges.
 
 Design tokens are declared CSS-first in `src/app/globals.css` using Tailwind v4's `@theme`, with semantic names (`canvas`, `surface`, `raised`, `band`, `hairline`, `hairline-strong`, `ink`, `ink-muted`, `ink-faint`, `accent`, `accent-fill`, `accent-on`, `accent-2`, `emphasis`, `control`, `danger`, `ok`, `focus`). Title sizes (homepage headline, page headline, section title) live in `src/components/ui/type.ts`. There is **no `tailwind.config.ts`** — Tailwind v4 ignores a JS config unless `@config` is declared, which is why an earlier accent colour and every `prose` style silently emitted no CSS.
 
@@ -162,7 +162,7 @@ Add a post by dropping a new `.mdx` file into `content/blog/`.
 Two forms post to `POST /api/contact`, which validates the submission, then delivers it by SMTP through `src/lib/mail.ts`:
 
 - `ContactRouter` on `/contact` asks for `name`, `email` and `message`, plus a few questions that depend on the subject (`src/lib/enquiry.ts`).
-- `StoreCheck` on the home and service pages asks for a store address and an email, and arrives as "Store check — <domain>". The address is only written into the email: the server never visits it.
+- `StoreCheck` on the home, service, reviews and about pages asks for a store address and an email, and arrives as "Store check — <domain>". The address is only written into the email: the server never visits it.
 
 In production that means the **VPS's own Postfix** on `127.0.0.1:25`: since the site's MX is the same machine, a submission is one loopback hop and a local delivery. `From` is a domain-owned `noreply@` address (an envelope sender the domain does not own fails SPF/DMARC); the visitor goes in `Reply-To`. Every transport setting is env-driven — see `.env.production.example` — so switching to an authenticated relay is configuration, not code.
 

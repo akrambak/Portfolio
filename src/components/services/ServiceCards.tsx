@@ -10,10 +10,34 @@ interface ServiceCardsProps {
   locale: Locale;
   /** Where the cards are, for analytics. */
   location: string;
+  /**
+   * On a phone each card keeps only the part of its summary that says what its price buys
+   * (`summaryOnPhone`, a sentence or two). The home page asks for it: on a 375 px phone its
+   * four cards took 1,670 px in French, and 1,488 px this way.
+   */
+  brief?: boolean;
+}
+
+/**
+ * The summary with everything but its phone part hidden under 640 px. Hidden with
+ * display: none, so a screen reader on a phone hears what a phone shows.
+ */
+function briefSummary(summary: string, kept: string, slug: string) {
+  const at = summary.indexOf(kept);
+  if (at < 0) throw new Error(`summaryOnPhone of "${slug}" is not part of its summary`);
+  const before = summary.slice(0, at);
+  const after = summary.slice(at + kept.length);
+  return (
+    <>
+      {before && <span className="max-sm:hidden">{before}</span>}
+      {kept}
+      {after && <span className="max-sm:hidden">{after}</span>}
+    </>
+  );
 }
 
 /** The four problems a store owner recognises, each with its price and its page. */
-export function ServiceCards({ locale, location }: ServiceCardsProps) {
+export function ServiceCards({ locale, location, brief = false }: ServiceCardsProps) {
   const t = useTranslations("useCases");
 
   return (
@@ -28,7 +52,9 @@ export function ServiceCards({ locale, location }: ServiceCardsProps) {
                   {locale === "fr" ? `« ${content.problem} »` : `“${content.problem}”`}
                 </h3>
                 <p className="mt-3 flex-grow text-base leading-relaxed text-ink-muted">
-                  {content.summary}
+                  {brief
+                    ? briefSummary(content.summary, content.summaryOnPhone, service.slug)
+                    : content.summary}
                 </p>
                 <div className="mt-6 border-t border-hairline pt-4">
                   <p className="font-display text-lg font-medium text-ink">{content.price}</p>

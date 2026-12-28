@@ -35,6 +35,8 @@ export const prestashop9: Service = {
       problem: "My store still runs on 1.6, 1.7 or 8.",
       summary:
         "PrestaShop 1.6 and 1.7 no longer get security fixes. I move your store to version 9 on a copy, test the checkout and the payments, and put it live when you say yes.",
+      summaryOnPhone:
+        "I move your store to version 9 on a copy, test the checkout and the payments, and put it live when you say yes.",
       price: "From [[upgrade]]",
       metaTitle: "PrestaShop 9 upgrade: price and steps",
       metaDescription:
@@ -178,6 +180,8 @@ export const prestashop9: Service = {
       problem: "Ma boutique tourne encore sur la 1.6, la 1.7 ou la 8.",
       summary:
         "PrestaShop 1.6 et 1.7 ne reçoivent plus de correctifs de sécurité. Je fais passer votre boutique en version 9 sur une copie, je teste la commande et le paiement, et je mets en ligne quand vous dites oui.",
+      summaryOnPhone:
+        "Je fais passer votre boutique en version 9 sur une copie, je teste la commande et le paiement, et je mets en ligne quand vous dites oui.",
       price: "À partir de [[upgrade]]",
       metaTitle: "Migration PrestaShop 9 : prix et étapes",
       metaDescription:

@@ -19,8 +19,9 @@ export type TileRoute = (typeof TILES)[number];
 
 /**
  * Every subject an enquiry can be filed under. `check` is the free store check: it has
- * its own two-field form (src/components/check/StoreCheck.tsx) on the home and service
- * pages, so it is a route for the server and the inbox but never a tile on /contact.
+ * its own two-field form (src/components/check/StoreCheck.tsx), wherever a page renders
+ * it, on its own or inside CheckSection, so it is a route for the server and the inbox
+ * but never a tile on /contact.
  */
 export const ROUTES = [...TILES, "check"] as const;
 export type EnquiryRoute = (typeof ROUTES)[number];
