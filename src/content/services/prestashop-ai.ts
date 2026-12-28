@@ -20,6 +20,8 @@ export const prestashopAi: Service = {
       problem: "We write every product page by hand.",
       summary:
         "A button in your back office drafts the description, the title and the text Google shows, from your product data. Your team corrects it, then publishes. Nothing goes online by itself.",
+      summaryOnPhone:
+        "A button in your back office drafts the description, the title and the text Google shows, from your product data. Your team corrects it, then publishes.",
       price: "Fixed price after the free check",
       metaTitle: "AI product descriptions for PrestaShop",
       metaDescription:
@@ -143,6 +145,8 @@ export const prestashopAi: Service = {
       problem: "On écrit chaque fiche produit à la main.",
       summary:
         "Un bouton dans votre back-office prépare la description, le titre et le texte affiché par Google à partir de vos données. Votre équipe corrige, puis publie. Rien ne part en ligne tout seul.",
+      summaryOnPhone:
+        "Un bouton dans votre back-office prépare la description, le titre et le texte affiché par Google à partir de vos données. Votre équipe corrige, puis publie.",
       price: "Prix fixé après la vérification gratuite",
       metaTitle: "Fiches produits PrestaShop avec l'IA",
       metaDescription:

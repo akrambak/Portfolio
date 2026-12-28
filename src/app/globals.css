@@ -37,7 +37,8 @@
 
   --accent: #1b3a6b;          /* blueprint: 10.1:1, safe as text */
   /* Words and rules that are emphasised but cannot be pressed: the headline's accent
-     phrase, the rules over the steps, the footer mark. Navy by day, where it sits close to
+     phrase, the rules over the steps, the ticks beside the closing promises, the footer
+     mark. Navy by day, where it sits close to
      the ink. The ink by night, where the pale accent would look like a link. */
   --emphasis: var(--accent);
   --accent-fill: #1b3a6b;     /* filled, white foreground: 10.1:1 */

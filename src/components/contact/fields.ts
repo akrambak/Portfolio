@@ -1,6 +1,7 @@
 /**
  * What the two forms on the site share: the contact router on /contact and the store
- * check on the home and service pages. Same drawn inputs, same rules, same errors.
+ * check (StoreCheck, on its own or inside CheckSection). Same drawn inputs, same rules,
+ * same errors.
  */
 
 /**

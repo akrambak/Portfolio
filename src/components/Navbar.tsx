@@ -24,9 +24,17 @@ const NAV_LINKS = [
 ] as const;
 
 /**
- * The store check button, in view on every page. The home and service pages carry the
- * form, so there it scrolls to the one on the page instead of taking the visitor away
- * from what they were reading.
+ * Pages whose store check sits in an element anchored `check`, besides /services and the
+ * service pages (matched below by prefix): the home page (its hero's form; the closing one
+ * is `check-end`), the reviews page and the about page. Here the header button is a bare
+ * `#check`, so a page listed without that anchor gets a button that goes nowhere.
+ */
+const PAGES_WITH_FORM = ["/", "/work", "/about"];
+
+/**
+ * The store check button, in view on every page. The pages that carry the form (the home
+ * page, the service pages, the reviews page and the about page) scroll to the one on the
+ * page instead of taking the visitor away from what they were reading.
  */
 function CheckButton({
   pathname,
@@ -37,7 +45,7 @@ function CheckButton({
   label: string;
   onClick: () => void;
 }) {
-  const here = pathname === "/" || pathname.startsWith("/services");
+  const here = PAGES_WITH_FORM.includes(pathname) || pathname.startsWith("/services");
 
   // The form may already be on screen: it follows the reader down a service page. Jumping
   // to its anchor would then throw them back to the top, so put the cursor in it instead.

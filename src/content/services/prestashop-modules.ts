@@ -13,6 +13,8 @@ export const prestashopModules: Service = {
       problem: "No module does what we need.",
       summary:
         "I build it for your store: a delivery rule, a price for each customer group, a link to your stock software. One price, no subscription, and you own the code.",
+      summaryOnPhone:
+        "I build it for your store: a delivery rule, a price for each customer group, a link to your stock software.",
       price: "From [[modules]]",
       metaTitle: "Custom PrestaShop module: price, steps",
       metaDescription:
@@ -117,6 +119,8 @@ export const prestashopModules: Service = {
       problem: "Aucun module ne fait ce qu'il nous faut.",
       summary:
         "Je le développe pour votre boutique : une règle de livraison, un tarif par groupe de clients, un lien avec votre logiciel de stock. Un seul prix, pas d'abonnement, et le code est à vous.",
+      summaryOnPhone:
+        "Je le développe pour votre boutique : une règle de livraison, un tarif par groupe de clients, un lien avec votre logiciel de stock.",
       price: "À partir de [[modules]]",
       metaTitle: "Module PrestaShop sur mesure : prix",
       metaDescription:

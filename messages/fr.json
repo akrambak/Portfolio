@@ -110,7 +110,12 @@
     "talkBody": "Un appel de 15 à 25 minutes, en français ou en anglais. Vous décrivez le problème, je vous dis ce que je ferais.",
     "bookCall": "Réserver un appel",
     "phone": "Téléphone",
-    "email": "E-mail"
+    "email": "E-mail",
+    "promises": {
+      "price": "Un prix écrit avant tout travail",
+      "copy": "Je travaille sur une copie : votre boutique continue de vendre",
+      "approval": "Rien n'est mis en ligne sans votre accord"
+    }
   },
   "servicesPage": {
     "metaTitle": "Services PrestaShop et tarifs",

@@ -110,7 +110,12 @@
     "talkBody": "A call of 15 to 25 minutes, in English or in French. You describe the problem, I tell you what I would do.",
     "bookCall": "Book a call",
     "phone": "Phone",
-    "email": "Email"
+    "email": "Email",
+    "promises": {
+      "price": "A written price before any work",
+      "copy": "I work on a copy: your store keeps selling",
+      "approval": "Nothing goes live without your approval"
+    }
   },
   "servicesPage": {
     "metaTitle": "PrestaShop services and prices",

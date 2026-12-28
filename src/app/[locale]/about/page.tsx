@@ -6,10 +6,11 @@ import { pageMetadata } from "@/lib/seo/metadata";
 import { breadcrumbs } from "@/lib/seo/schema";
 import { site } from "@/config/site";
 import { maltFigures } from "@/content/reviews";
+import { CheckSection } from "@/components/check/CheckSection";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/Reveal";
-import { ArrowRight, CTALink } from "@/components/ui/CTALink";
+import { QuietLink } from "@/components/ui/CTALink";
 
 const STORY = ["story1", "story2", "story3"] as const;
 const SKILLS = ["prestashop", "magento", "ai", "backend", "frontend", "mobile"] as const;
@@ -50,7 +51,7 @@ export default async function AboutPage({ params }: PageProps) {
         lede={t("aboutPage.lede", { stores: site.storesWorkedOn, ...maltFigures(locale) })}
       />
 
-      <div className="grid grid-cols-1 gap-16 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-20">
+      <div className="mb-20 grid grid-cols-1 gap-16 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-20">
         <div className="space-y-16">
           <section>
             <h2 className={H2}>{t("aboutPage.storyTitle")}</h2>
@@ -68,11 +69,11 @@ export default async function AboutPage({ params }: PageProps) {
             </p>
           </Reveal>
 
+          {/* A quiet way on: the form at the foot of the page is its ask. */}
           <Reveal>
-            <CTALink href="/services" trackId="see_services" trackLocation="about">
+            <QuietLink href="/services" trackId="see_services" trackLocation="about">
               {t("aboutPage.cta")}
-              <ArrowRight />
-            </CTALink>
+            </QuietLink>
           </Reveal>
         </div>
 
@@ -111,6 +112,9 @@ export default async function AboutPage({ params }: PageProps) {
           </Reveal>
         </div>
       </div>
+
+      {/* Whoever comes here to check the person gets the form here, not a third page. */}
+      <CheckSection id="check" location="about_closing" />
     </div>
   );
 }

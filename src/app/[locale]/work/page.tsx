@@ -8,11 +8,12 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { REVIEWS, maltFigures, shownReviews } from "@/content/reviews";
 import { WORK } from "@/content/work";
 import { configured, site } from "@/config/site";
+import { CheckSection } from "@/components/check/CheckSection";
 import { ReviewCard } from "@/components/reviews/ReviewCard";
 import { WorkCard } from "@/components/WorkCard";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import { ArrowRight, CTALink } from "@/components/ui/CTALink";
+import { ArrowRight, CTALink, QuietLink } from "@/components/ui/CTALink";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/Reveal";
 
 type PageProps = { params: Promise<{ locale: Locale }> };
@@ -87,7 +88,7 @@ export default async function WorkPage({ params }: PageProps) {
         </ul>
       </section>
 
-      <section>
+      <section className="mb-20">
         <SectionHeader title={t("workPage.buildsTitle")} lede={t("workPage.buildsLede")} />
         <RevealGroup as="ul" className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {WORK.map((item) => (
@@ -101,13 +102,16 @@ export default async function WorkPage({ params }: PageProps) {
             </RevealItem>
           ))}
         </RevealGroup>
+        {/* A quiet way on: the form below is this page's ask. */}
         <Reveal className="mt-10">
-          <CTALink href="/services" trackId="see_services" trackLocation="work">
+          <QuietLink href="/services" trackId="see_services" trackLocation="work">
             {t("articleCta.link")}
-            <ArrowRight />
-          </CTALink>
+          </QuietLink>
         </Reveal>
       </section>
+
+      {/* Whoever comes here to check the person gets the form here, not a third page. */}
+      <CheckSection id="check" location="work_closing" />
     </div>
   );
 }

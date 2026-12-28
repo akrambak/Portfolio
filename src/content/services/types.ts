@@ -36,6 +36,12 @@ export interface ServiceContent {
   problem: string;
   /** Two or three sentences for the cards. */
   summary: string;
+  /**
+   * What the home page card keeps of `summary` on a phone, word for word: the sentence
+   * that says what the price buys, or two where one alone would leave something out. The
+   * rest shows from 640 px wide. A part that is not in `summary` fails the build.
+   */
+  summaryOnPhone: string;
   /** Short price line, e.g. "From €350". */
   price: string;
   metaTitle: string;

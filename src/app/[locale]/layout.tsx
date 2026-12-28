@@ -15,6 +15,7 @@ import { siteGraph } from "@/lib/seo/schema";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { AnalyticsProvider } from "@/components/analytics/AnalyticsProvider";
 import { ConsentBanner } from "@/components/consent/ConsentBanner";
+import { InPageLinkHistory } from "@/components/InPageLinkHistory";
 import { CONSENT_BOOTSTRAP } from "@/lib/consent";
 import { GTM_ID } from "@/lib/analytics/config";
 
@@ -141,6 +142,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
             <ConsentBanner />
             <Layout>{children}</Layout>
             <AnalyticsProvider />
+            <InPageLinkHistory />
           </ThemeProvider>
         </NextIntlClientProvider>
       </body>
