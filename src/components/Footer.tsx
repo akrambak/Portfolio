@@ -27,7 +27,7 @@ export default function Footer() {
         <div className="flex flex-col gap-10 sm:flex-row sm:items-start sm:justify-between">
           <div className="max-w-sm">
             <p className="font-mono text-sm font-semibold text-ink">
-              <span className="text-accent">/</span> {site.name}
+              <span className="text-emphasis">/</span> {site.name}
             </p>
             <p className="mt-3 text-sm leading-relaxed text-ink-muted">
               {t("footer.blurb")}
@@ -36,7 +36,7 @@ export default function Footer() {
               {configured(site.email) && (
                 <a
                   href={`mailto:${site.email}`}
-                  className="inline-flex min-h-8 items-center font-mono text-sm text-accent transition-opacity duration-200 hover:opacity-75"
+                  className="inline-flex min-h-8 items-center font-mono text-sm text-accent underline decoration-control underline-offset-4 transition-opacity duration-200 hover:opacity-75"
                 >
                   {site.email}
                 </a>
@@ -44,7 +44,7 @@ export default function Footer() {
               {site.phone && (
                 <a
                   href={`tel:${site.phone.href}`}
-                  className="inline-flex min-h-8 items-center font-mono text-sm text-accent transition-opacity duration-200 hover:opacity-75"
+                  className="inline-flex min-h-8 items-center font-mono text-sm text-accent underline decoration-control underline-offset-4 transition-opacity duration-200 hover:opacity-75"
                 >
                   {site.phone.label}
                 </a>
@@ -52,7 +52,7 @@ export default function Footer() {
             </div>
           </div>
 
-          <nav aria-label="Footer" className="flex flex-col gap-2.5">
+          <nav aria-label={t("navigation.footer")} className="flex flex-col gap-2.5">
             {FOOTER_LINKS.map((link) => (
               <Link
                 key={link.href}

@@ -34,7 +34,7 @@ export function CheckSection({ location, id }: CheckSectionProps) {
 
         <div
           id={id}
-          className="scroll-mt-16 lg:col-start-2 lg:row-span-2 lg:row-start-1"
+          className="scroll-mt-2 lg:col-start-2 lg:row-span-2 lg:row-start-1"
         >
           <StoreCheck location={location} level={3} />
         </div>
@@ -66,7 +66,7 @@ export function CheckSection({ location, id }: CheckSectionProps) {
                   <a
                     href={`tel:${site.phone.href}`}
                     data-track-location={location}
-                    className="inline-flex min-h-8 items-center whitespace-nowrap font-mono text-base text-accent underline decoration-hairline-strong underline-offset-4 transition-colors duration-200 hover:text-ink"
+                    className="inline-flex min-h-8 items-center whitespace-nowrap font-mono text-base text-accent underline decoration-control underline-offset-4 transition-colors duration-200 hover:text-ink"
                   >
                     {site.phone.label}
                   </a>
@@ -80,7 +80,7 @@ export function CheckSection({ location, id }: CheckSectionProps) {
                   <a
                     href={`mailto:${site.email}`}
                     data-track-location={location}
-                    className="inline-flex min-h-8 items-center font-mono text-base text-accent underline decoration-hairline-strong underline-offset-4 transition-colors duration-200 hover:text-ink"
+                    className="inline-flex min-h-8 items-center font-mono text-base text-accent underline decoration-control underline-offset-4 transition-colors duration-200 hover:text-ink"
                   >
                     {site.email}
                   </a>

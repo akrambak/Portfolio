@@ -19,8 +19,17 @@ interface CTALinkProps {
   trackLocation?: string;
 }
 
+/**
+ * The arrow inside a button moves 2 px under the mouse. Colour alone was not enough of a
+ * cue: on the light button the hover goes from navy to the ink, a change of 1.42:1. Only
+ * where hover exists, so a tap never leaves it stuck.
+ */
+export const ARROW_NUDGE =
+  "[&>svg]:transition-transform [&>svg]:duration-200 hover:[&>svg]:translate-x-0.5";
+
 const BASE =
-  "inline-flex h-12 cursor-pointer items-center justify-center gap-2.5 rounded-[2px] px-6 font-mono text-sm tracking-tight transition-colors duration-200";
+  "inline-flex h-12 cursor-pointer items-center justify-center gap-2.5 rounded-[2px] px-6 font-mono text-sm tracking-tight transition-colors duration-200 " +
+  ARROW_NUDGE;
 
 const VARIANTS: Record<Variant, string> = {
   // The fill and its label come as a pair (blueprint and white by day, pale blue and
@@ -35,8 +44,8 @@ const VARIANTS: Record<Variant, string> = {
 };
 
 /**
- * A drafted control: square corners, the control edge or the accent fill,
- * colour-only hover. The magnetic lean lives on a wrapper so the button never changes
+ * A drafted control: square corners, the control edge or the accent fill, a colour
+ * hover and an arrow that moves. The magnetic lean lives on a wrapper so the button never changes
  * size and nothing around it reflows.
  */
 export function CTALink({

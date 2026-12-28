@@ -30,9 +30,16 @@
 
   --ink: #14213d;             /* 15.2:1 on paper */
   --ink-muted: #4a5468;       /* 7.6:1  */
-  --ink-faint: #6b7280;       /* 4.9:1 — meta text only, never body */
+  /* Meta text only, never body: dates, notes, eyebrows. 5.71:1 on the paper and 5.32:1 on
+     the raised tone. It was #6b7280, which fell to 4.47:1 on the band and 4.32:1 on the
+     raised tone, under the 4.5:1 that text needs. */
+  --ink-faint: #5b6475;
 
   --accent: #1b3a6b;          /* blueprint: 10.1:1, safe as text */
+  /* Words and rules that are emphasised but cannot be pressed: the headline's accent
+     phrase, the rules over the steps, the footer mark. Navy by day, where it sits close to
+     the ink. The ink by night, where the pale accent would look like a link. */
+  --emphasis: var(--accent);
   --accent-fill: #1b3a6b;     /* filled, white foreground: 10.1:1 */
   --accent-on: #ffffff;
   --accent-2: #b4451f;        /* redline: 5.6:1 — annotations, active marks */
@@ -87,9 +94,10 @@
 
   --ink: #e8eef5;             /* white line */
   --ink-muted: #a8bcd0;
-  --ink-faint: #7d95ac;       /* meta only, never body */
+  --ink-faint: #8fa6bd;       /* meta only, never body: 6.93:1 on the ground, 5.35:1 raised */
 
   --accent: #7fb3e8;          /* safe as text on the ground */
+  --emphasis: var(--ink);
   /* The button is the lightest block on the page, with a dark label: 7.19:1 against a
      plate, label 7.89:1. A mid-blue fill with a white label sat at 2.86:1 against the
      plate, dimmer than the headline beside it. */
@@ -106,8 +114,12 @@
      sinking into a band almost their own colour (1.03:1). #07121c over the ground. */
   --band: rgb(0 0 0 / 0.35);
 
-  --grid-major: rgb(200 225 255 / 0.1);
-  --grid-minor: rgb(200 225 255 / 0.055);
+  /* As quiet as the paper's grid: along a 64 px line, which carries an 8 px line too, the
+     grid shows at 1.25:1 (1.27:1 by day), and at 1.59:1 where two 64 px lines cross
+     (1.60:1 by day). At 0.1 and 0.055 those were 1.46:1, as strong as the edge of a field
+     once was, and 2.16:1. */
+  --grid-major: rgb(200 225 255 / 0.06);
+  --grid-minor: rgb(200 225 255 / 0.035);
 }
 
 @theme inline {
@@ -125,6 +137,7 @@
   --color-accent-fill: var(--accent-fill);
   --color-accent-on: var(--accent-on);
   --color-accent-2: var(--accent-2);
+  --color-emphasis: var(--emphasis);
 
   --color-control: var(--control);
   --color-danger: var(--danger);
@@ -143,10 +156,9 @@
 
 @layer base {
   /*
-   * The drafting grid lives on <html> as a background image: 8px minor and
-   * 64px major rules. No pseudo-element and no stacking-context reasoning —
-   * the root background paints behind every descendant by definition, and it
-   * scrolls with the document the way ruled paper should.
+   * <html> paints only the paper colour. The drafting grid is its own fixed
+   * layer under the content (.grid-backdrop, drawn by GridBackdrop), so nothing
+   * in the tree may paint an opaque background over it.
    */
   html {
     scroll-behavior: smooth;
@@ -210,6 +222,17 @@ html[data-consent="ask"] [data-consent-banner="static"] {
 }
 
 /*
+ * Nothing focused hides under the fixed header either. It is 3rem (h-12), and a control
+ * that sat beneath it when it took the focus stayed there, because the browser counted it
+ * as on screen: a short link reached with Shift+Tab vanished whole (WCAG 2.4.11, technique
+ * C43). Anchor targets keep their own scroll margin on top of this, less 3.5rem, so they
+ * land where they did.
+ */
+html {
+  scroll-padding-top: 3.5rem;
+}
+
+/*
  * While the strip is up, nothing stays hidden under it: scroll padding, so the browser
  * scrolls a focused control clear of it instead of leaving it underneath (WCAG 2.4.11,
  * technique C43), and the same room under the page, so the footer's last row can scroll
@@ -243,6 +266,7 @@ html:has([data-consent-banner="live"]) > body {
  * FINISHED state on purpose. A browser without scroll timelines, with JS off,
  * or in reduced motion shows a correct static page - the opposite of a JS
  * reveal that starts at opacity 0 and needs a frame loop to become visible.
+ * Reveal.tsx keeps the same rule: its blocks are sent visible.
  *
  * The JS fallback tests the same condition via CSS.supports(), so the two
  * paths are mutually exclusive and can never both drive the same element.
@@ -259,6 +283,16 @@ html:has([data-consent-banner="live"]) > body {
     repeating-linear-gradient(to bottom, var(--grid-major) 0 1px, transparent 1px 64px),
     repeating-linear-gradient(to right, var(--grid-minor) 0 1px, transparent 1px 8px),
     repeating-linear-gradient(to bottom, var(--grid-minor) 0 1px, transparent 1px 8px);
+}
+
+/* On a phone the 8 px lines cross every line of text, about three per line of the lede:
+   only the 64 px lines stay. */
+@media (width < 40rem) {
+  .grid-backdrop {
+    background-image:
+      repeating-linear-gradient(to right, var(--grid-major) 0 1px, transparent 1px 64px),
+      repeating-linear-gradient(to bottom, var(--grid-major) 0 1px, transparent 1px 64px);
+  }
 }
 
 @keyframes grid-drift {
@@ -369,7 +403,7 @@ html:has([data-consent-banner="live"]) > body {
 .prose :where(h1, h2, h3, h4) {
   font-family: var(--font-grotesk), ui-sans-serif, system-ui, sans-serif;
   letter-spacing: -0.02em;
-  scroll-margin-top: 6rem;
+  scroll-margin-top: 2.5rem; /* plus the page's 3.5rem scroll padding */
 }
 
 /* Section headings get a drafted rule above them. */
@@ -405,8 +439,10 @@ html:has([data-consent-banner="live"]) > body {
   box-shadow: none;
 }
 
+/* Underlined in the control colour like every other text link: 3.82:1 on the paper and
+   4.72:1 at night, where the accent at 40% gave 2.17:1 and 2.35:1. */
 .prose :where(a) {
-  text-decoration-color: color-mix(in oklab, var(--accent) 40%, transparent);
+  text-decoration-color: var(--control);
   text-underline-offset: 3px;
   transition: text-decoration-color 200ms var(--ease-standard);
 }

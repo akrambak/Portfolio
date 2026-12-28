@@ -12,11 +12,22 @@ const SUPPORT_16 =
 const PHP_VERSIONS =
   "https://build.prestashop-project.org/news/2026/php-security-updates-october-2026/";
 
+/**
+ * The rows of the table below whose security-fixes cell says there are none, for the
+ * dated sentence under the homepage cards. 9.0 and 9.1 are left out on purpose: their
+ * cell says no new release is planned and fixes now go into 9.2, which the table keeps
+ * softer than "none", so the homepage does not name them. Keep the two in step: when the
+ * table changes, change this list in the same commit.
+ */
+export const NO_FIXES = ["1.6", "1.7", "8.0", "8.1"] as const;
+
 export const prestashop9: Service = {
   slug: "prestashop-9",
   price: { min: PRICES.upgrade },
   article: null,
   reviews: ["presta-rigour"],
+  // The homepage sentence and this page's "Checked on" line show this date, and the table's
+  // introduction repeats it in words, in both languages: change all three together.
   checkedOn: "2026-12-16",
   content: {
     en: {
@@ -266,7 +277,7 @@ export const prestashop9: Service = {
           blocks: [
             {
               kind: "p",
-              text: "PrestaShop fonctionne avec PHP, installé par votre hébergeur. PHP 8.2 et les versions plus anciennes ne reçoivent plus de correctifs officiels après le 31 décembre 2026. PrestaShop 9.2 fonctionne avec PHP 8.5, corrigé jusqu'à fin 2029 : je mets donc les deux à jour ensemble.",
+              text: "PrestaShop fonctionne avec PHP, installé par votre hébergeur. PHP 8.2 et les versions plus anciennes ne reçoivent aucun correctif officiel après le 31 décembre 2026. PrestaShop 9.2 fonctionne avec PHP 8.5, corrigé jusqu'à fin 2029 : je mets donc les deux à jour ensemble.",
             },
           ],
         },

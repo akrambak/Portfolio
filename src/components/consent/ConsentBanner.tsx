@@ -219,7 +219,7 @@ export function ConsentBanner() {
             {t("body")}{" "}
             <Link
               href="/privacy"
-              className="text-accent underline decoration-hairline-strong underline-offset-4 hover:text-ink"
+              className="text-accent underline decoration-control underline-offset-4 hover:text-ink"
             >
               <span className="lg:hidden">{t("learnMoreShort")}</span>{" "}
               <span className="hidden lg:inline">{t("learnMore")}</span>
@@ -260,7 +260,7 @@ export function ConsentBanner() {
                 type="button"
                 onClick={() => setCustomising(true)}
                 aria-label={t("customise")}
-                className="inline-flex h-11 shrink-0 cursor-pointer items-center whitespace-nowrap px-1 font-mono text-xs text-ink-muted underline decoration-hairline-strong underline-offset-4 transition-colors duration-200 hover:text-ink"
+                className="inline-flex h-11 shrink-0 cursor-pointer items-center whitespace-nowrap px-1 font-mono text-xs text-ink-muted underline decoration-control underline-offset-4 transition-colors duration-200 hover:text-ink"
               >
                 {t("choose")}
               </button>

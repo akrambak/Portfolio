@@ -37,7 +37,7 @@ export function ServiceCards({ locale, location }: ServiceCardsProps) {
                     href={`/services/${service.slug}`}
                     data-track={`service_${service.slug}`}
                     data-track-location={location}
-                    className="mt-2 inline-flex items-center gap-2 font-mono text-sm text-accent after:absolute after:inset-0 after:content-['']"
+                    className="mt-2 inline-flex items-center gap-2 font-mono text-sm text-accent underline decoration-control underline-offset-4 after:absolute after:inset-0 after:content-['']"
                   >
                     {t("link", { service: content.name })}
                     <ArrowRight className="shrink-0 transition-transform duration-200 group-hover:translate-x-0.5" />

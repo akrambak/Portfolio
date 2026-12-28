@@ -32,7 +32,7 @@ export function LegalDocument({ locale, content, updated }: LegalDocumentProps) 
 
       <div className="prose max-w-none">
         {content.sections.map((section) => (
-          <section key={section.id} id={section.id} className="scroll-mt-20">
+          <section key={section.id} id={section.id} className="scroll-mt-6">
             <h2>{section.title}</h2>
             {section.blocks.map((block, index) => (
               <ContentBlock key={index} block={block} />

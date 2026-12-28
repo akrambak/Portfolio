@@ -1,4 +1,5 @@
 import { Link } from "@/i18n/navigation";
+import { POST_LANG } from "@/i18n/config";
 import type { Post, PostFrontmatter } from "@/lib/mdxUtils";
 import { PlateHover } from "@/components/PlateHover";
 import { ArrowRight } from "@/components/ui/CTALink";
@@ -40,13 +41,16 @@ export function PostCard({
           <span aria-hidden="true" className="h-3 w-px bg-hairline-strong" />
           <span>{readingTimeLabel}</span>
           {category && (
-            <span className="text-accent-2 normal-case tracking-normal sm:ml-auto">
+            <span lang={POST_LANG} className="text-accent-2 normal-case tracking-normal sm:ml-auto">
               {category}
             </span>
           )}
         </div>
 
-        <Heading className="font-display text-xl font-medium leading-snug tracking-[-0.02em] text-ink sm:text-2xl">
+        <Heading
+          lang={POST_LANG}
+          className="font-display text-xl font-medium leading-snug tracking-[-0.02em] text-ink sm:text-2xl"
+        >
           <Link
             href={`/blog/${slug}`}
             className="after:absolute after:inset-0 after:content-['']"
@@ -56,6 +60,7 @@ export function PostCard({
         </Heading>
 
         <p
+          lang={POST_LANG}
           className={
             "mt-3 flex-grow text-sm leading-relaxed text-ink-muted" +
             (compact ? " hidden sm:block" : "")
@@ -70,7 +75,7 @@ export function PostCard({
           }
         >
           {tags && tags.length > 0 && (
-            <ul className="flex flex-wrap gap-1.5">
+            <ul lang={POST_LANG} className="flex flex-wrap gap-1.5">
               {tags.slice(0, 3).map((tag) => (
                 <li
                   key={tag}

@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { useTheme } from "next-themes";
+import { useTranslations } from "next-intl";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { dur, ease } from "@/lib/motion";
 
@@ -16,6 +17,7 @@ import { dur, ease } from "@/lib/motion";
  */
 export function ThemeToggle() {
   const { setTheme, resolvedTheme } = useTheme();
+  const t = useTranslations("navigation");
   const reduced = useReducedMotion();
   const [mounted, setMounted] = React.useState(false);
 
@@ -31,7 +33,7 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={() => setTheme(isDark ? "light" : "dark")}
-      aria-label={isDark ? "Switch to light theme" : "Switch to night theme"}
+      aria-label={t(isDark ? "themeLight" : "themeDark")}
       className="relative flex h-11 w-11 cursor-pointer items-center justify-center overflow-hidden rounded-[2px] text-ink-muted transition-colors duration-200 hover:text-ink"
     >
       <AnimatePresence mode="wait" initial={false}>

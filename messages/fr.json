@@ -8,7 +8,13 @@
     "contact": "Contact",
     "check": "Vérifier ma boutique",
     "openMenu": "Ouvrir le menu",
-    "closeMenu": "Fermer le menu"
+    "closeMenu": "Fermer le menu",
+    "skip": "Aller au contenu",
+    "main": "Menu principal",
+    "footer": "Pied de page",
+    "language": "Langue",
+    "themeLight": "Passer au thème clair",
+    "themeDark": "Passer au thème sombre"
   },
   "hero": {
     "status": "Développeur PrestaShop freelance",
@@ -55,6 +61,7 @@
     "title": "Une de ces phrases pourrait-elle être la vôtre ?",
     "lede": "Quatre problèmes courants, ce que je fais pour chacun, et ce que ça coûte.",
     "link": "{service} : étapes et prix",
+    "versions": "Au {date}, PrestaShop ne corrige plus les versions {versions}. <link>Voir où en est la vôtre</link>.",
     "otherTitle": "C'est autre chose ?",
     "otherBody": "Un bug à la commande, une fonction qui manque, une boutique Magento, ou quelqu'un pour s'occuper de votre boutique chaque mois : je le fais aussi.",
     "otherCta": "Dites-moi ce qui ne va pas"

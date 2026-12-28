@@ -11,7 +11,7 @@ export default function RootNotFound() {
       <body className="antialiased">
         <main className="mx-auto flex min-h-screen max-w-3xl flex-col items-center justify-center px-5 text-center">
           <p className="mb-6 font-mono text-6xl text-accent">404</p>
-          <Link href="/" className="font-mono text-sm text-ink underline">
+          <Link href="/" className="font-mono text-sm text-ink underline decoration-control underline-offset-4">
             bak-dev.com
           </Link>
         </main>

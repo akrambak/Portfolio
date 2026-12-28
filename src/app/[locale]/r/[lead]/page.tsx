@@ -174,7 +174,7 @@ export default async function ReportPage({ params, searchParams }: PageProps) {
       <footer className="mt-14 border-t border-hairline pt-6 text-sm text-ink-faint">
         <p>{t("ps")}</p>
         <p className="mt-2">
-          <a href={`/px/u/${lead}`} className="underline underline-offset-2 hover:text-ink-muted">
+          <a href={`/px/u/${lead}`} className="underline decoration-control underline-offset-2 hover:text-ink-muted">
             {t("unsubscribe")}
           </a>
         </p>
