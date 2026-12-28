@@ -13,9 +13,10 @@
   "hero": {
     "status": "Freelance PrestaShop developer",
     "available": "available",
-    "lineA": "Your PrestaShop store,",
+    "line1": "Your PrestaShop",
+    "line2": "store,",
     "emphasis": "up to date",
-    "lineB": "and easier to run.",
+    "line3": "and easier to run.",
     "lede": "I handle the upgrade, build the modules your store lacks, and use AI to take repetitive work off your team. Send me your store's address: I tell you what to fix first, for free.",
     "ledeShort": "Send me its address: I tell you what to fix first, for free."
   },
@@ -271,7 +272,7 @@
     "phoneLabel": "Phone",
     "responseLabel": "Reply",
     "responseValue": "Within one working day",
-    "optional": "Optional",
+    "optional": "(optional)",
     "bookTitle": "Book a call",
     "bookBody": "Prefer to talk? Pick a time: 15 to 25 minutes, free.",
     "bookCta": "Open the calendar"

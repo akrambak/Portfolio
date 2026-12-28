@@ -12,6 +12,7 @@ import { blogPosting, breadcrumbs } from "@/lib/seo/schema";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ScrollProgress } from "@/components/motion/ScrollProgress";
 import { ArrowRight, CTALink } from "@/components/ui/CTALink";
+import { TITLE_PAGE } from "@/components/ui/type";
 
 type BlogPostPageProps = {
   params: Promise<{ locale: Locale; slug: string }>;
@@ -88,7 +89,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             {t("blogPage.backToAll")}
           </Link>
 
-          <h1 className="font-display text-[clamp(1.9rem,4.5vw,3rem)] font-semibold leading-[1.12] tracking-[-0.035em] text-ink">
+          <h1 className={TITLE_PAGE + " text-ink"}>
             {title}
           </h1>
 
@@ -118,7 +119,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         </header>
 
         {/* The articles exist in English only, whatever language the page around them is in. */}
-        <div lang="en" className="prose prose-lg max-w-none">
+        <div lang="en" className="prose prose-lg max-w-none prose-headings:font-medium max-sm:prose-h2:text-[1.625rem]">
           <MDXRemote source={source} components={{}} />
         </div>
 

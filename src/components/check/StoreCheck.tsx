@@ -183,7 +183,7 @@ export function StoreCheck({ location, level = 2, className = "" }: StoreCheckPr
           stroke="currentColor"
           strokeWidth="1.25"
           strokeLinecap="square"
-          className="h-7 w-7 text-accent"
+          className="h-7 w-7 text-ok"
         >
           <motion.path
             d="M3 12.5 L9.5 19 L21 5"
@@ -336,7 +336,7 @@ export function StoreCheck({ location, level = 2, className = "" }: StoreCheckPr
           type="submit"
           disabled={submitting || !hydrated}
           className={
-            "inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-[2px] bg-accent-fill px-3 font-mono text-sm tracking-tight text-accent-on transition-colors duration-200 hover:bg-ink hover:text-canvas" +
+            "inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-[2px] bg-accent-fill px-3 font-mono text-sm tracking-tight text-accent-on transition-colors duration-200 hover:bg-ink hover:text-canvas focus-visible:inset-ring-2 focus-visible:inset-ring-accent-on selection:bg-accent-on selection:text-accent-fill" +
             (submitting ? " cursor-wait opacity-60" : "")
           }
         >
@@ -365,20 +365,21 @@ export function StoreCheck({ location, level = 2, className = "" }: StoreCheckPr
         </div>
       </form>
 
+      {/* Nothing here under 14 px: it is what the visitor gets and what happens to their
+          e-mail. The dashes take the faint ink, not the redline, so red in this card can
+          only mean an error. */}
       <div className="mt-5 border-t border-hairline pt-4">
-        <p className="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-ink-faint">
-          {t("getTitle")}
-        </p>
+        <p className="text-sm font-medium leading-snug text-ink">{t("getTitle")}</p>
         <ul className="mt-2.5 space-y-1.5">
           {GET.map((key) => (
             <li key={key} className="flex gap-2.5 text-sm leading-snug text-ink-muted">
-              <span aria-hidden="true" className="mt-[0.55rem] h-px w-2.5 shrink-0 bg-accent-2" />
+              <span aria-hidden="true" className="mt-[0.55rem] h-px w-2.5 shrink-0 bg-ink-faint" />
               {t(`get.${key}`)}
             </li>
           ))}
         </ul>
         {/* GDPR wants the notice where the data is collected, not only in the footer. */}
-        <p className="mt-4 text-xs leading-relaxed text-ink-faint">
+        <p className="mt-4 text-sm leading-relaxed text-ink-muted">
           {t.rich("privacyNote", {
             link: (chunks) => (
               <Link

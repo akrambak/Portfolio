@@ -11,9 +11,9 @@
 /* ------------------------------------------------------------------ tokens */
 
 /*
- * "Blueprint" — a single committed light palette. There is no dark theme and
- * no `dark:` variant: one context means the paper texture, ink weights and
- * grid density can each be tuned once instead of surviving two.
+ * "Blueprint", in two palettes: pencil on drafting paper (here) and the
+ * cyanotype (.dark, below). Components use no `dark:` variant: they address
+ * tokens, and only the token values change between the two.
  *
  * Utility names stay semantic (canvas / surface / ink / accent) so components
  * describe intent rather than colour.
@@ -37,15 +37,24 @@
   --accent-on: #ffffff;
   --accent-2: #b4451f;        /* redline: 5.6:1 — annotations, active marks */
 
-  /* The edge of a field, whose outline is all that shows where to type: it needs 3:1
-     (WCAG 1.4.11), which the hairline at 1.42:1 is not. 3.99:1 on a plate. */
+  /* The edge of anything you can press or type in: fields, outline buttons, chips, tiles.
+     An empty field is only its edge, so it needs 3:1 (WCAG 1.4.11), which the hairline at
+     1.42:1 is not. 3.99:1 on a plate, 3.82:1 on the paper. The hairline stays for rules
+     and card edges, which are drawing, not controls. */
   --control: #857f70;
-  /* Errors only: a wrong field always with a mark and a sentence (FieldError), a failed
-     send as a sentence. Kept apart from the redline, which is the pen and not an alarm.
-     9.07:1 on a plate. */
+  /* Errors (a wrong field: a mark and a sentence, FieldError; a failed send: a sentence)
+     and the severity of a finding on the report, always in words. Kept apart from the
+     redline, which is the pen and not an alarm. 9.07:1 on a plate. */
   --danger: #8e1538;
-  /* The keyboard ring: the ink, so a ring around a field never reads as an error. */
+  /* Good news only, once something good has happened: the tick after a send, the
+     availability light. 6.48:1 on a plate. */
+  --ok: #1d6b45;
+  /* The keyboard ring: the ink, so a ring around a field never reads as an error. A
+     filled button adds a line of its label colour inside (see the buttons). */
   --focus: var(--ink);
+  /* The tinted band behind a section: half the raised tone, so the grid shows through.
+     Lower than the cards on it, so they rise from it. */
+  --band: color-mix(in oklab, var(--raised) 50%, transparent);
 
   --grid-minor: rgb(20 33 61 / 0.045);
   --grid-major: rgb(20 33 61 / 0.08);
@@ -81,15 +90,21 @@
   --ink-faint: #7d95ac;       /* meta only, never body */
 
   --accent: #7fb3e8;          /* safe as text on the ground */
-  --accent-fill: #2d6ba8;     /* filled, white foreground */
-  --accent-on: #ffffff;
+  /* The button is the lightest block on the page, with a dark label: 7.19:1 against a
+     plate, label 7.89:1. A mid-blue fill with a white label sat at 2.86:1 against the
+     plate, dimmer than the headline beside it. */
+  --accent-fill: #7fb3e8;
+  --accent-on: #0b1b2b;
   --accent-2: #f0845c;        /* redline, lifted for a dark ground */
 
-  /* 3.27:1 on a plate: past the 3:1 floor, and held just above the filled button
-     (2.86:1) so two empty fields never outweigh the one thing to press. Goes to
-     #6488b0 (4.30:1) once the button itself is made lighter. */
-  --control: #4d74a1;
+  /* 4.30:1 on a plate, still well under the button (7.19:1), so two empty fields never
+     outweigh the one thing to press. */
+  --control: #6488b0;
   --danger: #fda4af;          /* 8.39:1 on a plate */
+  --ok: #6fd09a;              /* 8.44:1 on a plate */
+  /* Under the paper, not above it: cards on the band rise from it (1.19:1) instead of
+     sinking into a band almost their own colour (1.03:1). #07121c over the ground. */
+  --band: rgb(0 0 0 / 0.35);
 
   --grid-major: rgb(200 225 255 / 0.1);
   --grid-minor: rgb(200 225 255 / 0.055);
@@ -113,7 +128,9 @@
 
   --color-control: var(--control);
   --color-danger: var(--danger);
+  --color-ok: var(--ok);
   --color-focus: var(--focus);
+  --color-band: var(--band);
 
   --font-display: var(--font-grotesk), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-plex), ui-sans-serif, system-ui, sans-serif;

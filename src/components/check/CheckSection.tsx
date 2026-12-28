@@ -2,6 +2,7 @@ import { useTranslations } from "next-intl";
 import { StoreCheck } from "@/components/check/StoreCheck";
 import { Rule } from "@/components/schematic/Rule";
 import { ArrowRight, CTALink } from "@/components/ui/CTALink";
+import { TITLE_SECTION } from "@/components/ui/type";
 import { configured, site } from "@/config/site";
 
 interface CheckSectionProps {
@@ -27,9 +28,7 @@ export function CheckSection({ location, id }: CheckSectionProps) {
           <p className="mb-4 font-mono text-[0.68rem] uppercase tracking-[0.18em] text-ink-faint">
             {t("eyebrow")}
           </p>
-          <h2 className="max-w-[18ch] font-display text-3xl font-medium tracking-[-0.03em] text-ink sm:text-[2.6rem] sm:leading-[1.1]">
-            {t("title")}
-          </h2>
+          <h2 className={TITLE_SECTION + " max-w-[18ch] text-ink"}>{t("title")}</h2>
           <p className="mt-4 max-w-[52ch] text-base leading-relaxed text-ink-muted">{t("body")}</p>
         </div>
 

@@ -52,7 +52,7 @@ function CheckButton({
   const props = {
     // Left out between md and lg, where the links and the two switches fill the bar.
     className:
-      "inline-flex h-9 items-center justify-center whitespace-nowrap rounded-[2px] bg-accent-fill px-3 font-mono text-xs tracking-tight text-accent-on transition-colors duration-200 hover:bg-ink hover:text-canvas md:hidden lg:inline-flex lg:h-8 lg:px-3.5",
+      "inline-flex h-9 items-center justify-center whitespace-nowrap rounded-[2px] bg-accent-fill px-3 font-mono text-xs tracking-tight text-accent-on transition-colors duration-200 hover:bg-ink hover:text-canvas focus-visible:inset-ring-2 focus-visible:inset-ring-accent-on selection:bg-accent-on selection:text-accent-fill md:hidden lg:inline-flex lg:h-8 lg:px-3.5",
     "data-track": "go_to_check",
     "data-track-location": "nav",
   };
@@ -152,10 +152,11 @@ export default function Navbar() {
           className="mx-auto flex h-full max-w-6xl items-center justify-between gap-4 px-5 sm:px-8 md:grid md:grid-cols-[auto_1fr_auto]"
         >
           <Link href="/" className="group flex shrink-0 items-center gap-2">
-            {/* Drafted monogram — the mark, generated rather than drawn. */}
+            {/* Drafted monogram — the mark, generated rather than drawn. Under the pointer
+                it inks in; it used to turn red, and the redline is the pen, never a hover. */}
             <span
               aria-hidden="true"
-              className="flex h-[22px] w-[22px] items-center justify-center border border-accent font-mono text-[0.62rem] leading-none text-accent transition-colors duration-200 group-hover:border-accent-2 group-hover:text-accent-2"
+              className="flex h-[22px] w-[22px] items-center justify-center border border-accent font-mono text-[0.62rem] leading-none text-accent transition-colors duration-200 group-hover:bg-accent group-hover:text-canvas"
             >
               A
             </span>

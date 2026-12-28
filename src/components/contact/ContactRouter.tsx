@@ -382,7 +382,7 @@ export function ContactRouter({
                 stroke="currentColor"
                 strokeWidth="1.25"
                 strokeLinecap="square"
-                className="h-7 w-7 text-accent"
+                className="h-7 w-7 text-ok"
               >
                 {/* The core gesture — a stroke drawing itself — spent once, where it lands. */}
                 <motion.path
@@ -410,7 +410,7 @@ export function ContactRouter({
               <button
                 type="button"
                 onClick={reset}
-                className="inline-flex h-11 cursor-pointer items-center rounded-[2px] border border-hairline-strong px-5 font-mono text-xs tracking-tight text-ink transition-colors duration-200 hover:border-accent hover:text-accent"
+                className="inline-flex h-11 cursor-pointer items-center rounded-[2px] border border-control px-5 font-mono text-xs tracking-tight text-ink transition-colors duration-200 hover:border-accent hover:text-accent"
               >
                 {t("contactSection.successAgain")}
               </button>
@@ -606,7 +606,7 @@ export function ContactRouter({
                   type="submit"
                   disabled={submitting || !hydrated}
                   className={
-                    "inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-[2px] bg-accent-fill px-6 font-mono text-sm tracking-tight text-accent-on transition-colors duration-200 hover:bg-ink hover:text-canvas sm:w-auto" +
+                    "inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-[2px] bg-accent-fill px-6 font-mono text-sm tracking-tight text-accent-on transition-colors duration-200 hover:bg-ink hover:text-canvas focus-visible:inset-ring-2 focus-visible:inset-ring-accent-on selection:bg-accent-on selection:text-accent-fill sm:w-auto" +
                     // Only the in-flight state is dressed as disabled. The pre-hydration
                     // window is a few frames and dimming the button through it would put a
                     // flash of dead-looking control on every page load.
@@ -621,9 +621,10 @@ export function ContactRouter({
 
                 {/*
                   GDPR wants the notice where the data is collected, not only in a
-                  footer link: one line, pointing at the full policy.
+                  footer link: one line, pointing at the full policy. 14 px in the body
+                  face, as on the store check: it says what happens to their details.
                 */}
-                <p className="font-mono text-xs leading-relaxed text-ink-faint">
+                <p className="text-sm leading-relaxed text-ink-muted">
                   {t.rich("contactSection.privacyNote", {
                     link: (chunks) => (
                       <Link

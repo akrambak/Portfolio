@@ -7,6 +7,7 @@ import { enterLocale } from "@/i18n/server";
 import type { Locale } from "@/i18n/config";
 import { site, configured } from "@/config/site";
 import { getLead, recordEvent, type LeadReport } from "@/lib/leads";
+import { TITLE_PAGE } from "@/components/ui/type";
 import { ReportBeacon, QuoteButton } from "./ReportBeacon";
 
 export const dynamic = "force-dynamic";
@@ -29,9 +30,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
+// Severity is the error colour's other job. The redline stays the pen: the marker of
+// the title and the dashes of the list below.
 const SEVERITY_TONE: Record<string, string> = {
-  critical: "text-accent-2 border-accent-2",
-  high: "text-accent-2 border-hairline-strong",
+  critical: "text-danger border-danger",
+  high: "text-danger border-hairline-strong",
   medium: "text-ink-muted border-hairline-strong",
   low: "text-ink-faint border-hairline",
 };
@@ -67,7 +70,7 @@ export default async function ReportPage({ params, searchParams }: PageProps) {
           <span aria-hidden="true" className="h-2 w-2 bg-accent-2" />
           {t("eyebrow")}
         </p>
-        <h1 className="font-display text-[clamp(1.8rem,4vw,2.9rem)] font-medium leading-[1.1] tracking-[-0.03em] text-ink">
+        <h1 className={TITLE_PAGE + " text-ink [overflow-wrap:anywhere]"}>
           {report.domain}
         </h1>
         <p className="mt-5 max-w-[62ch] text-lg leading-relaxed text-ink-muted">
@@ -112,7 +115,7 @@ export default async function ReportPage({ params, searchParams }: PageProps) {
                     <span className="font-mono text-[0.72rem] text-ink-faint">CVSS {c.cvss}</span>
                   )}
                   {c.kev && (
-                    <span className="border border-accent-2 px-2 py-0.5 font-mono text-[0.64rem] uppercase tracking-wide text-accent-2">
+                    <span className="border border-danger px-2 py-0.5 font-mono text-[0.64rem] uppercase tracking-wide text-danger">
                       {t("kev")}
                     </span>
                   )}
@@ -155,7 +158,7 @@ export default async function ReportPage({ params, searchParams }: PageProps) {
             rel="noopener noreferrer"
             data-track="book_call"
             data-track-location="report"
-            className="inline-flex h-12 items-center justify-center rounded-[2px] bg-accent-fill px-6 font-mono text-sm tracking-tight text-accent-on transition-colors duration-200 hover:bg-ink hover:text-canvas"
+            className="inline-flex h-12 items-center justify-center rounded-[2px] bg-accent-fill px-6 font-mono text-sm tracking-tight text-accent-on transition-colors duration-200 hover:bg-ink hover:text-canvas focus-visible:inset-ring-2 focus-visible:inset-ring-accent-on selection:bg-accent-on selection:text-accent-fill"
           >
             {t("bookCall")}
           </a>
@@ -164,7 +167,7 @@ export default async function ReportPage({ params, searchParams }: PageProps) {
           lead={lead}
           mailto={mailto}
           label={t("getQuote")}
-          className="inline-flex h-12 cursor-pointer items-center justify-center rounded-[2px] border border-hairline-strong px-6 font-mono text-sm tracking-tight text-ink transition-colors duration-200 hover:border-accent hover:text-accent"
+          className="inline-flex h-12 cursor-pointer items-center justify-center rounded-[2px] border border-control px-6 font-mono text-sm tracking-tight text-ink transition-colors duration-200 hover:border-accent hover:text-accent"
         />
       </section>
 
@@ -184,7 +187,7 @@ function Fact({ label, value, tone }: { label: string; value: string; tone?: "al
   return (
     <div className="bg-surface p-5">
       <p className="font-mono text-[0.64rem] uppercase tracking-[0.18em] text-ink-faint">{label}</p>
-      <p className={`mt-2 text-sm font-medium ${tone === "alert" ? "text-accent-2" : "text-ink"}`}>
+      <p className={`mt-2 text-sm font-medium ${tone === "alert" ? "text-danger" : "text-ink"}`}>
         {value}
       </p>
     </div>

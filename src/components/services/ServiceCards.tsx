@@ -40,7 +40,7 @@ export function ServiceCards({ locale, location }: ServiceCardsProps) {
                     className="mt-2 inline-flex items-center gap-2 font-mono text-sm text-accent after:absolute after:inset-0 after:content-['']"
                   >
                     {t("link", { service: content.name })}
-                    <ArrowRight className="shrink-0 transition-colors duration-200 group-hover:text-accent-2" />
+                    <ArrowRight className="shrink-0 transition-transform duration-200 group-hover:translate-x-0.5" />
                   </Link>
                 </div>
               </article>
