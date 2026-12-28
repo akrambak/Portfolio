@@ -3,13 +3,27 @@
  * check on the home and service pages. Same drawn inputs, same rules, same errors.
  */
 
+/**
+ * An empty field is only its edge, so the edge takes the control colour (3:1 or more)
+ * rather than the hairline that separates plates (1.42:1, which disappears on a bright
+ * screen). The keyboard ring is the site's own, from globals.css, square like every
+ * other ring.
+ *
+ * The error edge hangs off aria-invalid, the state the field already announces, so it
+ * cannot drift from what a screen reader hears. It is written after hover and focus in
+ * the generated CSS, so it wins over both: validation puts the cursor in the first wrong
+ * field, and a red border appended as a plain class lost to the grey one and never
+ * showed. Two pixels, the second drawn inside, so nothing moves.
+ *
+ * Windows contrast themes give every border one system colour and drop the inner ring
+ * (a box-shadow), so there the wrong field's edge turns dashed instead: still one
+ * pixel, still nothing moves.
+ */
 export const FIELD =
-  "w-full rounded-[2px] border border-hairline bg-surface px-4 py-3 text-base text-ink placeholder:text-ink-faint transition-colors duration-200 hover:border-hairline-strong focus:border-accent focus:outline-none focus-visible:outline-none disabled:opacity-60";
+  "w-full rounded-[2px] border border-control bg-surface px-4 py-3 text-base text-ink placeholder:text-ink-faint transition-colors duration-200 hover:border-ink-faint focus:border-accent focus-visible:rounded-none disabled:opacity-60 aria-invalid:border-danger aria-invalid:inset-ring aria-invalid:inset-ring-danger aria-invalid:forced-colors:border-dashed";
 
 export const LABEL =
   "mb-2 block font-mono text-xs uppercase tracking-[0.14em] text-ink-muted";
-
-export const ERROR_NOTE = "mt-2 font-mono text-xs tracking-tight text-accent-2";
 
 /**
  * The same loose pattern the route uses. Duplicated rather than imported because the route is

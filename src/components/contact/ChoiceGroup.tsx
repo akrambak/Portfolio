@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
+import { FieldError } from "@/components/contact/FieldError";
 import { dur, ease } from "@/lib/motion";
 
 /**
@@ -50,14 +51,14 @@ const LEGEND =
 
 /**
  * `has-[:focus-visible]` relays the ring from the invisible input to the visible chip. The
- * values mirror the global rule in globals.css (2px accent-2, offset 2, square) so a focused
- * chip looks like every other focused control on the site.
+ * values mirror the global rule in globals.css (2px focus colour, offset 2, square) so a
+ * focused chip looks like every other focused control on the site.
  */
 const CHIP =
   "relative inline-flex h-11 cursor-pointer select-none items-center rounded-[2px] px-4 " +
   "font-mono text-xs tracking-tight transition-colors duration-200 " +
   "has-[:focus-visible]:rounded-none has-[:focus-visible]:outline has-[:focus-visible]:outline-2 " +
-  "has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent-2 " +
+  "has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus " +
   "has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-60";
 
 const CHIP_ON = "text-accent-on";
@@ -162,15 +163,7 @@ export function ChoiceGroup({
         })}
       </div>
 
-      {invalid && error && (
-        <p
-          id={errorId}
-          role="alert"
-          className="mt-2.5 font-mono text-xs tracking-tight text-accent-2"
-        >
-          {error}
-        </p>
-      )}
+      {invalid && error && <FieldError id={errorId}>{error}</FieldError>}
     </fieldset>
   );
 }

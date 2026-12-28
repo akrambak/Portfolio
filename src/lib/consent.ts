@@ -98,6 +98,13 @@ export function saveConsent(state: ConsentState): void {
  * Runs inline in <head>, before GTM loads — Consent Mode requires the default to be
  * set before any Google tag reads it. Kept free of regex and template interpolation so
  * it reads the same in this file as in the page source.
+ *
+ * It also marks <html> with data-consent="ask" or "answered", before anything is drawn.
+ * The consent strip is in the served page for everyone, and globals.css shows it only on
+ * "ask": that is how it can be there from the first paint without flashing up for a
+ * visitor who has already chosen. "answered" uses the same test as parseConsent(), and
+ * only an answered cookie restores consent, so Google tags never run on a cookie the strip
+ * treats as no answer at all.
  */
 export const CONSENT_BOOTSTRAP = `
 window.dataLayer = window.dataLayer || [];
@@ -115,9 +122,11 @@ gtag('set', 'ads_data_redaction', true);
 gtag('set', 'url_passthrough', true);
 (function(){
   var raw = ('; ' + document.cookie).split('; ${CONSENT_COOKIE}=')[1];
-  if (!raw) return;
-  var parts = raw.split(';')[0].split('.');
-  if (parts[0] !== '${VERSION}') return;
+  var parts = raw ? raw.split(';')[0].split('.') : [];
+  var answered = parts[0] === '${VERSION}' &&
+    (parts[1] === '0' || parts[1] === '1') && (parts[2] === '0' || parts[2] === '1');
+  document.documentElement.setAttribute('data-consent', answered ? 'answered' : 'ask');
+  if (!answered) return;
   var analytics = parts[1] === '1', marketing = parts[2] === '1';
   var ad = marketing ? 'granted' : 'denied';
   gtag('consent', 'update', {

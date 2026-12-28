@@ -10,7 +10,8 @@ import { Rule } from "@/components/schematic/Rule";
 import { ArrowRight } from "@/components/ui/CTALink";
 import { Link } from "@/i18n/navigation";
 import { ChoiceGroup } from "@/components/contact/ChoiceGroup";
-import { EMAIL, ERROR_NOTE, FIELD, LABEL, errorKey } from "@/components/contact/fields";
+import { EMAIL, FIELD, LABEL, errorKey } from "@/components/contact/fields";
+import { FieldError } from "@/components/contact/FieldError";
 import { RouteTiles } from "@/components/contact/RouteTiles";
 import {
   TitleBlock,
@@ -522,14 +523,10 @@ export function ContactRouter({
                       aria-describedby={
                         fieldErrors.name ? "name-error" : undefined
                       }
-                      className={
-                        FIELD + (fieldErrors.name ? " border-accent-2" : "")
-                      }
+                      className={FIELD}
                     />
                     {fieldErrors.name && (
-                      <p id="name-error" role="alert" className={ERROR_NOTE}>
-                        {fieldErrors.name}
-                      </p>
+                      <FieldError id="name-error">{fieldErrors.name}</FieldError>
                     )}
                   </div>
 
@@ -550,14 +547,10 @@ export function ContactRouter({
                       aria-describedby={
                         fieldErrors.email ? "email-error" : undefined
                       }
-                      className={
-                        FIELD + (fieldErrors.email ? " border-accent-2" : "")
-                      }
+                      className={FIELD}
                     />
                     {fieldErrors.email && (
-                      <p id="email-error" role="alert" className={ERROR_NOTE}>
-                        {fieldErrors.email}
-                      </p>
+                      <FieldError id="email-error">{fieldErrors.email}</FieldError>
                     )}
                   </div>
                 </div>
@@ -577,16 +570,10 @@ export function ContactRouter({
                     aria-describedby={
                       fieldErrors.message ? "message-error" : undefined
                     }
-                    className={
-                      FIELD +
-                      " resize-y" +
-                      (fieldErrors.message ? " border-accent-2" : "")
-                    }
+                    className={FIELD + " resize-y"}
                   />
                   {fieldErrors.message && (
-                    <p id="message-error" role="alert" className={ERROR_NOTE}>
-                      {fieldErrors.message}
-                    </p>
+                    <FieldError id="message-error">{fieldErrors.message}</FieldError>
                   )}
                 </div>
 
@@ -664,7 +651,7 @@ export function ContactRouter({
                         duration: reduced ? 0 : dur.base,
                         ease: ease.out,
                       }}
-                      className="flex items-center gap-2 text-sm text-accent-2"
+                      className="flex items-center gap-2 text-sm text-danger"
                     >
                       {error || t("contactSection.error")}
                     </motion.p>

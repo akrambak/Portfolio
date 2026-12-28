@@ -37,6 +37,16 @@
   --accent-on: #ffffff;
   --accent-2: #b4451f;        /* redline: 5.6:1 — annotations, active marks */
 
+  /* The edge of a field, whose outline is all that shows where to type: it needs 3:1
+     (WCAG 1.4.11), which the hairline at 1.42:1 is not. 3.99:1 on a plate. */
+  --control: #857f70;
+  /* Errors only: a wrong field always with a mark and a sentence (FieldError), a failed
+     send as a sentence. Kept apart from the redline, which is the pen and not an alarm.
+     9.07:1 on a plate. */
+  --danger: #8e1538;
+  /* The keyboard ring: the ink, so a ring around a field never reads as an error. */
+  --focus: var(--ink);
+
   --grid-minor: rgb(20 33 61 / 0.045);
   --grid-major: rgb(20 33 61 / 0.08);
 
@@ -75,6 +85,12 @@
   --accent-on: #ffffff;
   --accent-2: #f0845c;        /* redline, lifted for a dark ground */
 
+  /* 3.27:1 on a plate: past the 3:1 floor, and held just above the filled button
+     (2.86:1) so two empty fields never outweigh the one thing to press. Goes to
+     #6488b0 (4.30:1) once the button itself is made lighter. */
+  --control: #4d74a1;
+  --danger: #fda4af;          /* 8.39:1 on a plate */
+
   --grid-major: rgb(200 225 255 / 0.1);
   --grid-minor: rgb(200 225 255 / 0.055);
 }
@@ -94,6 +110,10 @@
   --color-accent-fill: var(--accent-fill);
   --color-accent-on: var(--accent-on);
   --color-accent-2: var(--accent-2);
+
+  --color-control: var(--control);
+  --color-danger: var(--danger);
+  --color-focus: var(--focus);
 
   --font-display: var(--font-grotesk), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-plex), ui-sans-serif, system-ui, sans-serif;
@@ -137,11 +157,57 @@
     color: var(--ink);
   }
 
+  /* The ring's colour is set at rest too. `transition-colors` animates outline-color,
+     so a colour given only on focus faded in from the text colour: from white, on a
+     filled button. */
+  *,
+  ::before,
+  ::after {
+    outline-color: var(--focus);
+  }
+
   :focus-visible {
-    outline: 2px solid var(--accent-2);
+    outline: 2px solid var(--focus);
     outline-offset: 2px;
     border-radius: 0;
   }
+}
+
+/*
+ * The consent strip is in the served page, so it is there from the first paint instead
+ * of sliding in once the scripts have run. Whether it shows is settled before that paint
+ * by the inline script in <head> (CONSENT_BOOTSTRAP), which sets data-consent on <html>:
+ * "ask" when there is no valid answer yet. Without JavaScript its buttons could not work,
+ * so it stays hidden. Once React has taken over, the strip says "live" and React alone
+ * decides.
+ *
+ * Outside every layer on purpose: an unlayered rule outranks any utility, so no display
+ * class on the strip can ever undo the hiding.
+ */
+[data-consent-banner="static"] {
+  display: none;
+}
+
+html[data-consent="ask"] [data-consent-banner="static"] {
+  display: block;
+}
+
+/*
+ * While the strip is up, nothing stays hidden under it: scroll padding, so the browser
+ * scrolls a focused control clear of it instead of leaving it underneath (WCAG 2.4.11,
+ * technique C43), and the same room under the page, so the footer's last row can scroll
+ * above it. --consent-h is the strip's height, written by ConsentBanner; 8rem covers the
+ * served strip (74 to 127 px) until React runs. Keyed on the strip being in the page, so
+ * the room goes the moment a choice removes it.
+ */
+html[data-consent="ask"]:has([data-consent-banner="static"]),
+html:has([data-consent-banner="live"]) {
+  scroll-padding-bottom: calc(var(--consent-h, 8rem) + 0.5rem);
+}
+
+html[data-consent="ask"]:has([data-consent-banner="static"]) > body,
+html:has([data-consent-banner="live"]) > body {
+  padding-bottom: var(--consent-h, 8rem);
 }
 
 /* -------------------------------------------------------------- keyframes */

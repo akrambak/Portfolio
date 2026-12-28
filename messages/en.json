@@ -16,7 +16,8 @@
     "lineA": "Your PrestaShop store,",
     "emphasis": "up to date",
     "lineB": "and easier to run.",
-    "lede": "I handle the upgrade, build the modules your store lacks, and use AI to take repetitive work off your team. Send me your store's address: I tell you what to fix first, for free."
+    "lede": "I handle the upgrade, build the modules your store lacks, and use AI to take repetitive work off your team. Send me your store's address: I tell you what to fix first, for free.",
+    "ledeShort": "Send me its address: I tell you what to fix first, for free."
   },
   "proof": {
     "stores": "PrestaShop stores I have worked on",
@@ -388,10 +389,11 @@
   },
   "consent": {
     "title": "Cookies",
-    "body": "Cookies tell me which pages bring in clients and whether my ads work. None is set unless you agree, and you can change your mind from the footer.",
+    "body": "Analytics and advertising cookies: none without your consent. You can change this in the footer.",
     "accept": "Accept all",
     "reject": "Reject all",
     "customise": "Choose what to allow",
+    "choose": "Choose",
     "save": "Save my choices",
     "alwaysOn": "Always on",
     "necessaryTitle": "Strictly necessary",
@@ -400,7 +402,8 @@
     "analyticsBody": "Google Analytics and Microsoft Clarity: which pages are read and where visitors drop off. If you came from one of my emails, your visit is also linked to it.",
     "marketingTitle": "Advertising",
     "marketingBody": "Google Ads and Meta: measuring whether ads lead to enquiries, and showing ads to past visitors.",
-    "learnMore": "Privacy policy"
+    "learnMore": "Privacy policy",
+    "learnMoreShort": "Privacy"
   },
   "report": {
     "eyebrow": "Security report",

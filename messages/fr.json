@@ -16,7 +16,8 @@
     "lineA": "Votre boutique PrestaShop,",
     "emphasis": "à jour",
     "lineB": "et plus simple à gérer.",
-    "lede": "Je m'occupe de la mise à jour, je développe les modules qui manquent à votre boutique et j'utilise l'IA pour enlever les tâches répétitives à votre équipe. Envoyez-moi l'adresse de la boutique : je vous dis gratuitement quoi corriger en premier."
+    "lede": "Je m'occupe de la mise à jour, je développe les modules qui manquent à votre boutique et j'utilise l'IA pour enlever les tâches répétitives à votre équipe. Envoyez-moi l'adresse de la boutique : je vous dis gratuitement quoi corriger en premier.",
+    "ledeShort": "Envoyez-moi son adresse : je vous dis gratuitement quoi corriger en premier."
   },
   "proof": {
     "stores": "boutiques PrestaShop sur lesquelles j'ai travaillé",
@@ -25,7 +26,7 @@
     "reply": "pour vous répondre, en jours ouvrés"
   },
   "storeCheck": {
-    "title": "Vérification gratuite de votre boutique",
+    "title": "Vérification gratuite<long> de votre boutique</long>",
     "lede": "Deux champs, aucun mot de passe. Je réponds par e-mail sous un jour ouvré.",
     "store": "Adresse de votre boutique",
     "storePlaceholder": "maboutique.fr",
@@ -388,10 +389,11 @@
   },
   "consent": {
     "title": "Cookies",
-    "body": "Des cookies me disent quelles pages amènent des clients et si mes publicités fonctionnent. Aucun n'est déposé sans votre accord, et vous pouvez changer d'avis en bas de page.",
+    "body": "Cookies de mesure d'audience et de publicité : aucun sans votre accord, modifiable en bas de page.",
     "accept": "Tout accepter",
     "reject": "Tout refuser",
     "customise": "Choisir ce que j'autorise",
+    "choose": "Choisir",
     "save": "Enregistrer mes choix",
     "alwaysOn": "Toujours actif",
     "necessaryTitle": "Strictement nécessaires",
@@ -400,7 +402,8 @@
     "analyticsBody": "Google Analytics et Microsoft Clarity : quelles pages sont lues et où les visiteurs décrochent. Si vous venez d'un de mes e-mails, votre visite y est aussi reliée.",
     "marketingTitle": "Publicité",
     "marketingBody": "Google Ads et Meta : mesurer si les annonces mènent à des demandes, et diffuser des annonces aux anciens visiteurs.",
-    "learnMore": "Politique de confidentialité"
+    "learnMore": "Politique de confidentialité",
+    "learnMoreShort": "Confidentialité"
   },
   "report": {
     "eyebrow": "Rapport de sécurité",

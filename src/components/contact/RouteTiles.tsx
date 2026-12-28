@@ -49,11 +49,17 @@ const SPANS: Record<TileRoute, string> = {
   hello: "col-span-2",
 };
 
+/*
+ * `isolate` is load-bearing. The selected fill is a `-z-10` child; without a stacking
+ * context of the tile's own, it was painted under the tile's white background, so in the
+ * light theme the selected tile showed white text on white: a blank box. With it, the
+ * fill sits above the tile's background and below its text.
+ */
 const TILE =
-  "group relative flex h-full min-h-[5.5rem] cursor-pointer flex-col justify-between " +
+  "group relative isolate flex h-full min-h-[5.5rem] cursor-pointer flex-col justify-between " +
   "rounded-[2px] border bg-surface p-4 transition-colors duration-200 sm:min-h-[7rem] sm:p-5 " +
   "has-[:focus-visible]:rounded-none has-[:focus-visible]:outline has-[:focus-visible]:outline-2 " +
-  "has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent-2";
+  "has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus";
 
 export function RouteTiles({
   value,
@@ -119,7 +125,7 @@ export function RouteTiles({
                 aria-hidden="true"
                 className={
                   "font-mono text-[0.68rem] tracking-[0.18em] " +
-                  (selected ? "text-accent-on/70" : "text-ink-faint")
+                  (selected ? "text-accent-on/80" : "text-ink-faint")
                 }
               >
                 {String(index + 1).padStart(2, "0")}
@@ -153,9 +159,11 @@ export function RouteTiles({
                 </span>
                 <span
                   id={bodyId}
+                  // /90, not lighter: now that the fill shows, the dark theme's lighter
+                  // fill (#2d6ba8) leaves /75 at 3.90:1. /90 is 4.84:1 there, 9.43:1 in light.
                   className={
                     "mt-1.5 hidden max-w-[38ch] text-xs leading-relaxed lg:block " +
-                    (selected ? "text-accent-on/75" : "text-ink-muted")
+                    (selected ? "text-accent-on/90" : "text-ink-muted")
                   }
                 >
                   {labels[route].body}

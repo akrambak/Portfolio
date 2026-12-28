@@ -136,8 +136,10 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
             enableSystem
             disableTransitionOnChange
           >
-            <Layout>{children}</Layout>
+            {/* Before the page: first for the keyboard and screen readers while it
+                covers part of it. It is fixed to the bottom, so on screen nothing moves. */}
             <ConsentBanner />
+            <Layout>{children}</Layout>
             <AnalyticsProvider />
           </ThemeProvider>
         </NextIntlClientProvider>
