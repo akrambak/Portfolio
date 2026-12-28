@@ -41,7 +41,7 @@ export default async function ContactPage({ params }: PageProps) {
               href="/#check"
               data-track="go_to_check"
               data-track-location="contact"
-              className="text-accent underline decoration-hairline-strong underline-offset-4 transition-colors duration-200 hover:text-ink"
+              className="text-accent underline decoration-control underline-offset-4 transition-colors duration-200 hover:text-ink"
             >
               {chunks}
             </Link>

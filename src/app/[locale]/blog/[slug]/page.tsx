@@ -6,7 +6,7 @@ import { getTranslations } from "next-intl/server";
 import { enterLocale } from "@/i18n/server";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
-import type { Locale } from "@/i18n/config";
+import { POST_LANG, type Locale } from "@/i18n/config";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { blogPosting, breadcrumbs } from "@/lib/seo/schema";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -89,7 +89,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             {t("blogPage.backToAll")}
           </Link>
 
-          <h1 className={TITLE_PAGE + " text-ink"}>
+          <h1 lang={POST_LANG} className={TITLE_PAGE + " text-ink"}>
             {title}
           </h1>
 
@@ -98,14 +98,17 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             <span aria-hidden="true">·</span>
             <span>{t("writingSection.readingTime", { minutes: readingMinutes })}</span>
             {category && (
-              <span className="rounded-[2px] border border-hairline px-2.5 py-1 normal-case tracking-normal text-accent">
+              <span
+                lang={POST_LANG}
+                className="rounded-[2px] border border-hairline px-2.5 py-1 normal-case tracking-normal text-accent"
+              >
                 {category}
               </span>
             )}
           </div>
 
           {tags && tags.length > 0 && (
-            <ul className="mt-5 flex flex-wrap gap-1.5">
+            <ul lang={POST_LANG} className="mt-5 flex flex-wrap gap-1.5">
               {tags.map((tag) => (
                 <li
                   key={tag}
@@ -119,7 +122,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         </header>
 
         {/* The articles exist in English only, whatever language the page around them is in. */}
-        <div lang="en" className="prose prose-lg max-w-none prose-headings:font-medium max-sm:prose-h2:text-[1.625rem]">
+        <div lang={POST_LANG} className="prose prose-lg max-w-none prose-headings:font-medium max-sm:prose-h2:text-[1.625rem]">
           <MDXRemote source={source} components={{}} />
         </div>
 

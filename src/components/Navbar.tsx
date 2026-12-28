@@ -127,10 +127,11 @@ export default function Navbar() {
   return (
     <>
       {/*
-        Apple-style chrome: a thin bar of constant height that stays frosted at
-        all times, with blur + saturation doing the work rather than opacity.
-        Saturation is the half people forget — it is what makes colour bloom
-        through the glass instead of going milky.
+        A thin bar of constant height, 95% paper everywhere. It used to drop to 65%
+        where blur is supported, and then whatever passed under it bled through: in
+        the dark theme the form's pale button turned half the header blue and the
+        header button lost its edge. At 95% anything passing under shows at 1.09:1
+        at most. The blur stays, for the little that still shows.
 
         Height never animates. Only background, border and shadow respond to
         scroll, so this is paint-only and cannot reflow the page. The blurred
@@ -140,7 +141,7 @@ export default function Navbar() {
       <header
         className={
           "fixed inset-x-0 top-0 z-50 h-12 border-b transition-[background-color,border-color] duration-300 ease-out " +
-          "bg-canvas/95 supports-[backdrop-filter]:bg-canvas/65 " +
+          "bg-canvas/95 " +
           "backdrop-blur-xl backdrop-saturate-[1.8] " +
           // Hairline only. A hardcoded drop shadow would be invisible on the
           // cyanotype ground, and the border already does the separating.
@@ -148,7 +149,7 @@ export default function Navbar() {
         }
       >
         <nav
-          aria-label="Primary"
+          aria-label={t("navigation.main")}
           className="mx-auto flex h-full max-w-6xl items-center justify-between gap-4 px-5 sm:px-8 md:grid md:grid-cols-[auto_1fr_auto]"
         >
           <Link href="/" className="group flex shrink-0 items-center gap-2">
@@ -186,7 +187,9 @@ export default function Navbar() {
                     <motion.span
                       layoutId="nav-active"
                       aria-hidden="true"
-                      className="absolute inset-x-0 -bottom-px h-[2px] bg-accent-2"
+                      // A border, not a background: Windows contrast themes repaint
+                      // backgrounds in the page colour, which hid the current page.
+                      className="absolute inset-x-0 -bottom-px border-b-2 border-accent-2"
                       transition={
                         reduced
                           ? { duration: 0 }

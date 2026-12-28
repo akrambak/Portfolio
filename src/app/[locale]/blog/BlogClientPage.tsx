@@ -6,6 +6,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { PostCard } from "@/components/PostCard";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Link } from "@/i18n/navigation";
+import { POST_LANG } from "@/i18n/config";
 import type { Post, PostFrontmatter } from "@/lib/mdxUtils";
 import { dur, ease } from "@/lib/motion";
 
@@ -56,7 +57,7 @@ export default function BlogClientPage({ allPosts }: BlogClientPageProps) {
               href="/services"
               data-track="see_services"
               data-track-location="blog"
-              className="text-accent underline decoration-hairline-strong underline-offset-4 transition-colors duration-200 hover:text-ink"
+              className="text-accent underline decoration-control underline-offset-4 transition-colors duration-200 hover:text-ink"
             >
               {chunks}
             </Link>
@@ -102,6 +103,7 @@ export default function BlogClientPage({ allPosts }: BlogClientPageProps) {
                 type="button"
                 onClick={() => setSelectedTag(active ? null : tag)}
                 aria-pressed={active}
+                lang={POST_LANG}
                 className={
                   "relative flex h-9 cursor-pointer items-center rounded-[2px] px-3.5 font-mono text-xs tracking-tight transition-colors duration-200 " +
                   (active
@@ -132,7 +134,9 @@ export default function BlogClientPage({ allPosts }: BlogClientPageProps) {
         <p className="py-16 text-center text-ink-muted">{t("blogPage.empty")}</p>
       ) : (
         <motion.ul layout className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-          <AnimatePresence mode="popLayout">
+          {/* initial={false}: the first list is sent visible and stays so. Only articles a
+              filter brings in fade in; they were all at opacity 0 until the script ran. */}
+          <AnimatePresence mode="popLayout" initial={false}>
             {filteredPosts.map((post) => (
               <motion.li
                 key={post.slug}

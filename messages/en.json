@@ -8,7 +8,13 @@
     "contact": "Contact",
     "check": "Check my store",
     "openMenu": "Open menu",
-    "closeMenu": "Close menu"
+    "closeMenu": "Close menu",
+    "skip": "Skip to content",
+    "main": "Main menu",
+    "footer": "Footer",
+    "language": "Language",
+    "themeLight": "Switch to light theme",
+    "themeDark": "Switch to dark theme"
   },
   "hero": {
     "status": "Freelance PrestaShop developer",
@@ -55,6 +61,7 @@
     "title": "Does one of these sound like your store?",
     "lede": "Four common problems, what I do about each one, and what it costs.",
     "link": "{service}: steps and price",
+    "versions": "Checked on {date}: PrestaShop no longer fixes versions {versions}. <link>See where yours stands</link>.",
     "otherTitle": "Something else?",
     "otherBody": "A bug at checkout, a missing function, a Magento store, or someone to look after your store every month: I do that too.",
     "otherCta": "Tell me what is wrong"

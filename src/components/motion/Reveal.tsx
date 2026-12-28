@@ -1,7 +1,8 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
-import type { ReactNode } from "react";
+import { motion, useInView, useReducedMotion } from "framer-motion";
+import { useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from "react";
+import { flushSync } from "react-dom";
 import { VIEWPORT, dist, dur, ease, staggerParent } from "@/lib/motion";
 
 type Tag =
@@ -9,6 +10,44 @@ type Tag =
   | "ul" | "ol" | "li"
   | "dl" | "dt" | "dd"
   | "p" | "span";
+
+/*
+ * Sent visible. The server renders every block finished, so a visitor whose script is
+ * slow, blocked or broken still gets the whole page: the base state is the finished
+ * state, as globals.css says of its own motion. These blocks used to arrive at opacity 0
+ * and wait for the script, every section header and the closing form among them.
+ *
+ * Once the script runs, a block that is wholly below the screen one frame after it
+ * mounts is hidden, out of sight, and enters as it is scrolled to. A block on screen or
+ * above it then is left as it is. With reduced motion nothing is hidden at all.
+ */
+function useEntrance() {
+  const reduced = useReducedMotion();
+  const ref = useRef<HTMLElement>(null);
+  const [below, setBelow] = useState(false);
+  const inView = useInView(ref, VIEWPORT);
+
+  useLayoutEffect(() => {
+    const element = ref.current;
+    if (!element) return;
+    // A frame later, not now: the scroll a navigation makes comes after this effect. Next
+    // scrolls a new page to its top or its anchor once the page has mounted, and on Back
+    // the browser restores the scroll only after the page is back. flushSync renders the
+    // decision at once instead of in a later task, so the hide lands within a frame of the
+    // measurement, before a fast scroll can bring the block into view.
+    const frame = requestAnimationFrame(() => {
+      if (element.getBoundingClientRect().top >= window.innerHeight) {
+        flushSync(() => setBelow(true));
+      }
+    });
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
+  const state: "hidden" | "visible" = below && !inView && !reduced ? "hidden" : "visible";
+  // `as` picks one of twelve element types, so the ref is handed over untyped: it is only
+  // ever read as an HTMLElement.
+  return { ref: ref as RefObject<never>, reduced, state };
+}
 
 interface RevealProps {
   children: ReactNode;
@@ -27,17 +66,18 @@ export function Reveal({
   delay = 0,
   as = "div",
 }: RevealProps) {
-  const reduced = useReducedMotion();
+  const { ref, reduced, state } = useEntrance();
   const Component = motion[as];
 
   return (
     <Component
+      ref={ref}
       className={className}
-      initial="hidden"
-      whileInView="visible"
-      viewport={VIEWPORT}
+      initial={false}
+      animate={state}
       variants={{
-        hidden: { opacity: 0, y: reduced ? 0 : distance },
+        // Instant: a block is only ever hidden while it is off the screen.
+        hidden: { opacity: 0, y: reduced ? 0 : distance, transition: { duration: 0 } },
         visible: {
           opacity: 1,
           y: 0,
@@ -63,15 +103,15 @@ interface GroupProps {
 
 /** Parent that walks its RevealItem children in one at a time. */
 export function RevealGroup({ children, className, stagger, as = "div" }: GroupProps) {
-  const reduced = useReducedMotion();
+  const { ref, reduced, state } = useEntrance();
   const Component = motion[as];
 
   return (
     <Component
+      ref={ref}
       className={className}
-      initial="hidden"
-      whileInView="visible"
-      viewport={VIEWPORT}
+      initial={false}
+      animate={state}
       variants={staggerParent(reduced, stagger)}
     >
       {children}
@@ -86,6 +126,7 @@ interface ItemProps {
   as?: Tag;
 }
 
+/** Follows its RevealGroup: shown, hidden and walked in with it. */
 export function RevealItem({
   children,
   className,
@@ -99,7 +140,7 @@ export function RevealItem({
     <Component
       className={className}
       variants={{
-        hidden: { opacity: 0, y: reduced ? 0 : distance },
+        hidden: { opacity: 0, y: reduced ? 0 : distance, transition: { duration: 0 } },
         visible: {
           opacity: 1,
           y: 0,

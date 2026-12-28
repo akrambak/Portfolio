@@ -102,7 +102,7 @@ export function TitleBlock({
               <dd className="mt-1">
                 <a
                   href={`mailto:${email}`}
-                  className="font-mono text-xs tracking-tight text-accent transition-colors duration-200 hover:text-ink"
+                  className="font-mono text-xs tracking-tight text-accent underline decoration-control underline-offset-4 transition-colors duration-200 hover:text-ink"
                 >
                   {email}
                 </a>
@@ -117,7 +117,7 @@ export function TitleBlock({
                 <a
                   href={`tel:${phone.href}`}
                   data-track-location="contact"
-                  className="font-mono text-xs tracking-tight text-accent transition-colors duration-200 hover:text-ink"
+                  className="font-mono text-xs tracking-tight text-accent underline decoration-control underline-offset-4 transition-colors duration-200 hover:text-ink"
                 >
                   {phone.label}
                 </a>

@@ -17,7 +17,7 @@ export function FaqList({ entries, className = "" }: FaqListProps) {
           <dt className="font-display text-lg font-medium leading-snug tracking-tight text-ink">
             {q}
           </dt>
-          <dd className="mt-2 text-base leading-relaxed text-ink-muted [&_a]:text-accent [&_a]:underline [&_a]:underline-offset-4">
+          <dd className="mt-2 text-base leading-relaxed text-ink-muted [&_a]:text-accent [&_a]:underline [&_a]:decoration-control [&_a]:underline-offset-4">
             {renderText(a)}
           </dd>
         </div>

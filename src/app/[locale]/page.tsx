@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
+import { getFormatter, getTranslations } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
 import { enterLocale } from "@/i18n/server";
 import type { Locale } from "@/i18n/config";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { getSortedPostsData } from "@/lib/mdxUtils";
 import { maltFigures, reviewsById } from "@/content/reviews";
+import { NO_FIXES, prestashop9 } from "@/content/services/prestashop-9";
 import { CheckSection } from "@/components/check/CheckSection";
 import { Hero } from "@/components/home/Hero";
 import { PostCard } from "@/components/PostCard";
@@ -34,6 +36,7 @@ export default async function HomePage({ params }: PageProps) {
   const { locale } = await params;
   enterLocale(locale);
   const t = await getTranslations();
+  const format = await getFormatter({ locale });
 
   // This page talks to store owners, so articles about PrestaShop come first: the earlier
   // the tag, the more the article is about it. The rest keep their order, newest first.
@@ -56,6 +59,33 @@ export default async function HomePage({ params }: PageProps) {
             lede={t("useCases.lede")}
           />
           <ServiceCards locale={locale} location="home_use_cases" />
+
+          {/*
+            The one reason to act now that is true and checkable. The date is the PrestaShop 9
+            page's checkedOn and the versions are its NO_FIXES, both in prestashop-9.ts,
+            which change with that page's table.
+          */}
+          {prestashop9.checkedOn && (
+            <p className="mt-6 max-w-[62ch] text-base leading-relaxed text-ink-muted">
+              {t.rich("useCases.versions", {
+                date: format.dateTime(new Date(prestashop9.checkedOn), {
+                  year: "numeric",
+                  month: "long",
+                  day: "numeric",
+                  timeZone: "UTC",
+                }),
+                versions: format.list(NO_FIXES),
+                link: (chunks) => (
+                  <Link
+                    href="/services/prestashop-9#versions"
+                    className="text-accent underline decoration-control underline-offset-4 transition-colors duration-200 hover:text-ink"
+                  >
+                    {chunks}
+                  </Link>
+                ),
+              })}
+            </p>
+          )}
 
           <Reveal className="mt-10 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
             <p className="max-w-[62ch] text-base leading-relaxed text-ink-muted">

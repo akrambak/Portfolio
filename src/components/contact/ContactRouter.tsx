@@ -7,7 +7,7 @@ import { dist, drawVariants, dur, ease } from "@/lib/motion";
 import { CornerBrackets } from "@/components/schematic/CornerBrackets";
 import { FigureLabel } from "@/components/schematic/FigureLabel";
 import { Rule } from "@/components/schematic/Rule";
-import { ArrowRight } from "@/components/ui/CTALink";
+import { ARROW_NUDGE, ArrowRight } from "@/components/ui/CTALink";
 import { Link } from "@/i18n/navigation";
 import { ChoiceGroup } from "@/components/contact/ChoiceGroup";
 import { EMAIL, FIELD, LABEL, errorKey } from "@/components/contact/fields";
@@ -70,6 +70,10 @@ export function ContactRouter({
   const reduced = useReducedMotion();
   const formRef = useRef<HTMLFormElement>(null);
   const successRef = useRef<HTMLHeadingElement>(null);
+  const tilesRef = useRef<HTMLDivElement>(null);
+  // Set by "send another": once the form is back, the keyboard goes to the chosen topic,
+  // the top of the form, instead of being left on a button that no longer exists.
+  const refocus = useRef(false);
 
   const [route, setRoute] = useState<TileRoute>(DEFAULT_ROUTE);
   const [choices, setChoices] = useState<Choices>(EMPTY_CHOICES);
@@ -141,6 +145,10 @@ export function ContactRouter({
 
   useEffect(() => {
     if (status === "success") successRef.current?.focus();
+    if (status === "idle" && refocus.current) {
+      refocus.current = false;
+      tilesRef.current?.querySelector<HTMLElement>("input[name=\"route\"]:checked")?.focus();
+    }
   }, [status]);
 
   const answered = (field: ChoiceField) =>
@@ -268,6 +276,7 @@ export function ContactRouter({
   };
 
   const reset = () => {
+    refocus.current = true;
     setChoices(EMPTY_CHOICES);
     setFormData({ name: "", email: "", message: "", company: "" });
     setFieldErrors({});
@@ -333,7 +342,7 @@ export function ContactRouter({
       <div aria-hidden="true">
         <FigureLabel n={1}>{t("contactPage.routeLabel")}</FigureLabel>
       </div>
-      <div className="mt-5">
+      <div ref={tilesRef} className="mt-5">
         <RouteTiles
           value={route}
           onChange={handleRoute}
@@ -606,11 +615,13 @@ export function ContactRouter({
                   type="submit"
                   disabled={submitting || !hydrated}
                   className={
-                    "inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-[2px] bg-accent-fill px-6 font-mono text-sm tracking-tight text-accent-on transition-colors duration-200 hover:bg-ink hover:text-canvas focus-visible:inset-ring-2 focus-visible:inset-ring-accent-on selection:bg-accent-on selection:text-accent-fill sm:w-auto" +
+                    "inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-[2px] bg-accent-fill px-6 font-mono text-sm tracking-tight text-accent-on transition-colors duration-200 hover:bg-ink hover:text-canvas focus-visible:inset-ring-2 focus-visible:inset-ring-accent-on selection:bg-accent-on selection:text-accent-fill sm:w-auto " +
+                    ARROW_NUDGE +
                     // Only the in-flight state is dressed as disabled. The pre-hydration
                     // window is a few frames and dimming the button through it would put a
-                    // flash of dead-looking control on every page load.
-                    (submitting ? " cursor-wait opacity-60" : "")
+                    // flash of dead-looking control on every page load. Sending, it dims to
+                    // 80% and not 60%, so the label stays readable (6.24:1, 5.53:1 in dark).
+                    (submitting ? " cursor-wait opacity-80" : "")
                   }
                 >
                   {submitting
@@ -629,7 +640,7 @@ export function ContactRouter({
                     link: (chunks) => (
                       <Link
                         href="/privacy"
-                        className="text-accent underline decoration-hairline-strong underline-offset-4 hover:text-ink"
+                        className="text-accent underline decoration-control underline-offset-4 hover:text-ink"
                       >
                         {chunks}
                       </Link>

@@ -13,7 +13,7 @@ export function HowItWorks({ figure }: { figure?: number }) {
       <SectionHeader figure={figure} eyebrow={t("eyebrow")} title={t("title")} />
       <RevealGroup as="ol" className="grid grid-cols-1 gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
         {STEPS.map((key, index) => (
-          <RevealItem key={key} as="li" className="border-t border-accent pt-5">
+          <RevealItem key={key} as="li" className="border-t border-emphasis pt-5">
             <p aria-hidden="true" className="font-mono text-sm text-accent-2">
               {index + 1}
             </p>

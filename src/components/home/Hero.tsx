@@ -28,7 +28,7 @@ export function Hero({ locale }: { locale: Locale }) {
           href={site.links.malt}
           target="_blank"
           rel="noopener noreferrer"
-          className="underline decoration-hairline-strong underline-offset-4 hover:text-ink"
+          className="underline decoration-control underline-offset-4 hover:text-ink"
         >
           {ratingLabel}
         </a>
@@ -61,7 +61,7 @@ export function Hero({ locale }: { locale: Locale }) {
             <span className="block">{t("hero.line1")}</span>{" "}
             <span className="block">
               {t("hero.line2")}{" "}
-              <span className="relative inline-block text-accent">
+              <span className="relative inline-block text-emphasis">
                 {t("hero.emphasis")}
                 <AccentUnderline
                   className="absolute -bottom-[0.1em] left-0 h-[0.1em] w-full"
@@ -83,7 +83,7 @@ export function Hero({ locale }: { locale: Locale }) {
 
         <div
           id="check"
-          className="scroll-mt-16 lg:col-start-2 lg:row-span-2 lg:row-start-1"
+          className="scroll-mt-2 lg:col-start-2 lg:row-span-2 lg:row-start-1"
         >
           <StoreCheck location="hero" />
         </div>

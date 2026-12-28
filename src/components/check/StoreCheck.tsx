@@ -7,7 +7,7 @@ import { EMAIL, FIELD, LABEL, errorKey } from "@/components/contact/fields";
 import { FieldError } from "@/components/contact/FieldError";
 import { CornerBrackets } from "@/components/schematic/CornerBrackets";
 import { Rule } from "@/components/schematic/Rule";
-import { ArrowRight, CTALink } from "@/components/ui/CTALink";
+import { ARROW_NUDGE, ArrowRight, CTALink } from "@/components/ui/CTALink";
 import { configured, site } from "@/config/site";
 import { Link } from "@/i18n/navigation";
 import { newEventId, sha256Email, track } from "@/lib/analytics/events";
@@ -52,6 +52,9 @@ export function StoreCheck({ location, level = 2, className = "" }: StoreCheckPr
   const formRef = useRef<HTMLFormElement>(null);
   const successRef = useRef<HTMLHeadingElement>(null);
   const started = useRef(false);
+  // Set by "send another": once the form is back, the keyboard goes to its first field
+  // instead of being left on a button that no longer exists.
+  const refocus = useRef(false);
 
   // `company` is the honeypot, see the hidden field below.
   const [values, setValues] = useState({ store: "", email: "", company: "" });
@@ -63,7 +66,20 @@ export function StoreCheck({ location, level = 2, className = "" }: StoreCheckPr
 
   useEffect(() => {
     if (status === "success") successRef.current?.focus();
+    if (status === "idle" && refocus.current) {
+      refocus.current = false;
+      formRef.current?.querySelector<HTMLElement>("[name=\"store\"]")?.focus();
+    }
   }, [status]);
+
+  /** Enter in the address field moves on to the e-mail instead of sending half a form. */
+  const handleStoreKey = (event: React.KeyboardEvent<HTMLInputElement>) => {
+    // keyCode 229: Safari sends the Enter that confirms an IME word after the composition
+    // has ended, so isComposing alone would let it through.
+    if (event.key !== "Enter" || event.nativeEvent.isComposing || event.keyCode === 229) return;
+    event.preventDefault();
+    formRef.current?.querySelector<HTMLElement>("[name=\"email\"]")?.focus();
+  };
 
   const submitting = status === "submitting";
 
@@ -162,6 +178,7 @@ export function StoreCheck({ location, level = 2, className = "" }: StoreCheckPr
   };
 
   const reset = () => {
+    refocus.current = true;
     setStatus("idle");
     setFailure(null);
     setErrors({});
@@ -225,7 +242,7 @@ export function StoreCheck({ location, level = 2, className = "" }: StoreCheckPr
                 <a
                   href={`tel:${site.phone.href}`}
                   data-track-location={`${location}_thanks`}
-                  className="whitespace-nowrap font-mono text-sm text-accent underline decoration-hairline-strong underline-offset-4 transition-colors duration-200 hover:text-ink"
+                  className="whitespace-nowrap font-mono text-sm text-accent underline decoration-control underline-offset-4 transition-colors duration-200 hover:text-ink"
                 >
                   {site.phone.label}
                 </a>
@@ -237,7 +254,7 @@ export function StoreCheck({ location, level = 2, className = "" }: StoreCheckPr
         <button
           type="button"
           onClick={reset}
-          className="mt-6 cursor-pointer font-mono text-xs text-ink-muted underline decoration-hairline-strong underline-offset-4 transition-colors duration-200 hover:text-ink"
+          className="mt-6 cursor-pointer font-mono text-xs text-ink-muted underline decoration-control underline-offset-4 transition-colors duration-200 hover:text-ink"
         >
           {t("successAgain")}
         </button>
@@ -287,8 +304,10 @@ export function StoreCheck({ location, level = 2, className = "" }: StoreCheckPr
             autoCorrect="off"
             spellCheck={false}
             placeholder={t("storePlaceholder")}
+            enterKeyHint="next"
             value={values.store}
             onChange={handleChange}
+            onKeyDown={handleStoreKey}
             disabled={submitting}
             aria-invalid={Boolean(errors.store) || undefined}
             aria-describedby={errors.store ? `${uid}-store-error` : undefined}
@@ -307,6 +326,7 @@ export function StoreCheck({ location, level = 2, className = "" }: StoreCheckPr
             type="email"
             inputMode="email"
             autoComplete="email"
+            enterKeyHint="send"
             value={values.email}
             onChange={handleChange}
             disabled={submitting}
@@ -336,8 +356,11 @@ export function StoreCheck({ location, level = 2, className = "" }: StoreCheckPr
           type="submit"
           disabled={submitting || !hydrated}
           className={
-            "inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-[2px] bg-accent-fill px-3 font-mono text-sm tracking-tight text-accent-on transition-colors duration-200 hover:bg-ink hover:text-canvas focus-visible:inset-ring-2 focus-visible:inset-ring-accent-on selection:bg-accent-on selection:text-accent-fill" +
-            (submitting ? " cursor-wait opacity-60" : "")
+            "inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-[2px] bg-accent-fill px-3 font-mono text-sm tracking-tight text-accent-on transition-colors duration-200 hover:bg-ink hover:text-canvas focus-visible:inset-ring-2 focus-visible:inset-ring-accent-on selection:bg-accent-on selection:text-accent-fill " +
+            ARROW_NUDGE +
+            // Sending, the label stays readable (6.24:1, 5.53:1 in dark): at 60% it fell
+            // to 3.56:1, just when the visitor checks that something is happening.
+            (submitting ? " cursor-wait opacity-80" : "")
           }
         >
           {submitting ? t("sending") : t("submit")}
@@ -384,7 +407,7 @@ export function StoreCheck({ location, level = 2, className = "" }: StoreCheckPr
             link: (chunks) => (
               <Link
                 href="/privacy"
-                className="text-accent underline decoration-hairline-strong underline-offset-4 hover:text-ink"
+                className="text-accent underline decoration-control underline-offset-4 hover:text-ink"
               >
                 {chunks}
               </Link>

@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { enterLocale } from "@/i18n/server";
 import { routing } from "@/i18n/routing";
-import type { Locale } from "@/i18n/config";
+import { POST_LANG, type Locale } from "@/i18n/config";
 import { Link } from "@/i18n/navigation";
 import { reviewsById } from "@/content/reviews";
 import { SERVICES, serviceBySlug, serviceContent } from "@/content/services";
@@ -126,7 +126,7 @@ export default async function ServicePage({ params }: PageProps) {
           <div className="mt-12 space-y-14">
             <div className="prose max-w-none prose-headings:font-medium [&>section:first-child>h2]:mt-0">
               {content.sections.map((section) => (
-                <section key={section.id} id={section.id} className="scroll-mt-20">
+                <section key={section.id} id={section.id} className="scroll-mt-6">
                   <h2>{section.title}</h2>
                   {section.blocks.map((block, index) => (
                     <ContentBlock key={index} block={block} />
@@ -161,7 +161,8 @@ export default async function ServicePage({ params }: PageProps) {
                   <Link
                     href={`/blog/${article.slug}`}
                     hrefLang="en"
-                    className="font-display text-lg font-medium text-accent underline decoration-hairline-strong underline-offset-4 transition-colors duration-200 hover:text-ink"
+                    lang={POST_LANG}
+                    className="font-display text-lg font-medium text-accent underline decoration-control underline-offset-4 transition-colors duration-200 hover:text-ink"
                   >
                     {article.frontmatter.title}
                   </Link>
@@ -189,7 +190,7 @@ export default async function ServicePage({ params }: PageProps) {
                         href={source.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-accent underline decoration-hairline-strong underline-offset-4 transition-colors duration-200 hover:text-ink"
+                        className="text-accent underline decoration-control underline-offset-4 transition-colors duration-200 hover:text-ink"
                       >
                         {source.label}
                       </a>
@@ -201,7 +202,7 @@ export default async function ServicePage({ params }: PageProps) {
           </div>
         </div>
 
-        <aside id="check" className="mt-14 scroll-mt-16 lg:mt-0">
+        <aside id="check" className="mt-14 scroll-mt-2 lg:mt-0">
           <div className="lg:sticky lg:top-16">
             <StoreCheck location={tracking} />
           </div>
