@@ -23,16 +23,20 @@ const BASE =
   "inline-flex h-12 cursor-pointer items-center justify-center gap-2.5 rounded-[2px] px-6 font-mono text-sm tracking-tight transition-colors duration-200";
 
 const VARIANTS: Record<Variant, string> = {
-  // Blueprint fill, white foreground: 10.1:1 — identical treatment everywhere. Hover
-  // inverts to ink on paper, so the label changes too: in the night theme the ink is
-  // nearly white, and a white label on it disappeared under the pointer.
-  solid: "bg-accent-fill text-accent-on hover:bg-ink hover:text-canvas",
-  ghost: "border border-hairline-strong text-ink hover:border-accent hover:text-accent",
+  // The fill and its label come as a pair (blueprint and white by day, pale blue and
+  // the ground by night) — identical treatment everywhere. Hover inverts to ink on
+  // paper, so the label changes too. Focused, a line of the label colour shows inside:
+  // the ring alone, in the ink, can vanish beside a dark fill. Selected text swaps the
+  // pair, since the page's highlight is the accent and vanishes into the dark fill.
+  solid:
+    "bg-accent-fill text-accent-on hover:bg-ink hover:text-canvas focus-visible:inset-ring-2 focus-visible:inset-ring-accent-on selection:bg-accent-on selection:text-accent-fill",
+  // The control edge (3.82:1 on the paper), like every field and chip.
+  ghost: "border border-control text-ink hover:border-accent hover:text-accent",
 };
 
 /**
- * A drafted control: square corners, hairline or solid ink, colour-only
- * hover. The magnetic lean lives on a wrapper so the button never changes
+ * A drafted control: square corners, the control edge or the accent fill,
+ * colour-only hover. The magnetic lean lives on a wrapper so the button never changes
  * size and nothing around it reflows.
  */
 export function CTALink({

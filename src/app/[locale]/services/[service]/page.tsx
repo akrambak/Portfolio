@@ -14,6 +14,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { StoreCheck } from "@/components/check/StoreCheck";
 import { ContentBlock } from "@/components/content/ContentBlock";
 import { ReviewCard } from "@/components/reviews/ReviewCard";
+import { TITLE_PAGE } from "@/components/ui/type";
 import { FaqList } from "@/components/services/FaqList";
 import { ArrowRight, CTALink } from "@/components/ui/CTALink";
 
@@ -99,7 +100,7 @@ export default async function ServicePage({ params }: PageProps) {
               <span aria-hidden="true" className="h-2 w-2 shrink-0 bg-accent-2" />
               {content.name}
             </p>
-            <h1 className="mt-4 max-w-[26ch] font-display text-[clamp(2rem,4vw,2.9rem)] font-medium leading-[1.1] tracking-[-0.035em] text-ink">
+            <h1 className={TITLE_PAGE + " mt-4 max-w-[26ch] text-ink"}>
               {content.title}
             </h1>
             <p className="mt-6 max-w-[64ch] text-lg leading-relaxed text-ink-muted">{content.lede}</p>

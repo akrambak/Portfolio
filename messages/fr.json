@@ -13,9 +13,10 @@
   "hero": {
     "status": "Développeur PrestaShop freelance",
     "available": "disponible",
-    "lineA": "Votre boutique PrestaShop,",
+    "line1": "Votre boutique",
+    "line2": "PrestaShop,",
     "emphasis": "à jour",
-    "lineB": "et plus simple à gérer.",
+    "line3": "et plus simple à gérer.",
     "lede": "Je m'occupe de la mise à jour, je développe les modules qui manquent à votre boutique et j'utilise l'IA pour enlever les tâches répétitives à votre équipe. Envoyez-moi l'adresse de la boutique : je vous dis gratuitement quoi corriger en premier.",
     "ledeShort": "Envoyez-moi son adresse : je vous dis gratuitement quoi corriger en premier."
   },
@@ -271,7 +272,7 @@
     "phoneLabel": "Téléphone",
     "responseLabel": "Réponse",
     "responseValue": "Sous un jour ouvré",
-    "optional": "Facultatif",
+    "optional": "(facultatif)",
     "bookTitle": "Réserver un appel",
     "bookBody": "Vous préférez en parler ? Choisissez une heure : 15 à 25 minutes, gratuit.",
     "bookCta": "Ouvrir le calendrier"

@@ -12,7 +12,7 @@ Site of a freelance PrestaShop developer, built with the Next.js App Router. It 
 | Language | TypeScript 5, React 19 |
 | Styling | Tailwind CSS v4, CSS-first `@theme` tokens in `globals.css` + `@tailwindcss/typography` |
 | Animation | [Framer Motion](https://www.framer.com/motion/), centralised in `src/lib/motion.ts` |
-| Art direction | "Blueprint" — single committed light palette, drafting grid, schematic chrome |
+| Art direction | "Blueprint" — light and dark palettes from one token set, drafting grid, schematic chrome |
 | Content | MDX via `next-mdx-remote` + `gray-matter` |
 | Syntax highlighting | Prism (`prismjs`, `prism-themes`) |
 | Icons | `react-icons` |
@@ -110,9 +110,11 @@ Add the same key to **both** `messages/en.json` and `messages/fr.json`, then rea
 
 ## Design system & motion — "Blueprint"
 
-The site is drawn as a technical document: warm paper, a drafting grid, hairline rules with tick ends, mono annotations, one ink colour (`--accent`, blueprint navy) plus one annotation colour (`--accent-2`, redline). Corners are 2px, elevation comes from rules and inset paper, and there are no shadows or gradients.
+The site is drawn as a technical document: warm paper, a drafting grid, hairline rules with tick ends and mono annotations. Corners are 2px, elevation comes from rules and inset paper, and there are no shadows or gradients.
 
-Design tokens are declared CSS-first in `src/app/globals.css` using Tailwind v4's `@theme`, with semantic names (`canvas`, `surface`, `raised`, `hairline`, `ink`, `ink-muted`, `ink-faint`, `accent`, `accent-2`). There is **no `tailwind.config.ts`** — Tailwind v4 ignores a JS config unless `@config` is declared, which is why an earlier accent colour and every `prose` style silently emitted no CSS.
+Each colour has one job. Blueprint navy (`--accent`) marks links, and the filled button pairs `--accent-fill` with `--accent-on`. The redline (`--accent-2`) is the pen: annotation marks such as the drawn underline, figure labels, step numbers, the current-page bar, callout rules and review stars. It is never an error, a focus ring or a hover. Three colours mean one thing each: `--control` edges fields, chips, route tiles and outline buttons (3:1 or more against their ground), `--danger` is for errors and report severity, and `--ok` is for good news. The keyboard ring is the ink (`--focus`). The hairline stays for rules and card edges.
+
+Design tokens are declared CSS-first in `src/app/globals.css` using Tailwind v4's `@theme`, with semantic names (`canvas`, `surface`, `raised`, `band`, `hairline`, `ink`, `ink-muted`, `ink-faint`, `accent`, `accent-fill`, `accent-on`, `accent-2`, `control`, `danger`, `ok`, `focus`). Title sizes (homepage headline, page headline, section title) live in `src/components/ui/type.ts`. There is **no `tailwind.config.ts`** — Tailwind v4 ignores a JS config unless `@config` is declared, which is why an earlier accent colour and every `prose` style silently emitted no CSS.
 
 > Raw CSS must reference `--font-grotesk` / `--font-plex` / `--font-plex-mono` and the easing variables directly. `@theme inline` inlines its values into utilities and emits **no** custom property, so `var(--font-sans)` in a hand-written rule resolves to nothing and invalidates the declaration.
 
@@ -132,7 +134,7 @@ Old addresses issue permanent redirects, in both languages (see `next.config.ts`
 
 ## Theming
 
-There is **one** committed light palette and no theme toggle. `next-themes`, the `dark:` variant and the `.dark` token block were all removed: a single context lets the paper, ink weights and grid density be tuned once rather than survive two, and it removes a class of contrast bugs. Components style with semantic tokens (`bg-surface`, `text-ink`), so re-skinning is a token swap rather than a sweep.
+Two palettes share one set of token names: pencil on drafting paper, and the cyanotype (the `.dark` block in `globals.css`). `next-themes` sets the class on `<html>`, follows the visitor's system setting by default, and the header has a toggle. Components style with semantic tokens (`bg-surface`, `text-ink`) and use no `dark:` variant, so the dark theme is a token swap rather than a sweep. In the dark theme the filled button is the lightest block on the page, a pale fill with a dark label.
 
 ## Blog (MDX)
 

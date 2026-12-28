@@ -9,10 +9,14 @@ import { TILES, type TileRoute } from "@/lib/enquiry";
  * The routing band: pick the intent, and the sheet below asks only what that intent needs.
  *
  * A drawing sheet routes before it details, so choosing first is native here rather than
- * imported from SaaS onboarding. The selection is a fill that TRAVELS (the blog filter's
+ * imported from SaaS onboarding. The selection is a plate that TRAVELS (the blog filter's
  * `layoutId` pill) rather than a card that expands — framer's layout projection scale-distorts hairlines
  * and mono tracking mid-transition, and a system built entirely out of 1px rules cannot
  * survive a smeared hairline.
+ *
+ * A chosen tile is a state, not a button: the raised tone, a 2px ink frame and a tick,
+ * with the text in the ink. It used to wear the send button's fill with white text, at
+ * the size of a card, and so looked like a second main button, larger than the real one.
  *
  * Spans are deliberately uneven, so four tiles do not read as a table: 2+1 / 1+2 on
  * lg, full / half+half / full on mobile. One rhythm, no separate mobile layout.
@@ -50,10 +54,10 @@ const SPANS: Record<TileRoute, string> = {
 };
 
 /*
- * `isolate` is load-bearing. The selected fill is a `-z-10` child; without a stacking
- * context of the tile's own, it was painted under the tile's white background, so in the
- * light theme the selected tile showed white text on white: a blank box. With it, the
- * fill sits above the tile's background and below its text.
+ * `isolate` is load-bearing. The selected plate and its frame are `-z-10` children; without
+ * a stacking context of the tile's own, they were painted under the tile's white
+ * background and vanished (when the plate was the button fill, that left white text on
+ * white: a blank box). With it, they sit above the tile's background and below its text.
  */
 const TILE =
   "group relative isolate flex h-full min-h-[5.5rem] cursor-pointer flex-col justify-between " +
@@ -88,7 +92,7 @@ export function RouteTiles({
                 " " +
                 SPANS[route] +
                 " " +
-                (selected ? "border-accent" : "border-hairline hover:border-hairline-strong")
+                (selected ? "border-ink" : "border-control hover:border-ink")
               }
             >
               {/*
@@ -108,27 +112,44 @@ export function RouteTiles({
                 className="peer absolute inset-0 m-0 h-full w-full cursor-pointer appearance-none rounded-[2px] border-0 bg-transparent"
               />
 
+              {/*
+                Only the fill travels. Framer's layout projection scales the moving element,
+                and a border on it would stretch with it: about 4px or 1px instead of 2px
+                mid-slide, between a wide tile and a narrow one. So the frame is a second,
+                still element, drawn after the plate over the tile's own edge. A border and
+                not a shadow: Windows contrast themes keep borders and drop shadows and
+                backgrounds, and there the frame and the tick are what mark the choice.
+              */}
               {selected && (
-                <motion.span
-                  layoutId="route-fill"
-                  aria-hidden="true"
-                  className="absolute inset-0 -z-10 rounded-[2px] bg-accent-fill"
-                  transition={
-                    reduced ? { duration: 0 } : { type: "spring", stiffness: 380, damping: 32 }
-                  }
-                />
+                <>
+                  <motion.span
+                    layoutId="route-fill"
+                    aria-hidden="true"
+                    className="absolute -inset-px -z-10 rounded-[2px] bg-raised"
+                    transition={
+                      reduced ? { duration: 0 } : { type: "spring", stiffness: 380, damping: 32 }
+                    }
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -inset-px -z-10 rounded-[2px] border-2 border-ink"
+                  />
+                </>
               )}
 
               <CornerBrackets active={selected} />
 
+              {/* The tick sits by the number, which has room: beside the label it took width
+                  from the text and broke "Une question" over two lines on a 320 px phone. */}
               <span
                 aria-hidden="true"
                 className={
-                  "font-mono text-[0.68rem] tracking-[0.18em] " +
-                  (selected ? "text-accent-on/80" : "text-ink-faint")
+                  "flex items-center gap-2 font-mono text-[0.68rem] tracking-[0.18em] " +
+                  (selected ? "text-ink-muted" : "text-ink-faint")
                 }
               >
                 {String(index + 1).padStart(2, "0")}
+                {selected && <Tick reduced={reduced} />}
               </span>
 
               {/*
@@ -143,28 +164,21 @@ export function RouteTiles({
                 reduced={reduced}
                 className={
                   "absolute right-4 top-4 h-5 w-5 sm:right-5 sm:top-5 " +
-                  (selected ? "text-accent-on/80" : "text-ink-faint")
+                  (selected ? "text-ink" : "text-ink-faint")
                 }
               />
 
               <span className="mt-3">
                 <span
                   id={labelId}
-                  className={
-                    "block font-display text-sm font-semibold tracking-[-0.02em] sm:text-base " +
-                    (selected ? "text-accent-on" : "text-ink")
-                  }
+                  className="block font-display text-sm font-semibold tracking-[-0.02em] text-ink sm:text-base"
                 >
                   {labels[route].label}
                 </span>
+                {/* 6.80:1 on the raised tone, 6.90:1 in the dark theme. */}
                 <span
                   id={bodyId}
-                  // /90, not lighter: now that the fill shows, the dark theme's lighter
-                  // fill (#2d6ba8) leaves /75 at 3.90:1. /90 is 4.84:1 there, 9.43:1 in light.
-                  className={
-                    "mt-1.5 hidden max-w-[38ch] text-xs leading-relaxed lg:block " +
-                    (selected ? "text-accent-on/90" : "text-ink-muted")
-                  }
+                  className="mt-1.5 hidden max-w-[38ch] text-xs leading-relaxed text-ink-muted lg:block"
                 >
                   {labels[route].body}
                 </span>
@@ -174,6 +188,29 @@ export function RouteTiles({
         })}
       </div>
     </fieldset>
+  );
+}
+
+/** The chosen mark, drawn like the glyphs: so the choice never rests on colour alone. */
+function Tick({ reduced }: { reduced: boolean | null }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="square"
+      className="h-3.5 w-3.5 shrink-0 text-ink"
+    >
+      <motion.path
+        d="M3 12.5 L9.5 19 L21 5"
+        vectorEffect="non-scaling-stroke"
+        variants={drawVariants(reduced, 0.12)}
+        initial={reduced ? false : "hidden"}
+        animate="visible"
+      />
+    </svg>
   );
 }
 

@@ -1,4 +1,5 @@
 import { Rule } from "@/components/schematic/Rule";
+import { TITLE_PAGE } from "@/components/ui/type";
 
 interface PageHeaderProps {
   eyebrow?: string;
@@ -21,9 +22,7 @@ export function PageHeader({ eyebrow, title, lede }: PageHeaderProps) {
           {eyebrow}
         </p>
       )}
-      <h1 className="max-w-4xl font-display text-[clamp(2rem,5vw,3.5rem)] font-medium leading-[1.08] tracking-[-0.035em] text-ink">
-        {title}
-      </h1>
+      <h1 className={TITLE_PAGE + " max-w-4xl text-ink"}>{title}</h1>
       <Rule className="mt-7 max-w-3xl" />
       {lede && (
         <p className="mt-6 max-w-[62ch] text-lg leading-relaxed text-ink-muted">{lede}</p>

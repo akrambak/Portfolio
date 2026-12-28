@@ -77,8 +77,8 @@ export default function BlogClientPage({ allPosts }: BlogClientPageProps) {
             className={
               "relative flex h-9 cursor-pointer items-center rounded-[2px] px-3.5 font-mono text-xs tracking-tight transition-colors duration-200 " +
               (selectedTag === null
-                ? "text-accent-on"
-                : "border border-hairline text-ink-muted hover:border-hairline-strong hover:text-ink")
+                ? "text-accent-on focus-visible:inset-ring-2 focus-visible:inset-ring-accent-on selection:bg-accent-on selection:text-accent-fill"
+                : "border border-control text-ink-muted hover:border-ink hover:text-ink")
             }
           >
             {selectedTag === null && (
@@ -105,8 +105,8 @@ export default function BlogClientPage({ allPosts }: BlogClientPageProps) {
                 className={
                   "relative flex h-9 cursor-pointer items-center rounded-[2px] px-3.5 font-mono text-xs tracking-tight transition-colors duration-200 " +
                   (active
-                    ? "text-accent-on"
-                    : "border border-hairline text-ink-muted hover:border-hairline-strong hover:text-ink")
+                    ? "text-accent-on focus-visible:inset-ring-2 focus-visible:inset-ring-accent-on selection:bg-accent-on selection:text-accent-fill"
+                    : "border border-control text-ink-muted hover:border-ink hover:text-ink")
                 }
               >
                 {active && (

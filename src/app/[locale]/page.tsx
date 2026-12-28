@@ -47,7 +47,7 @@ export default async function HomePage({ params }: PageProps) {
     <>
       <Hero locale={locale} />
 
-      <section className="border-y border-hairline bg-raised/50">
+      <section className="border-y border-hairline bg-band">
         <div className={SECTION}>
           <SectionHeader
             figure={1}

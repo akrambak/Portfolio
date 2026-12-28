@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
+import { LABEL_TEXT } from "@/components/contact/fields";
 import { FieldError } from "@/components/contact/FieldError";
 import { dur, ease } from "@/lib/motion";
 
@@ -46,8 +47,8 @@ interface ChoiceGroupProps {
   disabled?: boolean;
 }
 
-const LEGEND =
-  "mb-3 block font-mono text-xs uppercase tracking-[0.14em] text-ink-muted";
+/** The field label of fields.ts, with a little more room above the chips. */
+const LEGEND = "mb-3 " + LABEL_TEXT;
 
 /**
  * `has-[:focus-visible]` relays the ring from the invisible input to the visible chip. The
@@ -61,9 +62,13 @@ const CHIP =
   "has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus " +
   "has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-60";
 
-const CHIP_ON = "text-accent-on";
-const CHIP_OFF =
-  "border border-hairline text-ink-muted hover:border-hairline-strong hover:text-ink";
+// A chosen chip is filled, so like every filled control it adds a line of its label colour
+// inside when focused: the ring alone, in the ink, can vanish beside a dark fill. The
+// label is select-none, so it needs no selection colours.
+const CHIP_ON =
+  "text-accent-on has-[:focus-visible]:inset-ring-2 has-[:focus-visible]:inset-ring-accent-on";
+// The control edge, as on every field and outline button: a chip is something to press.
+const CHIP_OFF = "border border-control text-ink-muted hover:border-ink hover:text-ink";
 
 const INPUT =
   "peer absolute inset-0 m-0 h-full w-full cursor-pointer appearance-none rounded-[2px] " +
@@ -104,11 +109,12 @@ export function ChoiceGroup({
       <legend className={LEGEND}>
         {legend}
         {/* The space is load-bearing: without a text node between them the accessible
-            name of the group comes out as "BudgetOptional". */}
+            name of the group comes out as "Budget(optional)". In sentence case the marker
+            needs its brackets, or it reads as part of the label ("Échéance facultatif"). */}
         {optionalLabel && (
           <>
             {" "}
-            <span className="ml-2 text-ink-faint">{optionalLabel}</span>
+            <span className="ml-2 font-normal text-ink-faint">{optionalLabel}</span>
           </>
         )}
       </legend>

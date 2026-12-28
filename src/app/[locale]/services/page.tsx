@@ -13,6 +13,7 @@ import { ServiceCards } from "@/components/services/ServiceCards";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { ArrowRight, CTALink } from "@/components/ui/CTALink";
+import { TITLE_SECTION } from "@/components/ui/type";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/Reveal";
 
 const MORE = ["bugs", "monthly", "magento", "apps"] as const;
@@ -75,14 +76,14 @@ export default async function ServicesPage({ params }: PageProps) {
       </div>
 
       <section className="mb-20">
-        <h2 className="mb-8 font-display text-2xl font-medium tracking-[-0.02em] text-ink sm:text-3xl">
+        <h2 className={TITLE_SECTION + " mb-8 text-ink"}>
           {t("servicesPage.listTitle")}
         </h2>
         <ServiceCards locale={locale} location="services" />
       </section>
 
       <section className="mb-20">
-        <h2 className="mb-8 font-display text-2xl font-medium tracking-[-0.02em] text-ink sm:text-3xl">
+        <h2 className={TITLE_SECTION + " mb-8 text-ink"}>
           {t("servicesPage.moreTitle")}
         </h2>
         <RevealGroup as="ul" className="grid grid-cols-1 gap-x-12 gap-y-8 sm:grid-cols-2">

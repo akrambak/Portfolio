@@ -22,8 +22,14 @@
 export const FIELD =
   "w-full rounded-[2px] border border-control bg-surface px-4 py-3 text-base text-ink placeholder:text-ink-faint transition-colors duration-200 hover:border-ink-faint focus:border-accent focus-visible:rounded-none disabled:opacity-60 aria-invalid:border-danger aria-invalid:inset-ring aria-invalid:inset-ring-danger aria-invalid:forced-colors:border-dashed";
 
-export const LABEL =
-  "mb-2 block font-mono text-xs uppercase tracking-[0.14em] text-ink-muted";
+/**
+ * What a field asks, read before typing: 14 px in the body face and the ink, in sentence
+ * case as the messages are written. It was 12 px wide-spaced mono capitals in the muted
+ * ink, refined to a designer's eye and hard work at arm's length. ChoiceGroup's legends
+ * share LABEL_TEXT, with more room above the chips.
+ */
+export const LABEL_TEXT = "block text-sm font-medium leading-snug text-ink";
+export const LABEL = "mb-2 " + LABEL_TEXT;
 
 /**
  * The same loose pattern the route uses. Duplicated rather than imported because the route is

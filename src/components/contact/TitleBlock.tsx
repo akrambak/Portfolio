@@ -154,7 +154,7 @@ export function TitleBlock({
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-11 items-center gap-2.5 rounded-[2px] border border-hairline px-4 font-mono text-xs text-ink-muted transition-colors duration-200 hover:border-hairline-strong hover:text-ink"
+                  className="inline-flex h-11 items-center gap-2.5 rounded-[2px] border border-control px-4 font-mono text-xs text-ink-muted transition-colors duration-200 hover:border-ink hover:text-ink"
                 >
                   <Icon className="h-4 w-4" aria-hidden="true" />
                   {label}

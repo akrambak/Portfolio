@@ -21,6 +21,8 @@ export interface PlateText {
   kicker: string;
   /** Headline, with an optional underlined middle part in blueprint blue. */
   before: string;
+  /** Words on the emphasis's own line, before it, as the homepage headline sets them. */
+  lead?: string;
   emphasis?: string;
   after?: string;
   /** Bottom strip, left and right. */
@@ -34,11 +36,12 @@ export interface PlateText {
  * French copy carries no-break spaces ("350 €"). The renderer's font has no glyph for the
  * narrow one and would draw a box, or fetch another font over the network to avoid it.
  */
-function plainSpaces({ kicker, before, emphasis, after, footer, figure }: PlateText) {
+function plainSpaces({ kicker, before, lead, emphasis, after, footer, figure }: PlateText) {
   const plain = (value: string) => value.replace(/[\u00a0\u202f]/g, " ");
   return {
     kicker: plain(kicker),
     before: plain(before),
+    lead: lead && plain(lead),
     emphasis: emphasis && plain(emphasis),
     after: after && plain(after),
     footer: plain(footer),
@@ -48,7 +51,7 @@ function plainSpaces({ kicker, before, emphasis, after, footer, figure }: PlateT
 
 export function renderPlate(text: PlateText) {
   const { compact } = text;
-  const { kicker, before, emphasis, after, footer, figure } = plainSpaces(text);
+  const { kicker, before, lead, emphasis, after, footer, figure } = plainSpaces(text);
   const verticals = Array.from({ length: 11 }, (_, i) => (i + 1) * 100);
   const horizontals = Array.from({ length: 5 }, (_, i) => (i + 1) * 105);
   const size = compact ? 54 : 70;
@@ -126,18 +129,34 @@ export function renderPlate(text: PlateText) {
         <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
           <div style={{ color: INK, fontSize: size, lineHeight: 1.08 }}>{before}</div>
           {emphasis && (
-            // A border, so the line is as wide as the words whatever the language.
-            <div
-              style={{
-                alignSelf: "flex-start",
-                color: BLUEPRINT,
-                fontSize: size,
-                lineHeight: 1.08,
-                paddingBottom: 4,
-                borderBottom: `3px solid ${REDLINE}`,
-              }}
-            >
-              {emphasis}
+            <div style={{ display: "flex", alignItems: "flex-start", gap: size * 0.28 }}>
+              {lead && (
+                // The same padding and a border with no colour, so both words sit on one
+                // baseline beside the underlined one.
+                <div
+                  style={{
+                    color: INK,
+                    fontSize: size,
+                    lineHeight: 1.08,
+                    paddingBottom: 4,
+                    borderBottom: "3px solid transparent",
+                  }}
+                >
+                  {lead}
+                </div>
+              )}
+              {/* A border, so the line is as wide as the words whatever the language. */}
+              <div
+                style={{
+                  color: BLUEPRINT,
+                  fontSize: size,
+                  lineHeight: 1.08,
+                  paddingBottom: 4,
+                  borderBottom: `3px solid ${REDLINE}`,
+                }}
+              >
+                {emphasis}
+              </div>
             </div>
           )}
           {after && <div style={{ color: INK, fontSize: size, lineHeight: 1.08 }}>{after}</div>}

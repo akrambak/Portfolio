@@ -19,9 +19,11 @@ export default async function OpenGraphImage({ params }: { params: Promise<{ loc
 
   return renderPlate({
     kicker: `${site.name} · ${t("meta.jobTitle")}`,
-    before: t("hero.lineA"),
+    // The homepage headline's three lines, as the page sets them.
+    before: t("hero.line1"),
+    lead: t("hero.line2"),
     emphasis: t("hero.emphasis"),
-    after: t("hero.lineB"),
+    after: t("hero.line3"),
     footer: t("meta.shareCard"),
     figure: "bak-dev.com",
   });

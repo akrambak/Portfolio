@@ -44,7 +44,7 @@ export function WorkCard({ item, title, tagline, linkLabel }: WorkCardProps) {
 
           <p className="mt-4 flex items-center gap-2 font-mono text-xs text-accent">
             {linkLabel}
-            <ArrowRight className="transition-colors duration-200 group-hover:text-accent-2" />
+            <ArrowRight className="transition-transform duration-200 group-hover:translate-x-0.5" />
           </p>
         </div>
       </div>

@@ -81,7 +81,7 @@ export function PostCard({
               ))}
             </ul>
           )}
-          <ArrowRight className="shrink-0 text-ink-faint transition-colors duration-200 group-hover:text-accent-2" />
+          <ArrowRight className="shrink-0 text-ink-faint transition-[color,translate] duration-200 group-hover:translate-x-0.5 group-hover:text-accent" />
         </div>
       </article>
     </PlateHover>
