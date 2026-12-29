@@ -8,15 +8,17 @@
   "scripts": {
     "dev": "next dev -p ${PORT:-3210}",
     "dev:turbo": "next dev --turbopack -p ${PORT:-3210}",
+    "prebuild": "node scripts/patch-next-font.mjs",
     "build": "next build",
     "start": "next start -p ${PORT:-3100}",
     "start:3100": "next start -p 3100",
-    "preview": "next build && next start -p ${PORT:-3211}",
+    "preview": "npm run build && next start -p ${PORT:-3211}",
     "package": "bash scripts/package-release.sh",
     "deploy:local": "bash scripts/deploy-local.sh",
     "pm2:status": "PM2_HOME=/home/bak-dev/.pm2 pm2 list",
     "pm2:logs": "PM2_HOME=/home/bak-dev/.pm2 pm2 logs portfolio --lines 50",
-    "lint": "node scripts/check-messages.mjs && next lint"
+    "lint": "node scripts/check-messages.mjs && next lint",
+    "postinstall": "node scripts/patch-next-font.mjs"
   },
   "dependencies": {
     "framer-motion": "^12.9.4",

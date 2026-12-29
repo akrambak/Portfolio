@@ -15,10 +15,17 @@ export const grotesk = Space_Grotesk({
   display: "swap",
 });
 
-/** The body face: text, and anything read as a sentence or pressed. */
+/**
+ * The body face: text, and anything read as a sentence or pressed. Asked for as the variable
+ * font (weights 100 to 700) rather than the three weights the site sets (400, 500, 600): the
+ * answer points at the same six files, and the three-weight request is the one Google more
+ * often answers with addresses without a file extension (fonts.gstatic.com/l/font?kit=…).
+ * next/font 15.5 cannot read those; scripts/patch-next-font.mjs lets the build survive them,
+ * for any of the three faces.
+ */
 export const plexSans = IBM_Plex_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: "variable",
   variable: "--font-plex",
   display: "swap",
 });

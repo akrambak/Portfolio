@@ -45,6 +45,7 @@ Open [http://localhost:3210](http://localhost:3210).
 | `npm run start:3100` | Explicit port-3100 alias, kept for existing tooling |
 | `npm run preview` | Build, then serve on 3211 — a safe local check that never collides with the live site |
 | `npm run lint` | Run ESLint (`eslint-config-next`) |
+| `postinstall`, `prebuild` | Run by themselves after a bare `npm install` / `npm ci` and before `npm run build`: `scripts/patch-next-font.mjs` lets `next build` survive Google font addresses without a file extension, which next/font 15.5 cannot read. Remove all three once Next is on a release with vercel/next.js#100158 (16.5) |
 | `npm run package` | Assemble `dist/` + `release.tar.gz` from a completed build |
 | `npm run deploy:local` | Build, package and deploy to the VPS from this machine, bypassing CI |
 | `npm run pm2:status` / `pm2:logs` | Inspect the live process |
