@@ -7,7 +7,7 @@ import { EMAIL, FIELD, LABEL, errorKey, valuesMayBeRestored } from "@/components
 import { FieldError } from "@/components/contact/FieldError";
 import { CornerBrackets } from "@/components/schematic/CornerBrackets";
 import { Rule } from "@/components/schematic/Rule";
-import { ArrowRight, CTALink } from "@/components/ui/CTALink";
+import { ARROW_NUDGE, ArrowRight, CTALink, LabelWithArrow } from "@/components/ui/CTALink";
 import { configured, site } from "@/config/site";
 import { Link } from "@/i18n/navigation";
 import { newEventId, sha256Email, track } from "@/lib/analytics/events";
@@ -21,24 +21,6 @@ type Status = "idle" | "submitting" | "success" | "error";
 const STORE = /^[^\s.@]+(\.[^\s.@]+)+(:\d+)?$/;
 
 const GET = ["version", "missing", "first"] as const;
-
-/**
- * The submit label with its arrow after the last word, never on a line of its own. As a
- * flex item beside the label, the arrow sat at the button's edge, 45 to 65 px from a
- * label on two lines.
- */
-function LabelWithArrow({ label }: { label: string }) {
-  const cut = label.lastIndexOf(" ") + 1;
-  return (
-    <span>
-      {label.slice(0, cut)}
-      <span className="whitespace-nowrap">
-        {label.slice(cut)}
-        <ArrowRight className="ml-2 inline-block align-middle" />
-      </span>
-    </span>
-  );
-}
 
 interface StoreCheckProps {
   /** Which copy of the form this is, e.g. "hero" or "service_gpsr". Analytics only. */
@@ -408,7 +390,8 @@ export function StoreCheck({ location, level = 2, className = "" }: StoreCheckPr
           type={hydrated ? "submit" : "button"}
           disabled={submitting || !hydrated}
           className={
-            "inline-flex min-h-12 w-full cursor-pointer items-center justify-center rounded-[2px] bg-accent-fill px-3 py-1 text-center font-sans text-base font-medium leading-tight text-balance text-accent-on transition-colors duration-200 hover:bg-ink hover:text-canvas focus-visible:inset-ring-2 focus-visible:inset-ring-accent-on selection:bg-accent-on selection:text-accent-fill [&_svg]:transition-transform [&_svg]:duration-200 hover:[&_svg]:translate-x-0.5" +
+            "inline-flex min-h-12 w-full cursor-pointer items-center justify-center rounded-[2px] bg-accent-fill px-3 py-1 text-center font-sans text-base font-medium leading-tight text-balance text-accent-on transition-colors duration-200 hover:bg-ink hover:text-canvas focus-visible:inset-ring-2 focus-visible:inset-ring-accent-on selection:bg-accent-on selection:text-accent-fill " +
+            ARROW_NUDGE +
             // Sending, the label stays readable (6.24:1, 5.53:1 in dark): at 60% it fell
             // to 3.56:1, just when the visitor checks that something is happening.
             (submitting ? " cursor-wait opacity-80" : "")

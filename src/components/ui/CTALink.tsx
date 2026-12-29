@@ -22,13 +22,17 @@ interface CTALinkProps {
 /**
  * The arrow inside a button moves 2 px under the mouse. Colour alone was not enough of a
  * cue: on the light button the hover goes from navy to the ink, a change of 1.42:1. Only
- * where hover exists, so a tap never leaves it stuck.
+ * where hover exists, so a tap never leaves it stuck. It reaches the arrow at any depth,
+ * as in LabelWithArrow; the buttons hold no other icon.
  */
 export const ARROW_NUDGE =
-  "[&>svg]:transition-transform [&>svg]:duration-200 hover:[&>svg]:translate-x-0.5";
+  "[&_svg]:transition-transform [&_svg]:duration-200 hover:[&_svg]:translate-x-0.5";
 
+// At least 48 px rather than exactly: a label that wraps, as the French store check labels
+// do on a phone, fits two lines in 48 px, and with a larger text setting the button grows
+// instead of letting the text spill past its edges.
 const BASE =
-  "inline-flex h-12 cursor-pointer items-center justify-center gap-2.5 rounded-[2px] px-6 font-mono text-sm tracking-tight transition-colors duration-200 " +
+  "inline-flex min-h-12 cursor-pointer items-center justify-center gap-2.5 rounded-[2px] px-6 py-1 font-mono text-sm tracking-tight transition-colors duration-200 " +
   ARROW_NUDGE;
 
 const VARIANTS: Record<Variant, string> = {
@@ -83,6 +87,24 @@ export function CTALink({
   );
 
   return <Magnetic>{content}</Magnetic>;
+}
+
+/**
+ * A button label with its arrow after the last word, never on a line of its own, for a
+ * label that may take two lines. As a flex item beside such a label, the arrow sat at the
+ * button's edge, up to 200 px from the text. Two lines are balanced and centred.
+ */
+export function LabelWithArrow({ label }: { label: string }) {
+  const cut = label.lastIndexOf(" ") + 1;
+  return (
+    <span className="text-balance text-center">
+      {label.slice(0, cut)}
+      <span className="whitespace-nowrap">
+        {label.slice(cut)}
+        <ArrowRight className="ml-2 inline-block align-middle" />
+      </span>
+    </span>
+  );
 }
 
 /**
