@@ -8,6 +8,7 @@ import {
   saveConsent,
   type ConsentState,
 } from "@/lib/consent";
+import { EYEBROW } from "@/components/ui/type";
 import { Link } from "@/i18n/navigation";
 
 /**
@@ -34,7 +35,7 @@ import { Link } from "@/i18n/navigation";
  * request, and gives focus back when it closes.
  */
 const BUTTON =
-  "inline-flex h-11 w-full cursor-pointer items-center justify-center whitespace-nowrap rounded-[2px] border border-control px-3 font-mono text-xs tracking-tight text-ink transition-colors duration-200 hover:border-accent hover:text-accent sm:px-4";
+  "inline-flex h-11 w-full cursor-pointer items-center justify-center whitespace-nowrap rounded-[2px] border border-control px-3 text-sm font-medium text-ink transition-colors duration-200 hover:border-accent hover:text-accent sm:px-4";
 
 const CATEGORIES = ["analytics", "marketing"] as const;
 
@@ -158,7 +159,7 @@ export function ConsentBanner() {
           tabIndex={-1}
           className={
             customising
-              ? "font-mono text-xs uppercase tracking-[0.16em] text-ink focus-visible:outline-none"
+              ? EYEBROW + " focus-visible:outline-none"
               : "sr-only"
           }
         >
@@ -180,7 +181,7 @@ export function ConsentBanner() {
               />
               <label htmlFor={`${headingId}-necessary-input`} className="text-sm">
                 <span className="font-medium text-ink">{t("necessaryTitle")}</span>{" "}
-                <span className="font-mono text-[0.68rem] uppercase tracking-[0.12em] text-ink-faint">
+                <span className={EYEBROW}>
                   {t("alwaysOn")}
                 </span>
                 <span id={`${headingId}-necessary`} className="mt-0.5 block text-ink-muted">
@@ -260,7 +261,7 @@ export function ConsentBanner() {
                 type="button"
                 onClick={() => setCustomising(true)}
                 aria-label={t("customise")}
-                className="inline-flex h-11 shrink-0 cursor-pointer items-center whitespace-nowrap px-1 font-mono text-xs text-ink-muted underline decoration-control underline-offset-4 transition-colors duration-200 hover:text-ink"
+                className="inline-flex h-11 shrink-0 cursor-pointer items-center whitespace-nowrap px-1 text-sm text-ink-muted underline decoration-control underline-offset-4 transition-colors duration-200 hover:text-ink"
               >
                 {t("choose")}
               </button>
@@ -278,7 +279,7 @@ export function ConsentSettingsButton({ label }: { label: string }) {
     <button
       type="button"
       onClick={() => window.dispatchEvent(new Event(OPEN_CONSENT_EVENT))}
-      className="flex min-h-11 cursor-pointer items-center font-mono text-xs text-ink-faint transition-colors duration-200 hover:text-ink"
+      className="flex min-h-11 cursor-pointer items-center text-sm text-ink-faint transition-colors duration-200 hover:text-ink"
     >
       {label}
     </button>

@@ -14,7 +14,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { StoreCheck } from "@/components/check/StoreCheck";
 import { ContentBlock } from "@/components/content/ContentBlock";
 import { ReviewCard } from "@/components/reviews/ReviewCard";
-import { TITLE_PAGE } from "@/components/ui/type";
+import { EYEBROW, TITLE_PAGE } from "@/components/ui/type";
 import { FaqList } from "@/components/services/FaqList";
 
 const H2 =
@@ -92,12 +92,12 @@ export default async function ServicePage({ params }: PageProps) {
         <header className="min-w-0 lg:col-start-1 lg:row-start-1">
           <Link
             href="/services"
-            className="inline-flex min-h-8 items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-ink-faint transition-colors duration-200 hover:text-ink"
+            className="inline-flex min-h-8 items-center gap-2 text-sm font-medium text-ink-muted transition-colors duration-200 hover:text-ink"
           >
             <span aria-hidden="true">←</span>
             {t("servicePage.back")}
           </Link>
-          <p className="mt-6 flex items-center gap-3 font-mono text-[0.68rem] uppercase tracking-[0.18em] text-ink-faint">
+          <p className={"mt-6 flex items-center gap-3 " + EYEBROW}>
             <span aria-hidden="true" className="h-2 w-2 shrink-0 bg-accent-2" />
             {content.name}
           </p>
@@ -121,9 +121,7 @@ export default async function ServicePage({ params }: PageProps) {
           <dl className="mt-10 grid grid-cols-1 gap-px border border-hairline bg-hairline sm:grid-cols-3">
             {content.facts.map((fact) => (
               <div key={fact.label} className="bg-surface p-5">
-                <dt className="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-ink-faint">
-                  {fact.label}
-                </dt>
+                <dt className={EYEBROW}>{fact.label}</dt>
                 <dd className="mt-1.5 text-base font-medium leading-snug text-ink">{fact.value}</dd>
               </div>
             ))}

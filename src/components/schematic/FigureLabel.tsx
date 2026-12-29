@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { EYEBROW } from "@/components/ui/type";
 
 interface FigureLabelProps {
   /** Figure number, zero-padded by the caller or here. */
@@ -12,12 +13,7 @@ export function FigureLabel({ n, children, className = "" }: FigureLabelProps) {
   const num = typeof n === "number" ? String(n).padStart(2, "0") : n;
 
   return (
-    <p
-      className={
-        "flex items-center gap-2 font-mono text-[0.68rem] uppercase tracking-[0.18em] text-ink-faint " +
-        className
-      }
-    >
+    <p className={"flex items-center gap-2 " + EYEBROW + " " + className}>
       <span className="text-accent-2">FIG. {num}</span>
       {children && (
         <>

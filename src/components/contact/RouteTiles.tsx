@@ -4,6 +4,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { drawVariants } from "@/lib/motion";
 import { CornerBrackets } from "@/components/schematic/CornerBrackets";
 import { TILES, type TileRoute } from "@/lib/enquiry";
+import { LABEL_TEXT } from "@/components/contact/fields";
 
 /**
  * The routing band: pick the intent, and the sheet below asks only what that intent needs.
@@ -76,7 +77,8 @@ export function RouteTiles({
 
   return (
     <fieldset className="m-0 border-0 p-0" disabled={disabled}>
-      <legend className="sr-only">{legend}</legend>
+      {/* Shown like the form's other questions (ChoiceGroup's legends). */}
+      <legend className={"mb-3 " + LABEL_TEXT}>{legend}</legend>
 
       <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
         {TILES.map((route, index) => {
@@ -144,7 +146,7 @@ export function RouteTiles({
               <span
                 aria-hidden="true"
                 className={
-                  "flex items-center gap-2 font-mono text-[0.68rem] tracking-[0.18em] " +
+                  "flex items-center gap-2 font-mono text-xs tracking-[0.16em] " +
                   (selected ? "text-ink-muted" : "text-ink-faint")
                 }
               >
@@ -178,7 +180,7 @@ export function RouteTiles({
                 {/* 6.80:1 on the raised tone, 6.90:1 in the dark theme. */}
                 <span
                   id={bodyId}
-                  className="mt-1.5 hidden max-w-[38ch] text-xs leading-relaxed text-ink-muted lg:block"
+                  className="mt-1.5 hidden max-w-[38ch] text-sm leading-relaxed text-ink-muted lg:block"
                 >
                   {labels[route].body}
                 </span>

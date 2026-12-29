@@ -14,6 +14,41 @@
  */
 
 /**
+ * Two faces for text, one rule. The mono is for data and for the labels of the drawing:
+ * dates, tags, codes, e-mail addresses and phone numbers, numbering, eyebrows, the names
+ * of facts. The body face is for anything read as a sentence or pressed: buttons, links,
+ * chips, filters, the language switch, questions, field labels and errors. The display
+ * face takes titles and the large figures (the hero's figures, the rating).
+ *
+ * Sizes: nothing a visitor reads is under 12 px. At a form, everything needed to fill it
+ * in (questions, labels, options, hints, errors, buttons) is 14 px or more; the drawing's
+ * own marks there (FIG. labels, numbering, the progress count, status tags) stay at 12 px.
+ * Main buttons are 16 px medium, small controls 14 px medium, text links regular.
+ *
+ * Exceptions: the logo and the footer's name mark, the cookie strip's sentence (12.8 px,
+ * 13 px from 768 px wide: it keeps to two lines on a phone, since every line of the strip
+ * hides a line of the form under it), the 404 numerals, and the lettering inside the
+ * generated cover art of /work, which is a picture.
+ */
+
+/**
+ * The mono labels of the drawing: eyebrows, figure labels, column heads, the names of
+ * facts. Capitals at 12 px in the muted ink. At 10 to 11.5 px in the faintest grey they
+ * were the hardest words on the page to read, though each says what follows it.
+ */
+export const EYEBROW = "font-mono text-xs uppercase tracking-[0.16em] text-ink-muted";
+
+/** The title of a block in the drawing, where a section title would be too loud: the
+ *  columns of /about, the booking box on /contact. Mono capitals at 14 px. */
+export const BLOCK_TITLE = "font-mono text-sm uppercase tracking-[0.16em] text-ink-muted";
+
+/** A line of dates and reading times: data, so in the faintest ink. */
+export const META = "font-mono text-xs uppercase tracking-[0.14em] text-ink-faint";
+
+/** A tag: an article's topic, a tool in a build. The same small plate everywhere. */
+export const TAG = "border border-hairline bg-raised px-2 py-1 font-mono text-xs text-ink-muted";
+
+/**
  * The h1 of every page but the homepage, and but the 404, whose large numeral leads and
  * whose title is a second line under it.
  */

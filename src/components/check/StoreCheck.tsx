@@ -276,7 +276,7 @@ export function StoreCheck({ location, level = 2, className = "" }: StoreCheckPr
         <button
           type="button"
           onClick={reset}
-          className="mt-6 cursor-pointer font-mono text-xs text-ink-muted underline decoration-control underline-offset-4 transition-colors duration-200 hover:text-ink"
+          className="mt-6 cursor-pointer text-sm text-ink-muted underline decoration-control underline-offset-4 transition-colors duration-200 hover:text-ink"
         >
           {t("successAgain")}
         </button>
@@ -379,9 +379,8 @@ export function StoreCheck({ location, level = 2, className = "" }: StoreCheckPr
 
         {/* The body face at 16 px, not 14 px mono: mono is for data, and this is the
             label the visitor acts on, smaller than the text around it until now. Tried
-            on this button first, wherever the store check appears (both forms on the home
-            page, /services, the service pages, /work and /about), before the other
-            buttons follow. Where "Faire vérifier ma boutique gratuitement" takes two lines
+            on this button first; every main button now follows (the rule is in
+            ui/type.ts). Where "Faire vérifier ma boutique gratuitement" takes two lines
             (most phones, the service pages' column), they fit in the same 48 px, so the
             hero's form keeps its place in the first screen; only a third line, with large
             text settings, makes it taller. A plain button until the script runs: see the

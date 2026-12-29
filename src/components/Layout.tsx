@@ -20,7 +20,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <GridBackdrop />
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:bg-accent-fill focus:px-4 focus:py-2 focus:font-mono focus:text-sm focus:text-accent-on focus-visible:inset-ring-2 focus-visible:inset-ring-accent-on"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:bg-accent-fill focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-accent-on focus-visible:inset-ring-2 focus-visible:inset-ring-accent-on"
       >
         {t("skip")}
       </a>

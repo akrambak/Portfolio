@@ -7,7 +7,7 @@ import { enterLocale } from "@/i18n/server";
 import type { Locale } from "@/i18n/config";
 import { site, configured } from "@/config/site";
 import { getLead, recordEvent, type LeadReport } from "@/lib/leads";
-import { TITLE_PAGE } from "@/components/ui/type";
+import { EYEBROW, TITLE_PAGE } from "@/components/ui/type";
 import { ReportBeacon, QuoteButton } from "./ReportBeacon";
 
 export const dynamic = "force-dynamic";
@@ -66,7 +66,7 @@ export default async function ReportPage({ params, searchParams }: PageProps) {
       <ReportBeacon lead={lead} token={token} />
 
       <header className="mb-12">
-        <p className="mb-5 flex items-center gap-3 font-mono text-[0.68rem] uppercase tracking-[0.2em] text-ink-faint">
+        <p className={"mb-5 flex items-center gap-3 " + EYEBROW}>
           <span aria-hidden="true" className="h-2 w-2 bg-accent-2" />
           {t("eyebrow")}
         </p>
@@ -94,7 +94,7 @@ export default async function ReportPage({ params, searchParams }: PageProps) {
 
       {report.cves.length > 0 && (
         <section className="mb-12">
-          <h2 className="mb-5 font-mono text-[0.72rem] uppercase tracking-[0.18em] text-ink-faint">
+          <h2 className={"mb-5 " + EYEBROW}>
             {t("vulnTitle", { count: report.cve_count })}
           </h2>
           <ul className="space-y-px border border-hairline bg-hairline">
@@ -104,7 +104,7 @@ export default async function ReportPage({ params, searchParams }: PageProps) {
                   <span className="font-mono text-sm text-ink">{c.cve}</span>
                   {c.severity && (
                     <span
-                      className={`border px-2 py-0.5 font-mono text-[0.68rem] uppercase tracking-wide ${
+                      className={`border px-2 py-0.5 font-mono text-xs uppercase tracking-wide ${
                         SEVERITY_TONE[c.severity] ?? "text-ink-muted border-hairline"
                       }`}
                     >
@@ -112,10 +112,10 @@ export default async function ReportPage({ params, searchParams }: PageProps) {
                     </span>
                   )}
                   {typeof c.cvss === "number" && (
-                    <span className="font-mono text-[0.72rem] text-ink-faint">CVSS {c.cvss}</span>
+                    <span className="font-mono text-xs text-ink-faint">CVSS {c.cvss}</span>
                   )}
                   {c.kev && (
-                    <span className="border border-danger px-2 py-0.5 font-mono text-[0.64rem] uppercase tracking-wide text-danger">
+                    <span className="border border-danger px-2 py-0.5 font-mono text-xs uppercase tracking-wide text-danger">
                       {t("kev")}
                     </span>
                   )}
@@ -125,7 +125,7 @@ export default async function ReportPage({ params, searchParams }: PageProps) {
             ))}
           </ul>
           {report.cve_count > report.cves.length && (
-            <p className="mt-3 font-mono text-xs text-ink-faint">
+            <p className="mt-3 text-sm text-ink-muted">
               {t("andMore", { n: report.cve_count - report.cves.length })}
             </p>
           )}
@@ -147,7 +147,7 @@ export default async function ReportPage({ params, searchParams }: PageProps) {
             </li>
           ))}
         </ul>
-        <p className="mt-5 font-mono text-sm text-ink">{t("price", { price: report.price, platform: platformName })}</p>
+        <p className="mt-5 text-base font-medium text-ink">{t("price", { price: report.price, platform: platformName })}</p>
       </section>
 
       <section className="flex flex-col gap-4 border-t border-hairline pt-8 sm:flex-row sm:items-center">
@@ -158,7 +158,7 @@ export default async function ReportPage({ params, searchParams }: PageProps) {
             rel="noopener noreferrer"
             data-track="book_call"
             data-track-location="report"
-            className="inline-flex h-12 items-center justify-center rounded-[2px] bg-accent-fill px-6 font-mono text-sm tracking-tight text-accent-on transition-colors duration-200 hover:bg-ink hover:text-canvas focus-visible:inset-ring-2 focus-visible:inset-ring-accent-on selection:bg-accent-on selection:text-accent-fill"
+            className="inline-flex min-h-12 items-center justify-center rounded-[2px] bg-accent-fill px-6 py-1 text-center text-base font-medium leading-tight text-balance text-accent-on transition-colors duration-200 hover:bg-ink hover:text-canvas focus-visible:inset-ring-2 focus-visible:inset-ring-accent-on selection:bg-accent-on selection:text-accent-fill"
           >
             {t("bookCall")}
           </a>
@@ -167,14 +167,14 @@ export default async function ReportPage({ params, searchParams }: PageProps) {
           lead={lead}
           mailto={mailto}
           label={t("getQuote")}
-          className="inline-flex h-12 cursor-pointer items-center justify-center rounded-[2px] border border-control px-6 font-mono text-sm tracking-tight text-ink transition-colors duration-200 hover:border-accent hover:text-accent"
+          className="inline-flex min-h-12 cursor-pointer items-center justify-center rounded-[2px] border border-control px-6 py-1 text-center text-base font-medium leading-tight text-balance text-ink transition-colors duration-200 hover:border-accent hover:text-accent"
         />
       </section>
 
       <footer className="mt-14 border-t border-hairline pt-6 text-sm text-ink-faint">
         <p>{t("ps")}</p>
         <p className="mt-2">
-          <a href={`/px/u/${lead}`} className="underline decoration-control underline-offset-2 hover:text-ink-muted">
+          <a href={`/px/u/${lead}`} className="underline decoration-control underline-offset-4 hover:text-ink">
             {t("unsubscribe")}
           </a>
         </p>
@@ -186,8 +186,8 @@ export default async function ReportPage({ params, searchParams }: PageProps) {
 function Fact({ label, value, tone }: { label: string; value: string; tone?: "alert" }) {
   return (
     <div className="bg-surface p-5">
-      <p className="font-mono text-[0.64rem] uppercase tracking-[0.18em] text-ink-faint">{label}</p>
-      <p className={`mt-2 text-sm font-medium ${tone === "alert" ? "text-danger" : "text-ink"}`}>
+      <p className={EYEBROW}>{label}</p>
+      <p className={`mt-1.5 text-base font-medium leading-snug ${tone === "alert" ? "text-danger" : "text-ink"}`}>
         {value}
       </p>
     </div>

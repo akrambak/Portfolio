@@ -57,7 +57,7 @@ const LEGEND = "mb-3 " + LABEL_TEXT;
  */
 const CHIP =
   "relative inline-flex h-11 cursor-pointer select-none items-center rounded-[2px] px-4 " +
-  "font-mono text-xs tracking-tight transition-colors duration-200 " +
+  "text-sm font-medium transition-colors duration-200 " +
   "has-[:focus-visible]:rounded-none has-[:focus-visible]:outline has-[:focus-visible]:outline-2 " +
   "has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus " +
   "has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-60";

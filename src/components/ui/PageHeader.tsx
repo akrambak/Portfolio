@@ -1,5 +1,5 @@
 import { Rule } from "@/components/schematic/Rule";
-import { TITLE_PAGE } from "@/components/ui/type";
+import { EYEBROW, TITLE_PAGE } from "@/components/ui/type";
 
 interface PageHeaderProps {
   eyebrow?: string;
@@ -17,7 +17,7 @@ export function PageHeader({ eyebrow, title, lede }: PageHeaderProps) {
   return (
     <header className="mb-14">
       {eyebrow && (
-        <p className="mb-5 flex items-center gap-3 font-mono text-[0.68rem] uppercase tracking-[0.2em] text-ink-faint">
+        <p className={"mb-5 flex items-center gap-3 " + EYEBROW}>
           <span aria-hidden="true" className="h-2 w-2 bg-accent-2" />
           {eyebrow}
         </p>

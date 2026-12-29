@@ -2,7 +2,7 @@ import { useTranslations } from "next-intl";
 import { StoreCheck } from "@/components/check/StoreCheck";
 import { Rule } from "@/components/schematic/Rule";
 import { ArrowRight, CTALink } from "@/components/ui/CTALink";
-import { TITLE_SECTION } from "@/components/ui/type";
+import { EYEBROW, TITLE_SECTION } from "@/components/ui/type";
 import { configured, site } from "@/config/site";
 
 interface CheckSectionProps {
@@ -32,9 +32,7 @@ export function CheckSection({ location, id }: CheckSectionProps) {
       {/* Source order is the phone's order: why, the form, then the other ways. */}
       <div className="grid grid-cols-1 gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,25rem)] lg:grid-rows-[auto_1fr]">
         <div className="lg:col-start-1 lg:row-start-1">
-          <p className="mb-4 font-mono text-[0.68rem] uppercase tracking-[0.18em] text-ink-faint">
-            {t("eyebrow")}
-          </p>
+          <p className={"mb-4 " + EYEBROW}>{t("eyebrow")}</p>
           <h2 className={TITLE_SECTION + " max-w-[18ch] text-ink"}>{t("title")}</h2>
           <p className="mt-4 max-w-[52ch] text-base leading-relaxed text-ink-muted">{t("body")}</p>
         </div>
@@ -89,7 +87,7 @@ export function CheckSection({ location, id }: CheckSectionProps) {
           <dl className="mt-6 flex flex-wrap gap-x-10 gap-y-4 text-sm">
             {site.phone && (
               <div>
-                <dt className="text-ink-faint">{t("phone")}</dt>
+                <dt className={EYEBROW}>{t("phone")}</dt>
                 <dd className="mt-1">
                   <a
                     href={`tel:${site.phone.href}`}
@@ -103,7 +101,7 @@ export function CheckSection({ location, id }: CheckSectionProps) {
             )}
             {configured(site.email) && (
               <div>
-                <dt className="text-ink-faint">{t("email")}</dt>
+                <dt className={EYEBROW}>{t("email")}</dt>
                 <dd className="mt-1">
                   <a
                     href={`mailto:${site.email}`}

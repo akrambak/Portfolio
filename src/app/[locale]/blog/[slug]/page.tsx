@@ -12,7 +12,17 @@ import { blogPosting, breadcrumbs } from "@/lib/seo/schema";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ScrollProgress } from "@/components/motion/ScrollProgress";
 import { ArrowRight, CTALink } from "@/components/ui/CTALink";
-import { TITLE_PAGE } from "@/components/ui/type";
+import { META, TAG, TITLE_PAGE } from "@/components/ui/type";
+
+/**
+ * An item of the article's date line, and the dot it carries in its left padding. The line
+ * is pulled left by that padding and clipped sideways, so the first item's dot, and the dot
+ * of any item that starts a new line on a phone, fall outside it: no dot hangs at either end
+ * of a line, whatever the length of the date. Sideways only: clipped top and bottom too, it
+ * cut the accent off É in the taller fallback face shown while Plex Mono loads.
+ */
+const META_ITEM = "relative pl-8";
+const META_DOT = "absolute left-0 w-8 text-center text-ink-faint";
 
 type BlogPostPageProps = {
   params: Promise<{ locale: Locale; slug: string }>;
@@ -83,7 +93,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         <header className="mb-12">
           <Link
             href="/blog"
-            className="mb-8 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-ink-faint transition-colors duration-200 hover:text-ink"
+            className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-ink-muted transition-colors duration-200 hover:text-ink"
           >
             <span aria-hidden="true">←</span>
             {t("blogPage.backToAll")}
@@ -93,18 +103,26 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             {title}
           </h1>
 
-          <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-xs uppercase tracking-[0.12em] text-ink-faint">
-            <time dateTime={date}>{formatDate(date, locale)}</time>
-            <span aria-hidden="true">·</span>
-            <span>{t("writingSection.readingTime", { minutes: readingMinutes })}</span>
-            {category && (
-              <span
-                lang={POST_LANG}
-                className="rounded-[2px] border border-hairline px-2.5 py-1 normal-case tracking-normal text-accent"
-              >
-                {category}
+          <div className={"mt-6 overflow-x-clip " + META}>
+            <div className="-ml-8 flex flex-wrap gap-y-2">
+              <span className={META_ITEM}>
+                <span aria-hidden="true" className={META_DOT}>·</span>
+                <time dateTime={date}>{formatDate(date, locale)}</time>
               </span>
-            )}
+              <span className={META_ITEM}>
+                <span aria-hidden="true" className={META_DOT}>·</span>
+                {t("writingSection.readingTime", { minutes: readingMinutes })}
+              </span>
+              {category && (
+                <span
+                  lang={POST_LANG}
+                  className={META_ITEM + " normal-case tracking-normal text-accent-2"}
+                >
+                  <span aria-hidden="true" className={META_DOT}>·</span>
+                  {category}
+                </span>
+              )}
+            </div>
           </div>
 
           {tags && tags.length > 0 && (
@@ -112,7 +130,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               {tags.map((tag) => (
                 <li
                   key={tag}
-                  className="rounded-[2px] bg-raised px-2 py-1 font-mono text-[0.68rem] text-ink-muted"
+                  className={TAG}
                 >
                   {tag}
                 </li>

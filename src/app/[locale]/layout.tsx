@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { Space_Grotesk, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
 import "../globals.css";
 import Layout from "@/components/Layout";
 import { ThemeProvider } from "@/components/ThemeProvider";
@@ -18,29 +17,7 @@ import { ConsentBanner } from "@/components/consent/ConsentBanner";
 import { InPageLinkHistory } from "@/components/InPageLinkHistory";
 import { CONSENT_BOOTSTRAP } from "@/lib/consent";
 import { GTM_ID } from "@/lib/analytics/config";
-
-/** Display — headings and the wordmark. */
-const grotesk = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-grotesk",
-  display: "swap",
-});
-
-/** Long-form body: ledes and .prose. */
-const plexSans = IBM_Plex_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-plex",
-  display: "swap",
-});
-
-/** Annotations, labels, data, navigation — the drafting hand. */
-const plexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-plex-mono",
-  display: "swap",
-});
+import { FONT_STYLE, FONT_VARIABLES } from "@/lib/fonts";
 
 type LayoutProps = Readonly<{
   children: React.ReactNode;
@@ -97,7 +74,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
   const t = await getTranslations("meta");
 
   return (
-    <html lang={locale} suppressHydrationWarning>
+    <html lang={locale} className={FONT_VARIABLES} style={FONT_STYLE} suppressHydrationWarning>
       <head>
         {/*
           Consent Mode defaults. A plain inline <script>, not next/script: it has to run
@@ -117,9 +94,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
         </Script>
         {/* End Google Tag Manager */}
       </head>
-      <body
-        className={`${grotesk.variable} ${plexSans.variable} ${plexMono.variable} antialiased`}
-      >
+      <body className="antialiased">
         {/* Google Tag Manager (noscript) */}
         <noscript><iframe src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
         height="0" width="0" style={{display:'none',visibility:'hidden'}}></iframe></noscript>

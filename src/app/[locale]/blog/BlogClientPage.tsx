@@ -76,7 +76,7 @@ export default function BlogClientPage({ allPosts }: BlogClientPageProps) {
             onClick={() => setSelectedTag(null)}
             aria-pressed={selectedTag === null}
             className={
-              "relative flex h-9 cursor-pointer items-center rounded-[2px] px-3.5 font-mono text-xs tracking-tight transition-colors duration-200 " +
+              "relative flex h-9 cursor-pointer items-center rounded-[2px] px-3.5 text-sm font-medium transition-colors duration-200 " +
               (selectedTag === null
                 ? "text-accent-on focus-visible:inset-ring-2 focus-visible:inset-ring-accent-on selection:bg-accent-on selection:text-accent-fill"
                 : "border border-control text-ink-muted hover:border-ink hover:text-ink")
@@ -105,7 +105,7 @@ export default function BlogClientPage({ allPosts }: BlogClientPageProps) {
                 aria-pressed={active}
                 lang={POST_LANG}
                 className={
-                  "relative flex h-9 cursor-pointer items-center rounded-[2px] px-3.5 font-mono text-xs tracking-tight transition-colors duration-200 " +
+                  "relative flex h-9 cursor-pointer items-center rounded-[2px] px-3.5 text-sm font-medium transition-colors duration-200 " +
                   (active
                     ? "text-accent-on focus-visible:inset-ring-2 focus-visible:inset-ring-accent-on selection:bg-accent-on selection:text-accent-fill"
                     : "border border-control text-ink-muted hover:border-ink hover:text-ink")

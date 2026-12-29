@@ -26,7 +26,7 @@ export default function Footer() {
       <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8">
         <div className="flex flex-col gap-10 sm:flex-row sm:items-start sm:justify-between">
           <div className="max-w-sm">
-            <p className="font-mono text-sm font-semibold text-ink">
+            <p className="font-mono text-sm font-medium text-ink">
               <span className="text-emphasis">/</span> {site.name}
             </p>
             <p className="mt-3 text-sm leading-relaxed text-ink-muted">
@@ -57,7 +57,7 @@ export default function Footer() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="flex min-h-11 items-center font-mono text-sm text-ink-muted transition-colors duration-200 hover:text-ink"
+                className="flex min-h-11 items-center text-sm text-ink-muted transition-colors duration-200 hover:text-ink"
               >
                 {t(`navigation.${link.key}`)}
               </Link>
@@ -67,12 +67,12 @@ export default function Footer() {
 
         <div className="mt-12 flex flex-col-reverse items-center gap-6 border-t border-hairline pt-6 sm:flex-row sm:justify-between">
           <div className="flex flex-col items-center gap-1 sm:flex-row sm:gap-5">
-            <p className="font-mono text-xs text-ink-faint">
+            <p className="text-sm text-ink-faint">
               © {new Date().getFullYear()} {site.name}. {t("footer.copyright")}
             </p>
             <Link
               href="/privacy"
-              className="flex min-h-11 items-center font-mono text-xs text-ink-faint transition-colors duration-200 hover:text-ink"
+              className="flex min-h-11 items-center text-sm text-ink-faint transition-colors duration-200 hover:text-ink"
             >
               {t("footer.privacy")}
             </Link>

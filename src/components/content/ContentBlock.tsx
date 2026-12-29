@@ -1,5 +1,6 @@
 import { renderText } from "@/components/content/renderText";
 import type { ServiceBlock } from "@/content/services";
+import { EYEBROW } from "@/components/ui/type";
 
 /**
  * One block of a long-form page: the service pages and the privacy policies. Meant to
@@ -24,23 +25,40 @@ export function ContentBlock({ block }: { block: ServiceBlock }) {
 
     case "steps":
       return (
-        <ol className="not-prose my-8 ml-3">
-          {block.items.map((item, index) => (
-            <li key={item.title} className="relative border-l border-hairline-strong pb-7 pl-7 last:pb-0">
-              <span
-                aria-hidden="true"
-                className="absolute -left-3 top-0 flex h-6 w-6 items-center justify-center border border-accent bg-surface font-mono text-[0.7rem] text-accent"
-              >
-                {index + 1}
-              </span>
-              <h3 className="font-display text-lg font-medium leading-6 tracking-tight text-ink">
-                {item.title}
-              </h3>
-              <p className="mt-1.5 max-w-[60ch] text-base leading-relaxed text-ink-muted">
-                {renderText(item.body)}
-              </p>
-            </li>
-          ))}
+        // The boxes reach 13.5 px left of the line, and the 14 px margin takes that in, so
+        // they start on the text column like the home page's.
+        <ol className="not-prose my-8 ml-3.5">
+          {block.items.map((item, index) => {
+            const last = index === block.items.length - 1;
+            return (
+              // Drawn like the steps of the home page (HowItWorks): one line in the emphasis
+              // colour from box to box, boxed numerals in the redline. The line is a border
+              // drawn only between two boxes, so in forced colours it stays and still ends at
+              // the last box. The list shows no markers, so each title says its number to
+              // screen readers.
+              <li key={item.title} className="relative pb-7 pl-7 last:pb-0">
+                <span
+                  aria-hidden="true"
+                  className="absolute -left-[calc(0.875rem-0.5px)] top-0 flex h-7 w-7 items-center justify-center border border-emphasis bg-surface font-mono text-sm text-accent-2"
+                >
+                  {index + 1}
+                </span>
+                {!last && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute bottom-0 left-0 top-7 w-0 border-l border-emphasis"
+                  />
+                )}
+                <h3 className="pt-0.5 font-display text-lg font-medium leading-6 tracking-tight text-ink">
+                  <span className="sr-only">{index + 1}. </span>
+                  {item.title}
+                </h3>
+                <p className="mt-1.5 max-w-[60ch] text-base leading-relaxed text-ink-muted">
+                  {renderText(item.body)}
+                </p>
+              </li>
+            );
+          })}
         </ol>
       );
 
@@ -65,7 +83,7 @@ export function ContentBlock({ block }: { block: ServiceBlock }) {
               <p
                 aria-hidden="true"
                 className={
-                  "font-mono text-[0.68rem] tracking-[0.12em] " +
+                  "font-mono text-xs tracking-[0.12em] " +
                   (item.person ? "text-accent-2" : "text-ink-faint")
                 }
               >
@@ -100,7 +118,7 @@ function DataTable({ head, rows }: { head: string[]; rows: string[][] }) {
                 key={cell}
                 role="columnheader"
                 scope="col"
-                className="border-b border-hairline px-4 py-3 font-mono text-[0.68rem] font-normal uppercase tracking-[0.12em] text-ink-faint"
+                className={"border-b border-hairline px-4 py-3 font-normal " + EYEBROW}
               >
                 {cell}
               </th>
@@ -126,7 +144,7 @@ function DataTable({ head, rows }: { head: string[]; rows: string[][] }) {
                   }
                 >
                   {index > 0 && (
-                    <span className="block font-mono text-[0.68rem] uppercase tracking-[0.12em] text-ink-faint md:hidden">
+                    <span className={"block md:hidden " + EYEBROW}>
                       {head[index]}
                     </span>
                   )}
