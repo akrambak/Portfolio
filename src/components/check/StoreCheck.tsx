@@ -3,16 +3,16 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { useLocale, useTranslations } from "next-intl";
-import { EMAIL, FIELD, LABEL, errorKey } from "@/components/contact/fields";
+import { EMAIL, FIELD, LABEL, errorKey, valuesMayBeRestored } from "@/components/contact/fields";
 import { FieldError } from "@/components/contact/FieldError";
 import { CornerBrackets } from "@/components/schematic/CornerBrackets";
 import { Rule } from "@/components/schematic/Rule";
-import { ARROW_NUDGE, ArrowRight, CTALink } from "@/components/ui/CTALink";
+import { ArrowRight, CTALink } from "@/components/ui/CTALink";
 import { configured, site } from "@/config/site";
 import { Link } from "@/i18n/navigation";
 import { newEventId, sha256Email, track } from "@/lib/analytics/events";
 import { leadValue } from "@/lib/analytics/leadValue";
-import { storeDomain } from "@/lib/enquiry";
+import { FIELD_LIMITS, storeDomain } from "@/lib/enquiry";
 import { dist, drawVariants, dur, ease } from "@/lib/motion";
 
 type Status = "idle" | "submitting" | "success" | "error";
@@ -21,6 +21,24 @@ type Status = "idle" | "submitting" | "success" | "error";
 const STORE = /^[^\s.@]+(\.[^\s.@]+)+(:\d+)?$/;
 
 const GET = ["version", "missing", "first"] as const;
+
+/**
+ * The submit label with its arrow after the last word, never on a line of its own. As a
+ * flex item beside the label, the arrow sat at the button's edge, 45 to 65 px from a
+ * label on two lines.
+ */
+function LabelWithArrow({ label }: { label: string }) {
+  const cut = label.lastIndexOf(" ") + 1;
+  return (
+    <span>
+      {label.slice(0, cut)}
+      <span className="whitespace-nowrap">
+        {label.slice(cut)}
+        <ArrowRight className="ml-2 inline-block align-middle" />
+      </span>
+    </span>
+  );
+}
 
 interface StoreCheckProps {
   /** Which copy of the form this is, e.g. "hero" or "service_gpsr". Analytics only. */
@@ -56,13 +74,33 @@ export function StoreCheck({ location, level = 2, className = "" }: StoreCheckPr
   // instead of being left on a button that no longer exists.
   const refocus = useRef(false);
 
-  // `company` is the honeypot, see the hidden field below.
-  const [values, setValues] = useState({ store: "", email: "", company: "" });
+  // `leave_empty` is the spam trap, see the hidden field below.
+  const [values, setValues] = useState({ store: "", email: "", leave_empty: "" });
   const [errors, setErrors] = useState<{ store?: string; email?: string }>({});
   const [status, setStatus] = useState<Status>("idle");
   const [failure, setFailure] = useState<string | null>(null);
   const [hydrated, setHydrated] = useState(false);
-  useEffect(() => setHydrated(true), []);
+  useEffect(() => {
+    // What was typed before the script started is in the fields but not in the state,
+    // and the render that follows would wipe it: take it over first. That typing began
+    // the form, which the focus before the script could not report. Values the browser
+    // put back on a reload or Back are kept too, but not reported as a new start. `location`
+    // is listed because form_start reads it: it never changes on a mounted form, as a
+    // navigation remounts the page. Run again in development (an edit, or Strict Mode
+    // after a navigation), the effect reads the fields again, and `started` keeps
+    // form_start to one.
+    const form = formRef.current;
+    if (!form) return;
+    const typed = (name: string) => (form.elements.namedItem(name) as HTMLInputElement | null)?.value ?? "";
+    const kept = { store: typed("store"), email: typed("email"), leave_empty: typed("leave_empty") };
+    setValues(kept);
+    setHydrated(true);
+    const wrote = Boolean(kept.store.trim() || kept.email.trim()) && !valuesMayBeRestored();
+    if (!started.current && (wrote || form.contains(document.activeElement))) {
+      started.current = true;
+      track("form_start", { lead_route: "check", form_location: location });
+    }
+  }, [location]);
 
   useEffect(() => {
     if (status === "success") successRef.current?.focus();
@@ -149,8 +187,10 @@ export function StoreCheck({ location, level = 2, className = "" }: StoreCheckPr
       }
 
       setStatus("success");
-      // The API answers a tripped honeypot with a 200 too; a bot is not a lead.
-      if (!values.company.trim()) reportLead(eventId, values.email);
+      // With the trap filled, the server marks the message as possible spam, or drops it
+      // with its e-mail kept in the log; either way it is not counted as a lead, here or
+      // in the server's Conversions API call.
+      if (!values.leave_empty.trim()) reportLead(eventId, values.email);
     } catch {
       // fetch rejects only when the request never got an answer.
       track("form_error", {
@@ -305,6 +345,7 @@ export function StoreCheck({ location, level = 2, className = "" }: StoreCheckPr
             spellCheck={false}
             placeholder={t("storePlaceholder")}
             enterKeyHint="next"
+            maxLength={FIELD_LIMITS.store}
             value={values.store}
             onChange={handleChange}
             onKeyDown={handleStoreKey}
@@ -327,6 +368,7 @@ export function StoreCheck({ location, level = 2, className = "" }: StoreCheckPr
             inputMode="email"
             autoComplete="email"
             enterKeyHint="send"
+            maxLength={FIELD_LIMITS.email}
             value={values.email}
             onChange={handleChange}
             disabled={submitting}
@@ -337,17 +379,18 @@ export function StoreCheck({ location, level = 2, className = "" }: StoreCheckPr
           {errors.email && <FieldError id={`${uid}-email-error`}>{errors.email}</FieldError>}
         </div>
 
-        {/* Honeypot, as in ContactRouter: off-screen, unreachable by keyboard, and any
-            value in it means a bot. Never add a real field under this name. */}
+        {/* Spam trap, as in ContactRouter: off-screen, unreachable by keyboard, under a
+            name and a label no address book holds. Never add a real field named
+            leave_empty or company: the API reads both as the trap. */}
         <div aria-hidden="true" className="absolute left-[-9999px] h-0 w-0 overflow-hidden">
-          <label htmlFor={`${uid}-company`}>Company</label>
+          <label htmlFor={`${uid}-leave_empty`}>{tErrors("trapLabel")}</label>
           <input
-            id={`${uid}-company`}
-            name="company"
+            id={`${uid}-leave_empty`}
+            name="leave_empty"
             type="text"
             tabIndex={-1}
             autoComplete="off"
-            value={values.company}
+            value={values.leave_empty}
             onChange={handleChange}
           />
         </div>
@@ -356,20 +399,22 @@ export function StoreCheck({ location, level = 2, className = "" }: StoreCheckPr
             label the visitor acts on, smaller than the text around it until now. Tried
             on this button first, wherever the store check appears (both forms on the home
             page, /services, the service pages, /work and /about), before the other
-            buttons follow. */}
+            buttons follow. Where "Faire vérifier ma boutique gratuitement" takes two lines
+            (most phones, the service pages' column), they fit in the same 48 px, so the
+            hero's form keeps its place in the first screen; only a third line, with large
+            text settings, makes it taller. A plain button until the script runs: see the
+            `hydrated` flag in ContactRouter. */}
         <button
-          type="submit"
+          type={hydrated ? "submit" : "button"}
           disabled={submitting || !hydrated}
           className={
-            "inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-[2px] bg-accent-fill px-3 font-sans text-base font-medium text-accent-on transition-colors duration-200 hover:bg-ink hover:text-canvas focus-visible:inset-ring-2 focus-visible:inset-ring-accent-on selection:bg-accent-on selection:text-accent-fill " +
-            ARROW_NUDGE +
+            "inline-flex min-h-12 w-full cursor-pointer items-center justify-center rounded-[2px] bg-accent-fill px-3 py-1 text-center font-sans text-base font-medium leading-tight text-balance text-accent-on transition-colors duration-200 hover:bg-ink hover:text-canvas focus-visible:inset-ring-2 focus-visible:inset-ring-accent-on selection:bg-accent-on selection:text-accent-fill [&_svg]:transition-transform [&_svg]:duration-200 hover:[&_svg]:translate-x-0.5" +
             // Sending, the label stays readable (6.24:1, 5.53:1 in dark): at 60% it fell
             // to 3.56:1, just when the visitor checks that something is happening.
             (submitting ? " cursor-wait opacity-80" : "")
           }
         >
-          {submitting ? t("sending") : t("submit")}
-          {!submitting && <ArrowRight />}
+          {submitting ? t("sending") : <LabelWithArrow label={t("submit")} />}
         </button>
 
         {/* The card's introduction, on a phone: see the title above. */}

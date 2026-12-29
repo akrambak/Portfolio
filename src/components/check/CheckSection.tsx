@@ -10,7 +10,8 @@ interface CheckSectionProps {
   location: string;
   /**
    * Anchor, placed on the form. `check` only where no form is higher up, since the header
-   * button leads to `#check`; on the home page the hero's form has it.
+   * button leads to `#check` (on the home page, to whichever of `check` and `check-end`
+   * is nearer); on the home page the hero's form has it.
    */
   id?: string;
 }

@@ -4,6 +4,7 @@ import type { Locale } from "@/i18n/config";
 import { LegalDocument } from "@/components/legal/LegalDocument";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { COPILOT_PRIVACY, COPILOT_PRIVACY_UPDATED } from "@/content/copilotPrivacy";
+import { finishAll } from "@/i18n/copy";
 
 type PageProps = { params: Promise<{ locale: Locale }> };
 
@@ -11,7 +12,7 @@ type PageProps = { params: Promise<{ locale: Locale }> };
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale } = await params;
   enterLocale(locale);
-  const content = COPILOT_PRIVACY[locale];
+  const content = finishAll(locale, COPILOT_PRIVACY[locale]);
   return pageMetadata({
     locale,
     path: "/privacy/social-media-copilot",
@@ -27,7 +28,7 @@ export default async function CopilotPrivacyPage({ params }: PageProps) {
   return (
     <LegalDocument
       locale={locale}
-      content={COPILOT_PRIVACY[locale]}
+      content={finishAll(locale, COPILOT_PRIVACY[locale])}
       updated={COPILOT_PRIVACY_UPDATED}
     />
   );

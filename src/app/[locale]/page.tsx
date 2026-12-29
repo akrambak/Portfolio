@@ -23,7 +23,11 @@ const SECTION = "mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20";
 /** The two that mention PrestaShop, and the one about a store down at the worst moment. */
 const REVIEWS = ["rare-gem", "syana", "outage"];
 
-/** The closing form's anchor. Not `check`: the hero's form has that one, for the header button. */
+/**
+ * The closing form's anchor. Not `check`: the hero's form has that one. The header button
+ * leads to whichever of the two is nearer, so Navbar's FORM_ANCHORS lists this name too:
+ * rename both together.
+ */
 const CLOSING_FORM = "check-end";
 
 type PageProps = { params: Promise<{ locale: Locale }> };

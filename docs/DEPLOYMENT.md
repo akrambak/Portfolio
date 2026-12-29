@@ -273,7 +273,7 @@ curl -sS -X POST http://127.0.0.1:3100/api/contact \
 
 > `mailq` shows anything Postfix accepted but has not yet delivered; `/var/log/mail.log` shows what happened after. "Accepted" and "arrived" are not the same thing.
 
-The route rate-limits to 5 submissions per IP per 10 minutes, held in process memory. That is correct only because PM2 runs a single fork (`exec_mode: "fork"`, `instances: 1`); clustering the app would silently make the limit per worker.
+The route rate-limits to 5 submissions per IP per 10 minutes, held in process memory. That is correct only because PM2 runs a single fork (`exec_mode: "fork"`, `instances: 1`); clustering the app would silently make the limit per worker. A submission with the hidden trap field filled skips that limit: at most five of them are mailed in any 24 hours, from all senders together, with "[Possible spam]" in the subject. That count is in process memory too, so it has the same single-fork caveat, and every restart, deploys included, resets it.
 
 ## Lead engagement tracking (`/px` + `/r`)
 

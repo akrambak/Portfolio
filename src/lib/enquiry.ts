@@ -163,3 +163,27 @@ export function storeDomain(input: string): string {
 export function isRoute(value: unknown): value is EnquiryRoute {
   return typeof value === "string" && (ROUTES as readonly string[]).includes(value);
 }
+
+/**
+ * The longest value the route accepts per field, once trimmed: generous enough for a real
+ * enquiry, small enough to bound what goes to the MTA. The forms never send what the route
+ * refuses, because a refused payload is gone, and with the spam trap filled it would be
+ * dropped without a word to the visitor. The short fields use these numbers as maxLength.
+ * The message is checked on sending instead, because maxLength would cut a long paste
+ * without a word: there the text stays in the box, with an error giving both lengths.
+ */
+export const FIELD_LIMITS = {
+  name: 100,
+  email: 254,
+  subject: 200,
+  message: 5000,
+  store: 300,
+  page: 200,
+} as const;
+
+/**
+ * The control characters a message loses on the way in; line breaks and tabs stay. The
+ * route removes them before it measures the text, and the contact form does the same
+ * before it counts and sends it, so the two agree on its length.
+ */
+export const CONTROL_CHARS_KEEP_BREAKS = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g;
