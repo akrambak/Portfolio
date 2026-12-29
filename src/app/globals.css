@@ -30,16 +30,16 @@
 
   --ink: #14213d;             /* 15.2:1 on paper */
   --ink-muted: #4a5468;       /* 7.6:1  */
-  /* Meta text only, never body: dates, notes, eyebrows. 5.71:1 on the paper and 5.32:1 on
-     the raised tone. It was #6b7280, which fell to 4.47:1 on the band and 4.32:1 on the
-     raised tone, under the 4.5:1 that text needs. */
+  /* Meta text only, never body: dates and notes; eyebrows take the muted ink. 5.71:1 on
+     the paper and 5.32:1 on the raised tone. It was #6b7280, which fell to 4.47:1 on the
+     band and 4.32:1 on the raised tone, under the 4.5:1 that text needs. */
   --ink-faint: #5b6475;
 
   --accent: #1b3a6b;          /* blueprint: 10.1:1, safe as text */
   /* Words and rules that are emphasised but cannot be pressed: the headline's accent
-     phrase, the rules over the steps, the ticks beside the closing promises, the footer
-     mark. Navy by day, where it sits close to
-     the ink. The ink by night, where the pale accent would look like a link. */
+     phrase, the line and boxes of the steps, the ticks beside the closing promises, the
+     footer mark. Navy by day, where it sits close to the ink. The ink by night, where the
+     pale accent would look like a link. */
   --emphasis: var(--accent);
   --accent-fill: #1b3a6b;     /* filled, white foreground: 10.1:1 */
   --accent-on: #ffffff;
@@ -67,9 +67,9 @@
   --grid-minor: rgb(20 33 61 / 0.045);
   --grid-major: rgb(20 33 61 / 0.08);
 
-  /* Kept outside @theme: `@theme inline` inlines values into utilities and
-     emits no custom property, so a raw-CSS var() reference to one resolves to
-     nothing and silently invalidates the whole declaration. */
+  /* Kept outside @theme, as plain custom properties that are always written out: raw
+     CSS refers to them directly, without depending on when Tailwind writes a theme
+     variable to :root (only once something uses it). */
   --ease-out-quart: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -441,15 +441,30 @@ html:has([data-consent-banner="live"]) > body {
 }
 
 /* Underlined in the control colour like every other text link: 3.82:1 on the paper and
-   4.72:1 at night, where the accent at 40% gave 2.17:1 and 2.35:1. */
+   4.72:1 at night, where the accent at 40% gave 2.17:1 and 2.35:1. Regular weight and a
+   4 px offset like them too: the typography plugin sets its links at 500. */
 .prose :where(a) {
+  font-weight: inherit;
   text-decoration-color: var(--control);
-  text-underline-offset: 3px;
+  text-underline-offset: 4px;
   transition: text-decoration-color 200ms var(--ease-standard);
 }
 
 .prose :where(a):hover {
   text-decoration-color: var(--accent);
+}
+
+/* Code in the site's mono like every other piece of data, with real monospace fonts
+   behind Plex Mono (--font-code, from src/lib/fonts.ts), so the signs its served files
+   lack (▶ ▼ ← →) keep to a diagram's columns. The language- selectors beat the Prism
+   theme's Consolas rule, which outranks :where(); the pre one is for a highlighter that
+   marks the block too. No ligatures: Cascadia Code, one of those fallbacks, would
+   otherwise join -> and != while Plex Mono loads. */
+.prose :where(code, pre, kbd, samp),
+.prose code[class*="language-"],
+.prose pre[class*="language-"] {
+  font-family: var(--font-code);
+  font-variant-ligatures: none;
 }
 
 .prose :where(blockquote) {

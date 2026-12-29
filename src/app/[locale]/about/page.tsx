@@ -11,12 +11,13 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/Reveal";
 import { QuietLink } from "@/components/ui/CTALink";
+import { BLOCK_TITLE, EYEBROW } from "@/components/ui/type";
 
 const STORY = ["story1", "story2", "story3"] as const;
 const SKILLS = ["prestashop", "magento", "ai", "backend", "frontend", "mobile"] as const;
 const HIGHLIGHTS = ["languages", "place", "reply"] as const;
 
-const H2 = "mb-6 font-mono text-sm uppercase tracking-[0.16em] text-ink-faint";
+const H2 = "mb-6 " + BLOCK_TITLE;
 
 type PageProps = { params: Promise<{ locale: Locale }> };
 
@@ -100,10 +101,11 @@ export default async function AboutPage({ params }: PageProps) {
             <dl className="space-y-4">
               {HIGHLIGHTS.map((key) => (
                 <div key={key}>
-                  <dt className="font-mono text-xs uppercase tracking-[0.14em] text-accent">
+                  {/* Labels muted, answers in the ink, as on the contact page's card. */}
+                  <dt className={EYEBROW}>
                     {t(`aboutPage.highlights.${key}.label`)}
                   </dt>
-                  <dd className="mt-1.5 text-base leading-relaxed text-ink-muted">
+                  <dd className="mt-1.5 text-base leading-relaxed text-ink">
                     {t(`aboutPage.highlights.${key}.value`)}
                   </dd>
                 </div>

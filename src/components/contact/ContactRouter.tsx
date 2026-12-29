@@ -8,6 +8,7 @@ import { CornerBrackets } from "@/components/schematic/CornerBrackets";
 import { FigureLabel } from "@/components/schematic/FigureLabel";
 import { Rule } from "@/components/schematic/Rule";
 import { ARROW_NUDGE, ArrowRight } from "@/components/ui/CTALink";
+import { EYEBROW } from "@/components/ui/type";
 import { Link } from "@/i18n/navigation";
 import { ChoiceGroup } from "@/components/contact/ChoiceGroup";
 import {
@@ -442,12 +443,12 @@ export function ContactRouter({
     <div>
       {/* ------------------------------------------------------------ band A: route */}
       {/*
-        Hidden from AT: the caption repeats the fieldset's own legend word for word, and
-        FIG. nn is a drafting annotation with nothing to say out loud. Sighted visitors
-        see the question once; screen readers hear it once, from the legend.
+        FIG. 01 alone: a drafting annotation with nothing to say out loud. The question
+        is the fieldset's legend, shown like every other question in the form, so it is
+        seen once and heard once.
       */}
       <div aria-hidden="true">
-        <FigureLabel n={1}>{t("contactPage.routeLabel")}</FigureLabel>
+        <FigureLabel n={1} />
       </div>
       <div ref={tilesRef} className="mt-5">
         <RouteTiles
@@ -513,7 +514,7 @@ export function ContactRouter({
               <h2
                 ref={successRef}
                 tabIndex={-1}
-                className="mt-5 font-display text-xl tracking-[-0.02em] text-ink focus-visible:outline-none"
+                className="mt-5 font-display text-xl font-medium tracking-[-0.02em] text-ink focus-visible:outline-none"
               >
                 {t("contactSection.successTitle")}
               </h2>
@@ -526,7 +527,7 @@ export function ContactRouter({
               <button
                 type="button"
                 onClick={reset}
-                className="inline-flex h-11 cursor-pointer items-center rounded-[2px] border border-control px-5 font-mono text-xs tracking-tight text-ink transition-colors duration-200 hover:border-accent hover:text-accent"
+                className="inline-flex h-11 cursor-pointer items-center rounded-[2px] border border-control px-5 text-sm font-medium text-ink transition-colors duration-200 hover:border-accent hover:text-accent"
               >
                 {t("contactSection.successAgain")}
               </button>
@@ -564,7 +565,7 @@ export function ContactRouter({
                   <span className="absolute left-0 top-0 h-2 w-px bg-hairline-strong" />
                   <span className="absolute right-0 top-0 h-2 w-px bg-hairline-strong" />
                 </span>
-                <span className="shrink-0 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-ink-faint">
+                <span className={"shrink-0 " + EYEBROW}>
                   {t("contactPage.progress", { done, total })}
                 </span>
               </div>
@@ -728,7 +729,7 @@ export function ContactRouter({
                   type={hydrated ? "submit" : "button"}
                   disabled={submitting || !hydrated}
                   className={
-                    "inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-[2px] bg-accent-fill px-6 font-mono text-sm tracking-tight text-accent-on transition-colors duration-200 hover:bg-ink hover:text-canvas focus-visible:inset-ring-2 focus-visible:inset-ring-accent-on selection:bg-accent-on selection:text-accent-fill sm:w-auto " +
+                    "inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-[2px] bg-accent-fill px-6 text-base font-medium leading-tight text-accent-on transition-colors duration-200 hover:bg-ink hover:text-canvas focus-visible:inset-ring-2 focus-visible:inset-ring-accent-on selection:bg-accent-on selection:text-accent-fill sm:w-auto " +
                     ARROW_NUDGE +
                     // Only the in-flight state is dressed as disabled. The pre-hydration
                     // window is a few frames and dimming the button through it would put a

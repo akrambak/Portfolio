@@ -3,6 +3,7 @@ import type { WorkItem } from "@/content/work";
 import { PlateHover } from "@/components/PlateHover";
 import { SchematicPlate } from "@/components/schematic/SchematicPlate";
 import { ArrowRight } from "@/components/ui/CTALink";
+import { TAG } from "@/components/ui/type";
 
 interface WorkCardProps {
   item: WorkItem;
@@ -35,14 +36,14 @@ export function WorkCard({ item, title, tagline, linkLabel }: WorkCardProps) {
             {item.stack.map((tech) => (
               <li
                 key={tech}
-                className="border border-hairline bg-raised px-2 py-1 font-mono text-[0.66rem] text-ink-muted"
+                className={TAG}
               >
                 {tech}
               </li>
             ))}
           </ul>
 
-          <p className="mt-4 flex items-center gap-2 font-mono text-xs text-accent">
+          <p className="mt-4 flex items-center gap-2 text-base text-accent underline decoration-control underline-offset-4">
             {linkLabel}
             <ArrowRight className="transition-transform duration-200 group-hover:translate-x-0.5" />
           </p>

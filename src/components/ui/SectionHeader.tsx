@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { Reveal } from "@/components/motion/Reveal";
 import { Rule } from "@/components/schematic/Rule";
 import { FigureLabel } from "@/components/schematic/FigureLabel";
-import { TITLE_SECTION } from "@/components/ui/type";
+import { EYEBROW, TITLE_SECTION } from "@/components/ui/type";
 
 interface SectionHeaderProps {
   eyebrow?: string;
@@ -33,9 +33,7 @@ export function SectionHeader({
             </FigureLabel>
           ) : (
             eyebrow && (
-              <p className="mb-4 font-mono text-[0.68rem] uppercase tracking-[0.18em] text-ink-faint">
-                {eyebrow}
-              </p>
+              <p className={"mb-4 " + EYEBROW}>{eyebrow}</p>
             )
           )}
           <h2 className={TITLE_SECTION + " text-ink"}>{title}</h2>

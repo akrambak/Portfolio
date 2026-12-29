@@ -84,7 +84,9 @@
     "four": {
       "title": "I work on a copy, you approve",
       "body": "Your store keeps selling. You get a written update every week, and it goes live when you say yes."
-    }
+    },
+    "before": "Steps 1 to 3: no commitment",
+    "after": "Step 4: only after your yes"
   },
   "reviews": {
     "eyebrow": "Clients",

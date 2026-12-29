@@ -3,6 +3,7 @@ import { POST_LANG } from "@/i18n/config";
 import type { Post, PostFrontmatter } from "@/lib/mdxUtils";
 import { PlateHover } from "@/components/PlateHover";
 import { ArrowRight } from "@/components/ui/CTALink";
+import { META, TAG } from "@/components/ui/type";
 
 interface PostCardProps {
   post: Post<PostFrontmatter>;
@@ -36,7 +37,7 @@ export function PostCard({
   return (
     <PlateHover className="h-full border border-hairline bg-surface transition-colors duration-300 hover:border-accent">
       <article className="flex h-full flex-col p-6 sm:p-7">
-        <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-hairline pb-4 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-ink-faint">
+        <div className={"mb-4 flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-hairline pb-4 " + META}>
           <time dateTime={date}>{formatDate(date, locale)}</time>
           <span aria-hidden="true" className="h-3 w-px bg-hairline-strong" />
           <span>{readingTimeLabel}</span>
@@ -79,7 +80,7 @@ export function PostCard({
               {tags.slice(0, 3).map((tag) => (
                 <li
                   key={tag}
-                  className="border border-hairline bg-raised px-2 py-1 font-mono text-[0.66rem] text-ink-muted"
+                  className={TAG}
                 >
                   {tag}
                 </li>

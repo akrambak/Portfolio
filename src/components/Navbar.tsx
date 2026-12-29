@@ -113,10 +113,11 @@ function CheckButton({
   const props = {
     // Left out between md and lg, where the links and the two switches fill the bar. On a
     // phone the button stays 36 px tall, but what a finger can press is the full 48 px of
-    // the bar (the ::after), and the label is 13 px instead of 12 (in rem, so it follows
-    // the browser's text size like the rest of the bar).
+    // the bar (the ::after). Its label is 14 px in the body face at every width, like the
+    // links beside it: it was 12 to 13 px in the mono, which is wider, so the body face
+    // fits the same bar.
     className:
-      "relative inline-flex h-9 items-center justify-center whitespace-nowrap rounded-[2px] bg-accent-fill px-3 font-mono text-[0.8125rem] tracking-tight text-accent-on transition-colors duration-200 after:absolute after:inset-x-0 after:-inset-y-1.5 hover:bg-ink hover:text-canvas focus-visible:inset-ring-2 focus-visible:inset-ring-accent-on selection:bg-accent-on selection:text-accent-fill md:hidden lg:inline-flex lg:h-8 lg:px-3.5 lg:text-xs lg:after:hidden",
+      "relative inline-flex h-9 items-center justify-center whitespace-nowrap rounded-[2px] bg-accent-fill px-3 text-sm font-medium text-accent-on transition-colors duration-200 after:absolute after:inset-x-0 after:-inset-y-1.5 hover:bg-ink hover:text-canvas focus-visible:inset-ring-2 focus-visible:inset-ring-accent-on selection:bg-accent-on selection:text-accent-fill md:hidden lg:inline-flex lg:h-8 lg:px-3.5 lg:after:hidden",
     "data-track": "go_to_check",
     "data-track-location": "nav",
   };
@@ -242,7 +243,7 @@ export default function Navbar() {
                   data-track={`nav_${link.key}`}
                   aria-current={active ? "page" : undefined}
                   className={
-                    "relative py-2 text-[0.78rem] tracking-tight transition-colors duration-200 " +
+                    "relative py-2 text-sm tracking-tight transition-colors duration-200 " +
                     (active ? "text-ink" : "text-ink-muted hover:text-ink")
                   }
                 >

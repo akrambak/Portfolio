@@ -57,7 +57,7 @@ export function ScrollProgress() {
 
       <span
         ref={readout}
-        className="absolute right-3 top-2 font-mono text-[0.6rem] tabular-nums tracking-[0.1em] text-ink-faint sm:right-5"
+        className="absolute right-3 top-2 bg-canvas/95 px-1 font-mono text-xs tabular-nums tracking-[0.1em] text-ink-faint sm:right-5"
       />
     </div>
   );

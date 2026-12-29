@@ -44,7 +44,7 @@ export default function LanguageSwitcher() {
             lang={locale}
             title={localeNames[locale]}
             className={
-              "relative flex h-9 min-w-11 cursor-pointer items-center justify-center rounded-[2px] px-2 font-mono text-xs tracking-wider transition-colors duration-200 disabled:cursor-wait " +
+              "relative flex h-9 min-w-11 cursor-pointer items-center justify-center rounded-[2px] px-2 text-sm font-medium transition-colors duration-200 disabled:cursor-wait " +
               (active ? "text-ink" : "text-ink-faint hover:text-ink")
             }
           >

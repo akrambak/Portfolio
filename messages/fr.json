@@ -84,7 +84,9 @@
     "four": {
       "title": "Je travaille sur une copie, vous validez",
       "body": "Votre boutique continue de vendre. Vous recevez un point écrit chaque semaine, et la mise en ligne attend votre accord."
-    }
+    },
+    "before": "Étapes 1 à 3 : sans engagement",
+    "after": "Étape 4 : seulement après votre accord"
   },
   "reviews": {
     "eyebrow": "Clients",
@@ -181,7 +183,7 @@
   },
   "servicePage": {
     "back": "Tous les services",
-    "check": "Faire vérifier ma boutique",
+    "check": "Faire vérifier ma boutique gratuitement",
     "reviewTitle": "Les mots d'un client",
     "faqTitle": "Questions fréquentes",
     "articleTitle": "Comment c'est construit",

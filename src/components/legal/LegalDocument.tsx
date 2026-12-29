@@ -1,6 +1,7 @@
 import type { Locale } from "@/i18n/config";
 import { ContentBlock } from "@/components/content/ContentBlock";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { META } from "@/components/ui/type";
 import { configured, site } from "@/config/site";
 import type { PrivacyContent } from "@/content/privacy";
 
@@ -26,7 +27,7 @@ export function LegalDocument({ locale, content, updated }: LegalDocumentProps) 
     <div className="mx-auto max-w-4xl px-5 py-16 sm:px-8 sm:py-20">
       <PageHeader eyebrow={content.eyebrow} title={content.title} lede={content.lede} />
 
-      <p className="-mt-8 mb-12 font-mono text-xs uppercase tracking-[0.14em] text-ink-faint">
+      <p className={"-mt-8 mb-12 " + META}>
         {content.updatedLabel} · <time dateTime={updated}>{updatedLabel}</time>
       </p>
 
