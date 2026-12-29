@@ -10,7 +10,13 @@ import { Rule } from "@/components/schematic/Rule";
 import { ARROW_NUDGE, ArrowRight } from "@/components/ui/CTALink";
 import { Link } from "@/i18n/navigation";
 import { ChoiceGroup } from "@/components/contact/ChoiceGroup";
-import { EMAIL, FIELD, LABEL, errorKey } from "@/components/contact/fields";
+import {
+  EMAIL,
+  FIELD,
+  LABEL,
+  errorKey,
+  valuesMayBeRestored,
+} from "@/components/contact/fields";
 import { FieldError } from "@/components/contact/FieldError";
 import { RouteTiles } from "@/components/contact/RouteTiles";
 import {
@@ -19,7 +25,9 @@ import {
   type TitleBlockSocial,
 } from "@/components/contact/TitleBlock";
 import {
+  CONTROL_CHARS_KEEP_BREAKS,
   DEFAULT_ROUTE,
+  FIELD_LIMITS,
   OPTIONS,
   ROUTE_FIELDS,
   ROUTE_REQUIRED,
@@ -48,6 +56,9 @@ const EMPTY_CHOICES: Choices = {
   engagement: "",
   heardVia: "",
 };
+
+/** The message as the route measures and mails it: control characters out, then trimmed. */
+const cleanMessage = (text: string) => text.replace(CONTROL_CHARS_KEEP_BREAKS, "").trim();
 
 interface ContactRouterProps {
   siteName: string;
@@ -81,8 +92,8 @@ export function ContactRouter({
     name: "",
     email: "",
     message: "",
-    // Honeypot — see the hidden field at the bottom of the form.
-    company: "",
+    // Spam trap — see the hidden field at the bottom of the form.
+    leave_empty: "",
   });
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState<string | null>(null);
@@ -94,10 +105,84 @@ export function ContactRouter({
    * window is a native GET to the current URL, putting the visitor's name, email and
    * message into the address bar, their history, the referrer and the server's access
    * log. The window is short, but the data is exactly the data that must not leak, and
-   * the form cannot do anything useful before hydration anyway.
+   * the form cannot do anything useful before hydration anyway. So until then the button
+   * is disabled, and a plain button rather than a submit one: on reload or Back, Firefox
+   * enables a button again once a script has enabled it (its bug 654072), but leaves its
+   * type alone, and in a form with no submit button and several text fields, Enter
+   * submits nothing.
    */
   const [hydrated, setHydrated] = useState(false);
-  useEffect(() => setHydrated(true), []);
+
+  // form_start is sent once: on the first focus inside the form that is not sent back to
+  // the topic tiles (see handleFocus), the moment a visitor moves from reading to writing,
+  // which is the drop-off the funnel report is about; or, when the script starts late, for
+  // focus that came before it, and for typing found in the fields unless the page was
+  // reloaded or reached with Back or Forward (see the take-over).
+  const started = useRef(false);
+  // Set once a topic pick is reported, by a click or by the take-over below, so a click
+  // that lands just before the take-over is not reported twice.
+  const routeReported = useRef(false);
+  // The take-over runs once. An edit in development runs the effect again, when another
+  // topic's questions may be the only ones left to read; `t` is listed only for the linter.
+  const tookOver = useRef(false);
+
+  useEffect(() => {
+    if (tookOver.current) return;
+    tookOver.current = true;
+    // What a visitor typed or picked before the script started is in the fields but not
+    // in the state, and the render that follows would put the state back: take it over
+    // first. Only the default topic's questions exist yet, beside the four topic tiles.
+    // That also began the form, and maybe picked a topic, which the events before the
+    // script could not report, so they are sent now, unless a click or a focus since then
+    // already was. Values the browser put back on a reload or Back are kept too, but not
+    // reported again: that start and that pick belong to the earlier page view.
+    const form = formRef.current;
+    const focusInForm = Boolean(form?.contains(document.activeElement));
+    const restored = valuesMayBeRestored();
+    const tile = tilesRef.current?.querySelector<HTMLInputElement>('input[name="route"]:checked')?.value;
+    const keptRoute = (TILES as readonly string[]).includes(tile ?? "") ? (tile as TileRoute) : DEFAULT_ROUTE;
+    if (keptRoute !== DEFAULT_ROUTE && !routeReported.current) {
+      routeReported.current = true;
+      // The default topic's questions are about to go. A visitor already among them would
+      // be left on nothing, so the keyboard moves to the chosen topic, as after "send
+      // another", and the change is announced, as a click on a tile would be.
+      const active = document.activeElement;
+      if (
+        active instanceof HTMLInputElement &&
+        (ROUTE_FIELDS[DEFAULT_ROUTE] as readonly string[]).includes(active.name)
+      ) {
+        tilesRef.current?.querySelector<HTMLElement>('input[name="route"]:checked')?.focus();
+      }
+      setRoute(keptRoute);
+      setAnnouncement(t(`contactRoute.${keptRoute}.formTitle`));
+      if (!restored) track("form_route_select", { lead_route: keptRoute });
+    }
+    if (form) {
+      const typed = (name: string) =>
+        (form.elements.namedItem(name) as HTMLInputElement | HTMLTextAreaElement | null)?.value ?? "";
+      const kept = {
+        name: typed("name"),
+        email: typed("email"),
+        message: typed("message"),
+        leave_empty: typed("leave_empty"),
+      };
+      setFormData(kept);
+      for (const field of ROUTE_FIELDS[DEFAULT_ROUTE]) {
+        const checked = Array.from(
+          form.querySelectorAll<HTMLInputElement>(`input[name="${field}"]:checked`),
+          (input) => input.value,
+        );
+        const next = isMulti(field) ? checked : (checked[0] ?? "");
+        setChoices((previous) => ({ ...previous, [field]: next }));
+      }
+      const wrote = kept.name.trim() || kept.email.trim() || kept.message.trim();
+      if (!started.current && ((wrote && !restored) || focusInForm)) {
+        started.current = true;
+        track("form_start", { lead_route: keptRoute });
+      }
+    }
+    setHydrated(true);
+  }, [t]);
 
   const submitting = status === "submitting";
   const fields = ROUTE_FIELDS[route];
@@ -124,17 +209,25 @@ export function ContactRouter({
     clearError(field);
   };
 
-  // form_start fires once, on the first focus inside the form — the moment a visitor
-  // moves from reading to writing, which is the drop-off the funnel report is about.
-  const started = useRef(false);
-  const handleFocus = () => {
+  // See `started` above. A focus that lands in another topic's questions, still on the
+  // page until the swap renders or their exit ends, goes back to the chosen tile: those
+  // questions are about to be removed, and the keyboard would be dropped with them.
+  const handleFocus = (event: React.FocusEvent<HTMLFormElement>) => {
+    const tile = tilesRef.current?.querySelector<HTMLInputElement>('input[name="route"]:checked');
+    const questions = (event.target as HTMLElement).closest<HTMLElement>("[data-questions-for]");
+    if (tile && questions && questions.dataset.questionsFor !== tile.value) {
+      tile.focus();
+      return;
+    }
     if (started.current) return;
     started.current = true;
-    track("form_start", { lead_route: route });
+    // The checked tile rather than `route`, which lags behind a pick still to render.
+    track("form_start", { lead_route: TILES.find((value) => value === tile?.value) ?? route });
   };
 
   const handleRoute = (next: TileRoute) => {
     setRoute(next);
+    routeReported.current = true;
     track("form_route_select", { lead_route: next });
     setFieldErrors({});
     // Arrowing across routes silently rewrites a chunk of the DOM; without this the change is
@@ -174,7 +267,16 @@ export function ContactRouter({
     if (!formData.email.trim()) errors.email = required;
     else if (!EMAIL.test(formData.email.trim()))
       errors.email = t("contactSection.errorEmail");
-    if (!formData.message.trim()) errors.message = required;
+    const message = cleanMessage(formData.message);
+    if (!message) errors.message = required;
+    // Checked here rather than cut by maxLength, which would drop the end of a long
+    // paste without a word: the text stays in the box, and the error says by how much.
+    // Counted as the route counts, and sent as counted (see handleSubmit).
+    else if (message.length > FIELD_LIMITS.message)
+      errors.message = t("contactSection.errorTooLong", {
+        count: message.length,
+        max: FIELD_LIMITS.message,
+      });
 
     return errors;
   };
@@ -208,6 +310,9 @@ export function ContactRouter({
     // ride along into the mail for a route that never asked.
     const payload: Record<string, unknown> = { route, ...formData };
     for (const field of fields) payload[field] = choices[field];
+    // The message as validate() counted it, so a paste padded with thousands of blank
+    // lines cannot push the request past the route's size cap.
+    payload.message = cleanMessage(formData.message);
 
     // One id for the browser's generate_lead and the server's Conversions API call, so
     // Meta counts the lead once. The server decides on consent from the cookie itself.
@@ -231,8 +336,10 @@ export function ContactRouter({
       }
 
       setStatus("success");
-      // The API answers a tripped honeypot with a 200 too; a bot is not a lead.
-      if (!formData.company.trim()) reportLead(route, eventId);
+      // With the trap filled, the server marks the message as possible spam, or drops it
+      // with its e-mail kept in the log; either way it is not counted as a lead, here or
+      // in the server's Conversions API call.
+      if (!formData.leave_empty.trim()) reportLead(route, eventId);
     } catch (caught: unknown) {
       // fetch itself rejects with a TypeError when the request never got an answer.
       if (caught instanceof TypeError) {
@@ -278,7 +385,7 @@ export function ContactRouter({
   const reset = () => {
     refocus.current = true;
     setChoices(EMPTY_CHOICES);
-    setFormData({ name: "", email: "", message: "", company: "" });
+    setFormData({ name: "", email: "", message: "", leave_empty: "" });
     setFieldErrors({});
     setError(null);
     setStatus("idle");
@@ -479,6 +586,8 @@ export function ContactRouter({
                   {fields.length > 0 && (
                     <motion.div
                       key={route}
+                      // Read by handleFocus: an exiting block keeps its old topic here.
+                      data-questions-for={route}
                       initial={{ opacity: 0, y: reduced ? 0 : dist.item }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: reduced ? 0 : -dist.micro }}
@@ -525,6 +634,7 @@ export function ContactRouter({
                       name="name"
                       id="name"
                       autoComplete="name"
+                      maxLength={FIELD_LIMITS.name}
                       value={formData.name}
                       onChange={handleChange}
                       disabled={submitting}
@@ -549,6 +659,7 @@ export function ContactRouter({
                       id="email"
                       inputMode="email"
                       autoComplete="email"
+                      maxLength={FIELD_LIMITS.email}
                       value={formData.email}
                       onChange={handleChange}
                       disabled={submitting}
@@ -587,23 +698,25 @@ export function ContactRouter({
                 </div>
 
                 {/*
-                    Honeypot. `company` is the trap name — do NOT add a real organisation field
-                    under it, or the API will discard every enquiry that fills it in. Positioned
-                    off-screen rather than display:none, and kept out of the tab order and the
-                    accessibility tree, so no real visitor can reach it.
+                    Spam trap. `leave_empty` is its name, and `company` was, which the API still
+                    reads — do NOT add a real field under either, or the API will mark every
+                    enquiry that fills it in as possible spam. Named and labelled so no address
+                    book or autofill matches it: under `company`, browsers could fill it for a
+                    business owner. Positioned off-screen rather than display:none, and kept out
+                    of the tab order and the accessibility tree, so no real visitor can reach it.
                   */}
                 <div
                   aria-hidden="true"
                   className="absolute left-[-9999px] h-0 w-0 overflow-hidden"
                 >
-                  <label htmlFor="company">Company</label>
+                  <label htmlFor="leave_empty">{t("contactSection.trapLabel")}</label>
                   <input
                     type="text"
-                    name="company"
-                    id="company"
+                    name="leave_empty"
+                    id="leave_empty"
                     tabIndex={-1}
                     autoComplete="off"
-                    value={formData.company}
+                    value={formData.leave_empty}
                     onChange={handleChange}
                   />
                 </div>
@@ -612,7 +725,7 @@ export function ContactRouter({
                       explains nothing. Only while the request is in flight, or before
                       hydration — see the `hydrated` flag above. */}
                 <button
-                  type="submit"
+                  type={hydrated ? "submit" : "button"}
                   disabled={submitting || !hydrated}
                   className={
                     "inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-[2px] bg-accent-fill px-6 font-mono text-sm tracking-tight text-accent-on transition-colors duration-200 hover:bg-ink hover:text-canvas focus-visible:inset-ring-2 focus-visible:inset-ring-accent-on selection:bg-accent-on selection:text-accent-fill sm:w-auto " +

@@ -19,7 +19,7 @@ const COPY = {
     title: "Désinscription",
     confirm: "Ne plus recevoir ces e-mails",
     prompt: "Cliquez sur le bouton ci-dessous et vous ne recevrez plus aucun message de ma part au sujet de votre boutique.",
-    done: "C'est fait — vous êtes désinscrit. Vous ne serez plus recontacté au sujet de votre boutique.",
+    done: "C’est fait — vous êtes désinscrit. Vous ne serez plus recontacté au sujet de votre boutique.",
   },
 } as const;
 

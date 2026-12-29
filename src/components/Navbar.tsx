@@ -27,14 +27,65 @@ const NAV_LINKS = [
  * Pages whose store check sits in an element anchored `check`, besides /services and the
  * service pages (matched below by prefix): the home page (its hero's form; the closing one
  * is `check-end`), the reviews page and the about page. Here the header button is a bare
- * `#check`, so a page listed without that anchor gets a button that goes nowhere.
+ * `#check`, or `#check-end` when that form is nearer, so a page listed without either
+ * anchor gets a button that goes nowhere.
  */
 const PAGES_WITH_FORM = ["/", "/work", "/about"];
 
 /**
+ * The store check forms' anchors, in page order. Only the home page has both: `check-end`
+ * is its CLOSING_FORM (src/app/[locale]/page.tsx), so rename the two together.
+ */
+const FORM_ANCHORS = ["check", "check-end"] as const;
+
+/**
+ * The form nearest the middle of the screen. On the home page the button used to lead to
+ * the hero's form from anywhere, so a visitor one swipe from the closing form was sent
+ * all the way back up.
+ */
+function useNearestForm(active: boolean, pathname: string): string {
+  const [nearest, setNearest] = useState<string>(FORM_ANCHORS[0]);
+
+  useEffect(() => {
+    if (!active) return;
+    let frame = 0;
+    const measure = () => {
+      frame = 0;
+      const middle = window.innerHeight / 2;
+      let best: string = FORM_ANCHORS[0];
+      let bestDistance = Infinity;
+      for (const id of FORM_ANCHORS) {
+        const box = document.getElementById(id)?.getBoundingClientRect();
+        if (!box) continue;
+        const distance = Math.max(box.top - middle, middle - box.bottom, 0);
+        if (distance < bestDistance) {
+          best = id;
+          bestDistance = distance;
+        }
+      }
+      setNearest(best);
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(measure);
+    };
+    measure();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
+  }, [active, pathname]);
+
+  return nearest;
+}
+
+/**
  * The store check button, in view on every page. The pages that carry the form (the home
  * page, the service pages, the reviews page and the about page) scroll to the one on the
- * page instead of taking the visitor away from what they were reading.
+ * page instead of taking the visitor away from what they were reading, and on the home
+ * page to whichever of its two forms is nearer.
  */
 function CheckButton({
   pathname,
@@ -46,11 +97,13 @@ function CheckButton({
   onClick: () => void;
 }) {
   const here = PAGES_WITH_FORM.includes(pathname) || pathname.startsWith("/services");
+  const nearest = useNearestForm(here, pathname);
 
   // The form may already be on screen: it follows the reader down a service page. Jumping
   // to its anchor would then throw them back to the top, so put the cursor in it instead.
+  // A jump never does: at the end of a long scroll, a phone's keyboard would open.
   const focusIfVisible = (event: React.MouseEvent) => {
-    const field = document.querySelector<HTMLInputElement>("#check input");
+    const field = document.querySelector<HTMLInputElement>(`#${nearest} input`);
     const box = field?.getBoundingClientRect();
     if (!field || !box || box.top < 48 || box.bottom > window.innerHeight) return;
     event.preventDefault();
@@ -58,16 +111,19 @@ function CheckButton({
   };
 
   const props = {
-    // Left out between md and lg, where the links and the two switches fill the bar.
+    // Left out between md and lg, where the links and the two switches fill the bar. On a
+    // phone the button stays 36 px tall, but what a finger can press is the full 48 px of
+    // the bar (the ::after), and the label is 13 px instead of 12 (in rem, so it follows
+    // the browser's text size like the rest of the bar).
     className:
-      "inline-flex h-9 items-center justify-center whitespace-nowrap rounded-[2px] bg-accent-fill px-3 font-mono text-xs tracking-tight text-accent-on transition-colors duration-200 hover:bg-ink hover:text-canvas focus-visible:inset-ring-2 focus-visible:inset-ring-accent-on selection:bg-accent-on selection:text-accent-fill md:hidden lg:inline-flex lg:h-8 lg:px-3.5",
+      "relative inline-flex h-9 items-center justify-center whitespace-nowrap rounded-[2px] bg-accent-fill px-3 font-mono text-[0.8125rem] tracking-tight text-accent-on transition-colors duration-200 after:absolute after:inset-x-0 after:-inset-y-1.5 hover:bg-ink hover:text-canvas focus-visible:inset-ring-2 focus-visible:inset-ring-accent-on selection:bg-accent-on selection:text-accent-fill md:hidden lg:inline-flex lg:h-8 lg:px-3.5 lg:text-xs lg:after:hidden",
     "data-track": "go_to_check",
     "data-track-location": "nav",
   };
 
   return here ? (
     <a
-      href="#check"
+      href={`#${nearest}`}
       onClick={(event) => {
         onClick();
         focusIfVisible(event);

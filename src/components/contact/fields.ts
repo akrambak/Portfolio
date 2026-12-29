@@ -42,6 +42,16 @@ export const LABEL = "mb-2 " + LABEL_TEXT;
 export const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 /**
+ * Whether this page was reloaded or reached with Back or Forward. The browser may then
+ * have put the visitor's earlier values back in the fields before the script ran (Firefox
+ * does on a normal reload): the forms keep them, but do not report them as a new start.
+ */
+export function valuesMayBeRestored(): boolean {
+  const [entry] = performance.getEntriesByType("navigation") as PerformanceNavigationTiming[];
+  return entry?.type === "reload" || entry?.type === "back_forward";
+}
+
+/**
  * The API answers failures with a stable code, not a sentence: the wording is translated
  * here, and an SMTP error has no business reaching a visitor. Returns a key under
  * `contactSection` in the message catalogues.

@@ -33,11 +33,12 @@ export interface PlateText {
 }
 
 /**
- * French copy carries no-break spaces ("350 €"). The renderer's font has no glyph for the
- * narrow one and would draw a box, or fetch another font over the network to avoid it.
+ * French copy carries no-break spaces ("350 €") and word joiners after some hyphens
+ * ("e-mail", see src/i18n/copy.ts). The renderer's font has no glyph for the narrow space
+ * or the joiner and would draw a box, or fetch another font over the network to avoid it.
  */
 function plainSpaces({ kicker, before, lead, emphasis, after, footer, figure }: PlateText) {
-  const plain = (value: string) => value.replace(/[\u00a0\u202f]/g, " ");
+  const plain = (value: string) => value.replace(/[\u00a0\u202f]/g, " ").replace(/\u2060/g, "");
   return {
     kicker: plain(kicker),
     before: plain(before),

@@ -7,8 +7,10 @@ import { CONSENT_COOKIE, parseConsent } from "@/lib/consent";
 import {
   EN_FIELD_LABELS,
   EN_LABELS,
+  CONTROL_CHARS_KEEP_BREAKS,
   EN_ROUTE_LABELS,
   FALLBACK_ROUTE,
+  FIELD_LIMITS,
   MAX_PROJECT_TYPES,
   OPTIONS,
   ROUTE_FIELDS,
@@ -39,8 +41,8 @@ export const dynamic = "force-dynamic";
 
 type ErrorCode = "invalid" | "rate_limited" | "unavailable" | "send_failed";
 
-/** Generous enough for a real enquiry, small enough to bound what we hand the MTA. */
-const LIMITS = { name: 100, email: 254, subject: 200, message: 5000, store: 300, page: 200 } as const;
+/** Per field, shared with the forms: see FIELD_LIMITS. */
+const LIMITS = FIELD_LIMITS;
 
 /** Anything past this is not a contact form submission. Enforced while reading. */
 const MAX_BODY_BYTES = 20_000;
@@ -127,9 +129,9 @@ function clientIp(request: Request): string {
   return request.headers.get("x-real-ip")?.trim() || "unknown";
 }
 
-// Control characters, minus the ones a message body may legitimately contain.
+// Control characters. A message body keeps its line breaks and tabs: see
+// CONTROL_CHARS_KEEP_BREAKS in src/lib/enquiry.ts, shared with the contact form.
 const CONTROL_CHARS = /[\u0000-\u001f\u007f]/g;
-const CONTROL_CHARS_KEEP_BREAKS = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g;
 
 /**
  * Coerce one field, or return null if it is unusable.
@@ -212,6 +214,51 @@ function fail(code: ErrorCode, status: number, headers?: HeadersInit) {
 }
 
 /**
+ * The forms' hidden trap field. `company` is its former name, still sent by a page that
+ * was opened before the rename.
+ */
+const TRAP_FIELDS = ["leave_empty", "company"] as const;
+
+function trapFilled(payload: Record<string, unknown>): boolean {
+  return TRAP_FIELDS.some((key) => {
+    const value = payload[key];
+    return typeof value === "string" && value.trim().length > 0;
+  });
+}
+
+/**
+ * Marked messages mailed in any 24 hours, whatever the number of senders: a bot that
+ * fills every field from many addresses would otherwise fill the inbox. Past it, a marked
+ * message is dropped with its e-mail written to the log, so a person among them can still
+ * be answered. Marked messages spend no visitor's per-IP allowance, and a send that fails
+ * gives its slot back. Held in memory like the per-IP limit, so it would count per worker
+ * if the app were clustered, and every restart (each deploy) starts it again from zero.
+ */
+const TRAPPED_LIMIT = { max: 5, windowMs: 24 * 60 * 60_000 } as const;
+let trappedTimes: number[] = [];
+
+/** Takes one of the marked-message slots: its time, or null when none is left. */
+function takeTrappedSlot(): number | null {
+  const now = Date.now();
+  trappedTimes = trappedTimes.filter((time) => time > now - TRAPPED_LIMIT.windowMs);
+  if (trappedTimes.length >= TRAPPED_LIMIT.max) return null;
+  trappedTimes.push(now);
+  return now;
+}
+
+/** Gives a slot back when its message could not be sent after all. */
+function returnTrappedSlot(slot: number) {
+  const index = trappedTimes.lastIndexOf(slot);
+  if (index !== -1) trappedTimes.splice(index, 1);
+}
+
+/** A filled trap on a payload that is not mailed: a 200 all the same. */
+function discardTrapped(ip: string, why: "invalid" | "daily cap", email: string | null) {
+  console.warn(`[contact] trapped payload from ${ip} dropped (${why})${email ? `: ${email}` : ""}`);
+  return NextResponse.json({ ok: true }, { status: 200 });
+}
+
+/**
  * The subject the visitor no longer types.
  *
  * Composed from validated slugs and always English: the inbox is the site owner's
@@ -258,12 +305,17 @@ export async function POST(request: Request) {
   if (typeof body !== "object" || body === null) return fail("invalid", 400);
   const payload = body as Record<string, unknown>;
 
-  // Honeypot: a field hidden from people and irresistible to form-filling bots.
-  // Answer 200 so the bot books it as a success and moves on, and never mail it.
-  if (typeof payload.company === "string" && payload.company.trim().length > 0) {
-    console.warn(`[contact] honeypot tripped from ${ip} — discarded`);
-    return NextResponse.json({ ok: true }, { status: 200 });
-  }
+  /*
+   * The hidden trap field: no person sees it, so a filled one usually means a bot. But a
+   * browser's autofill or an add-on can fill it too, and the enquiry used to vanish then,
+   * with the visitor told it was sent. Now a filled trap only changes the handling: what
+   * would fail validation anyway is dropped with a 200, as before, so the bot books it
+   * as a success and moves on; the rest is delivered with a marker in its subject, up to
+   * a daily cap, and kept out of the ad conversions.
+   */
+  const trapped = trapFilled(payload);
+  // Logged first, whatever happens next, so one search of the log counts every one.
+  if (trapped) console.warn(`[contact] honeypot tripped from ${ip}`);
 
   /*
    * The qualifiers are additive and can never reject a submission.
@@ -282,7 +334,7 @@ export async function POST(request: Request) {
   const message = check ? check.message : field(payload.message, LIMITS.message, false);
 
   if (!name || !email || !message || !EMAIL.test(email)) {
-    return fail("invalid", 400);
+    return trapped ? discardTrapped(ip, "invalid", email) : fail("invalid", 400);
   }
 
   const answers: Record<ChoiceField, string[] | string> = {
@@ -306,6 +358,12 @@ export async function POST(request: Request) {
         : "";
     if (text) qualifiers.push([EN_FIELD_LABELS[name_], text] as const);
   }
+  if (trapped) {
+    qualifiers.unshift([
+      "Possible spam",
+      "The hidden trap field was filled: by a bot, or by the visitor's browser or an add-on. Read it before you reply.",
+    ]);
+  }
 
   // A legacy payload still carries its own subject; it wins, so a stale bundle is
   // never silently relabelled. Either way the string goes through field() — the
@@ -319,11 +377,16 @@ export async function POST(request: Request) {
       true,
     );
 
-  if (!subject) return fail("invalid", 400);
+  if (!subject) return trapped ? discardTrapped(ip, "invalid", email) : fail("invalid", 400);
 
   // Rate limit only after the payload proves well-formed, so a visitor who fumbles
-  // the form a few times does not burn their allowance.
-  if (rateLimited(ip)) {
+  // the form a few times does not burn their allowance. A marked message has its own
+  // daily cap instead, so a bot spends no visitor's allowance.
+  let slot: number | null = null;
+  if (trapped) {
+    slot = takeTrappedSlot();
+    if (slot === null) return discardTrapped(ip, "daily cap", email);
+  } else if (rateLimited(ip)) {
     console.warn(`[contact] rate limited ${ip}`);
     return fail("rate_limited", 429, {
       "Retry-After": String(Math.ceil(RATE_LIMIT.windowMs / 1000)),
@@ -331,8 +394,17 @@ export async function POST(request: Request) {
   }
 
   try {
-    await sendContactMail({ name, email, subject, message, route, qualifiers, ip });
+    await sendContactMail({
+      name,
+      email,
+      subject: trapped ? `[Possible spam] ${subject}` : subject,
+      message,
+      route,
+      qualifiers,
+      ip,
+    });
   } catch (error) {
+    if (slot !== null) returnTrappedSlot(slot);
     if (error instanceof MailNotConfiguredError) {
       // Misconfiguration, not a transient fault — say so loudly in the log.
       console.error(`[contact] mail is not configured: ${error.message}`);
@@ -342,7 +414,9 @@ export async function POST(request: Request) {
     return fail("send_failed", 502);
   }
 
-  console.log(`[contact] delivered ${route} enquiry from ${email} (${ip})`);
+  console.log(
+    `[contact] delivered ${route} enquiry from ${email} (${ip})${trapped ? ", marked as possible spam" : ""}`,
+  );
 
   /*
    * The ad platforms hear about the lead only after the mail is out, and never on the
@@ -352,7 +426,8 @@ export async function POST(request: Request) {
    * The long-lived PM2 process lets the promise finish after the response is sent.
    *
    * Only with marketing consent, read from the consent cookie on this request — the
-   * same cookie the banner writes, so there is no second claim to trust.
+   * same cookie the banner writes, so there is no second claim to trust. Never for an
+   * enquiry marked as possible spam: a bot must not count as a conversion.
    */
   const consentRaw = request.headers
     .get("cookie")
@@ -360,7 +435,7 @@ export async function POST(request: Request) {
     .map((part) => part.trim())
     .find((part) => part.startsWith(`${CONSENT_COOKIE}=`))
     ?.slice(CONSENT_COOKIE.length + 1);
-  if (parseConsent(consentRaw)?.marketing) {
+  if (!trapped && parseConsent(consentRaw)?.marketing) {
     const budget = typeof answers.budget === "string" ? answers.budget : undefined;
     void sendMetaLead({
       eventId: payload.event_id,

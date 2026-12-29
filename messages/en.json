@@ -374,13 +374,15 @@
     "successAgain": "Send another",
     "errorRequired": "Required",
     "errorEmail": "Check this address",
+    "errorTooLong": "Too long: {count, number} characters, {max, number} at most",
     "error": "That didn't send. Please try again.",
     "invalid": "Please check the fields above and try again.",
     "rateLimited": "Too many messages from this connection. Please try again later.",
     "unavailable": "The contact form is offline right now. Please email me directly.",
     "sendFailed": "The mail server refused it. Please email me directly.",
     "unexpectedError": "Something went wrong. Please try again.",
-    "privacyNote": "Your details are used only to reply to you. <link>How I handle your data</link>."
+    "privacyNote": "Your details are used only to reply to you. <link>How I handle your data</link>.",
+    "trapLabel": "Leave this field empty"
   },
   "footer": {
     "blurb": "Freelance PrestaShop developer: upgrades, modules, and AI for the work your team repeats every day.",

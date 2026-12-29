@@ -287,7 +287,7 @@ const fr: PrivacyContent = {
         },
         {
           kind: "p",
-          text: "Elle n'est pas ouverte au public et n'a pas d'inscription : je crée chaque compte moi-même, pour mes propres marques et pour des clients sous contrat de service. Cette page ne concerne que l'application. Le site bak-dev.com a sa propre [politique de confidentialité](/fr/privacy).",
+          text: "Elle n'est pas ouverte au public et n'a pas d'inscription : je crée chaque compte moi-même, pour mes propres marques et pour des clients sous contrat de service. Cette page ne concerne que l'application. Le site bak-dev.com a sa propre [politique de confidentialité](/privacy).",
         },
       ],
     },
