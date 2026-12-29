@@ -12,7 +12,7 @@ import { HowItWorks } from "@/components/services/HowItWorks";
 import { ServiceCards } from "@/components/services/ServiceCards";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import { ArrowRight, CTALink } from "@/components/ui/CTALink";
+import { ArrowRight, CTALink, LabelWithArrow } from "@/components/ui/CTALink";
 import { TITLE_SECTION } from "@/components/ui/type";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/Reveal";
 
@@ -70,8 +70,7 @@ export default async function ServicesPage({ params }: PageProps) {
       />
       <div className="-mt-6 mb-16">
         <CTALink href="#check" trackId="go_to_check" trackLocation="services_header">
-          {t("servicePage.check")}
-          <ArrowRight />
+          <LabelWithArrow label={t("servicePage.check")} />
         </CTALink>
       </div>
 

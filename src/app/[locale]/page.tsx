@@ -15,7 +15,7 @@ import { ReviewCard } from "@/components/reviews/ReviewCard";
 import { HowItWorks } from "@/components/services/HowItWorks";
 import { ServiceCards } from "@/components/services/ServiceCards";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import { ArrowRight, CTALink } from "@/components/ui/CTALink";
+import { ArrowRight, CTALink, LabelWithArrow } from "@/components/ui/CTALink";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/Reveal";
 
 const SECTION = "mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20";
@@ -123,8 +123,7 @@ export default async function HomePage({ params }: PageProps) {
             closing form, the nearer of the two. */}
         <Reveal className="mt-10">
           <CTALink href={`#${CLOSING_FORM}`} trackId="go_to_check" trackLocation="home_steps">
-            {t("servicePage.check")}
-            <ArrowRight />
+            <LabelWithArrow label={t("servicePage.check")} />
           </CTALink>
         </Reveal>
       </section>
